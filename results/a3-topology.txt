@@ -1,0 +1,37 @@
+# A3 — reference topology and traffic shaping
+# generated: 2026-12-03T20:23:12+02:00
+# host: t14g2
+
+### topology
+[ok]   four hosts
+[ok]   three switches
+[ok]   six links
+[ok]   no controller (standalone baseline)
+
+### host addressing
+[ok]   h1 ip 10.0.0.1
+[ok]   h2 ip 10.0.0.2
+[ok]   h3 ip 10.0.0.3
+[ok]   h4 ip 10.0.0.4
+
+### switch DPIDs and port counts
+[ok]   s1 dpid 0000000000000001
+[ok]   s1 has 3 ports
+[ok]   s2 dpid 0000000000000002
+[ok]   s2 has 2 ports
+[ok]   s3 dpid 0000000000000003
+[ok]   s3 has 3 ports
+
+### traffic shaping (every interface, both link ends)
+# contract: {'bw': 100, 'delay': '1ms', 'loss': 0, 'max_queue_size': 1000, 'use_tbf': True}
+Traceback (most recent call last):
+  File "/home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN/scenario-a-sdn/scripts/a3_check.py", line 140, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN/scenario-a-sdn/scripts/a3_check.py", line 93, in main
+    link = next(l for l in net.links
+                if {l.node1.name, l.node2.name} == {a, b})
+  File "/home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN/scenario-a-sdn/scripts/a3_check.py", line 94, in <genexpr>
+    if {l.node1.name, l.node2.name} == {a, b})
+        ^^^^^^^
+AttributeError: 'TCLink' object has no attribute 'node1'

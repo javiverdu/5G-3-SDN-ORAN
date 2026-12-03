@@ -87,15 +87,19 @@ def main():
                   '%s has %d ports' % (name, expected_ports[name]),
                   'got %d (%s)' % (len(ports), ' '.join(ports)))
 
+        print('\n### link pairs')
+        pairs = {frozenset((l.intf1.node.name, l.intf2.node.name))
+                 for l in net.links}
+        want_pairs = {frozenset(pair) for pair in LINKS}
+        check(pairs == want_pairs, 'link pairs match the brief',
+              'got %s' % sorted(tuple(sorted(p)) for p in pairs))
+
         print('\n### traffic shaping (every interface, both link ends)')
         print('# contract: %r' % (LINK_OPTS,))
-        for a, b in LINKS:
-            link = next(l for l in net.links
-                        if {l.node1.name, l.node2.name} == {a, b})
-            for node_name in (a, b):
-                intf = link.intf1 if link.node1.name == node_name else link.intf2
+        for link in net.links:
+            for intf in (link.intf1, link.intf2):
                 text = qdisc(intf)
-                tag = '%s/%s' % (node_name, intf.name)
+                tag = '%s/%s' % (intf.node.name, intf.name)
                 check('tbf' in text, '%s has a TBF root qdisc' % tag, text)
                 check(re.search(r'rate 100Mbit\b', text) is not None,
                       '%s rate 100 Mbit/s' % tag, text)
@@ -135,6 +139,15 @@ def main():
 
 
 if __name__ == '__main__':
+    import traceback
+
     if os.geteuid() != 0:
         sys.exit('[a3] must run as root: sudo %s' % sys.argv[0])
-    sys.exit(main())
+    try:
+        status = main()
+    except Exception:                      # noqa: BLE001 - gate must report
+        traceback.print_exc()
+        print('\n### verdict')
+        print('A3 FAIL (unhandled exception)')
+        status = 1
+    sys.exit(status)
