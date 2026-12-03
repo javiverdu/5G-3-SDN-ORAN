@@ -110,6 +110,7 @@ in the background as soon as F5 is frozen, while doing A1–A6.
 | D4 | SBI subnet `10.20.4.0/24` | brief requires SBI but gives no subnet | yes |
 | D5 | Build all four `telecom-lab-*` images locally | no supplied bundle in the course material | yes if a bundle appears |
 | D6 | Both scenarios in one repo, separate top-level trees | one submission, one report, clear ownership of files | yes |
+| D7 | Scenario A executed first; B starts only when A is green | the user's instruction; keeps risk contained and guarantees a complete BASIC deliverable | yes |
 
 ## 7. What "finished" means
 

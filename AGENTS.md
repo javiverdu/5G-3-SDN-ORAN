@@ -154,7 +154,12 @@ the image label and in `docs/architecture.md`.
 5. **No supplied images.** `telecom-lab-osken:1.0`, `telecom-lab-flexric:1.0`,
    `telecom-lab-ocudu:1.0` and `telecom-lab-srsue:1.0` are built here from
    pinned sources; the brief's "supplied" bundle is not present in the course
-   material we have.
+   material we have. Confirmed by the user on 2026-12-03.
+6. **Scenario A first, Scenario B after A is green.** The two tracks stay
+   independent until A1–A10 have evidence; B is not started speculatively.
+7. **Scenario A runs natively with TBF via `TCLink(use_tbf=True)`.** Mininet's
+   `use_tbf` flag selects the Token Bucket Filter; the default HTB path is not
+   used, matching the brief's reference behaviour.
 
 ## 9. Definition of done (per phase)
 

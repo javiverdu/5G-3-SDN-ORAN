@@ -12,11 +12,14 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
       CPUs/RAM, free disk, `gh` auth. Save to `results/f2-host-baseline.txt`.
       *Done:* `results/f2-host-baseline.txt` (Mininet/OVS tools/iperf3 missing,
       OVS module present but not loaded, 27 GB free).
-- [ ] **F3** Install and pin Scenario A host tools: `openvswitch`, `mininet`,
+- [x] **F3** Install and pin Scenario A host tools: `openvswitch`, `mininet`,
       `iperf3`, `tcpdump`, `iproute2`, `socat`. Record exact versions. (needs sudo)
-- [ ] **F4** Confirm whether a course "supplied bundle" exists (images
+      *Done:* Mininet 2.3.1b4, OVS 4.0.0 (ovsdb-server + ovs-vswitchd active,
+      module loaded), iperf3 3.22.1, tcpdump 4.99.7.
+- [x] **F4** Confirm whether a course "supplied bundle" exists (images
       `telecom-lab-*`, `gnb_zmq.yaml`, `ue_zmq.conf`, custom monitor xApp). If
       not, freeze decision D5 and build equivalents.
+      *Done:* the user confirmed there is no bundle; D5 stands.
 - [ ] **F5** Freeze upstream pins: Open5GS commit, OCUDU commit, srsRAN_4G
       release, FlexRIC commit, OS-Ken version. Write them in
       `docs/architecture.md` and in each Dockerfile label.
@@ -123,9 +126,12 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
 
 ---
 
+## Sequencing (confirmed 2026-12-03)
+
+- No supplied bundle: all `telecom-lab-*` images and configs are built here.
+- Scenario A first; Scenario B starts only when Scenario A is green.
+- Repository name confirmed: `5G-3-SDN-ORAN`.
+
 ## Open questions
 
-1. Is there a course bundle with the "supplied" images and configs (F4)?
-2. Does the graded delivery expect both scenarios, or A (BASIC) mandatory and
-   B (ADVANCED) optional? The brief presents A as BASIC and B as ADVANCED.
-3. Is a live demo required, or only the repository and report?
+1. Is a live demo required, or only the repository and the report?

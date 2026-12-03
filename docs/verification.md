@@ -10,8 +10,8 @@ before it is observed.
 | ID | Check | Command | Expected | Observed | Evidence | Status |
 |---|---|---|---|---|---|---|
 | F2 | Host capability baseline | `./scripts/host-baseline.sh` | versions, module, disk, ports recorded | CachyOS, kernel 7.3.6, 8 cores, 15 GiB, Docker 29.10.1, OVS module present but not loaded, Mininet/OVS tools/iperf3 missing, 27 GB free, ports 6633/36421/36422/38412 free | `results/f2-host-baseline.txt` | PASS |
-| F3 | Scenario A host tools installed | `command -v mn ovs-vsctl iperf3` | all present, versions recorded | not installed yet | — | PENDING |
-| F4 | Supplied-bundle check | inspect course material | bundle found or decision D5 confirmed | no bundle in `5G-3 Project/` (PDF + readme only) | `docs/plan.md` §2 | PARTIAL |
+| F3 | Scenario A host tools installed | `command -v mn ovs-vsctl iperf3` | all present, versions recorded | Mininet 2.3.1b4, OVS 4.0.0 with both daemons active and the module loaded, iperf3 3.22.1, tcpdump 4.99.7 | `results/f2-host-baseline.txt` (before) + A1 log (after) | PASS |
+| F4 | Supplied-bundle check | inspect course material | bundle found or decision D5 confirmed | no bundle; user confirmed 2026-12-03 | `docs/plan.md` §2, AGENTS D5 | PASS |
 | F5 | Upstream pins frozen | `docs/architecture.md` versions table | every component pinned | only Project 2 commit and OS-Ken known | `docs/architecture.md` §3 | PENDING |
 
 ## A — Scenario A

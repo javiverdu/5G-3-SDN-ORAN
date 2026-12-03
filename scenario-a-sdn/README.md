@@ -27,7 +27,8 @@ scenario-a-sdn/
 - Controller: container `scenario-a-osken`, image `telecom-lab-osken:1.0`,
   host networking, OpenFlow 1.3 on TCP `6633`, started **before** the switches.
 - Switches: fail-secure, DPIDs 1/2/3, OpenFlow 1.3 explicitly set.
-- Links: `TCLink(use_htb=False)` → TBF, 100 Mbit/s, 1 ms, 0 % loss, 1000 pkts.
+- Links: `TCLink(use_tbf=True, bw=100, delay='1ms', loss=0, max_queue_size=1000)`
+  → TBF, 100 Mbit/s, 1 ms, 0 % loss, 1000 pkts.
 - Reference path: `h1–s1–s2–s3–h4`; verify in flow tables, not in the script.
 - One experiment = params + iperf3 JSON + before/after snapshots + pcap +
   analyser output, all in the same directory.

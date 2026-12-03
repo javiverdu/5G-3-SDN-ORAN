@@ -156,9 +156,11 @@ not share memory with the KPM xApp.
 |---|---|---|
 | Host | CachyOS, kernel `7.3.6-1-cachyos`, 8 cores, 15 GiB RAM | not Ubuntu 22.04 → deviation recorded |
 | Docker | `29.10.1` | |
-| Open vSwitch | `4.0.0` (system) | replaces 2.17.12 |
+| Open vSwitch | `4.0.0` (system, ovsdb-server + ovs-vswitchd active) | replaces 2.17.12 |
 | Mininet | `2.3.1b4` (AUR) | replaces 2.3.0 |
-| Python (containers) | `3.11` pinned in images | host Python is not used for lab code |
+| iperf3 | `3.22.1` | |
+| tcpdump | `4.99.7` | |
+| Python | `3.14.9` for Mininet; `3.11` pinned in containers | host Python is not used for lab analysis |
 | OS-Ken | `3.1.1` (PyPI) | image built here |
 | Open5GS | Project 2 image `docker_open5gs`, upstream commit `1f3bcf7` | new network profile |
 | OCUDU | commit **TBD** (F5) | ZMQ + E2 build |
