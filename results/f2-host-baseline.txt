@@ -1,0 +1,165 @@
+# F2 — host capability baseline
+# generated: 2026-12-03T14:47:26+02:00
+# host: t14g2
+
+### os
+$ bash -c cat /etc/os-release | sed -n "1,4p"
+NAME="CachyOS Linux"
+PRETTY_NAME="CachyOS"
+ID=cachyos
+ID_LIKE=arch
+
+### kernel
+$ uname -srm
+Linux 7.3.6-1-cachyos x86_64
+
+### cpu
+$ bash -c nproc; grep -m1 "model name" /proc/cpuinfo
+8
+model name	: 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz
+
+### memory
+$ free -h
+               total       usado       libre  compartido   búf/caché  disponible
+Mem:            15Gi       8,3Gi       2,9Gi       904Mi       4,5Gi       7,1Gi
+Inter:          15Gi       1,5Gi        13Gi
+
+### disk
+$ df -h / /var/lib/docker /home
+S.ficheros     Tamaño Usados  Disp Uso% Montado en
+/dev/nvme0n1p2   235G   208G   27G  89% /
+/dev/nvme0n1p2   235G   208G   27G  89% /
+/dev/nvme0n1p2   235G   208G   27G  89% /home
+
+### docker
+$ docker version --format client={{.Client.Version}} server={{.Server.Version}}
+client=29.10.1 server=29.10.1
+
+### compose
+$ docker compose version
+Docker Compose version 5.8.1
+
+### docker info
+$ bash -c docker info --format "driver={{.Driver}} root={{.DockerRootDir}} cgroup={{.CgroupVersion}} runtime={{.DefaultRuntime}}"
+driver=overlayfs root=/var/lib/docker cgroup=2 runtime=runc
+
+### docker space
+$ docker system df
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          30        9         15.36GB   6.542GB (42%)
+Containers      21        6         31.92MB   5.661MB (17%)
+Local Volumes   4         3         3.925GB   3.398GB (86%)
+Build Cache     0         0         0B        0B
+
+### ovs module
+$ bash -c modinfo -F filename openvswitch 2>/dev/null || echo "not available"
+/lib/modules/7.3.6-1-cachyos/kernel/net/openvswitch/openvswitch.ko.zst
+
+### ovs loaded
+$ bash -c lsmod | grep -w openvswitch || echo "module not loaded"
+module not loaded
+
+### mininet
+$ bash -c command -v mn && mn --version || echo "mn: MISSING"
+mn: MISSING
+
+### ovs tools
+$ bash -c command -v ovs-vsctl && ovs-vsctl --version | head -2 || echo "ovs-vsctl: MISSING"
+ovs-vsctl: MISSING
+
+### iperf3
+$ bash -c command -v iperf3 && iperf3 --version | head -1 || echo "iperf3: MISSING"
+iperf3: MISSING
+
+### tcpdump
+$ bash -c command -v tcpdump && tcpdump --version | head -1 || echo "tcpdump: MISSING"
+/usr/bin/tcpdump
+tcpdump version 4.99.7
+
+### python
+$ bash -c command -v python3 && python3 -V
+/home/x0riso/.hermes/installs/38a52bc76a7f260a/environments/b15a5b600f604049a5cbce94342ac7dd/venv/bin/python3
+Python 3.14.9
+
+### tc
+$ bash -c command -v tc && tc -V
+/usr/bin/tc
+tc utility, iproute2-7.3.0, libbpf 1.8.0
+
+### docker images
+$ docker images --format {{.Repository}}:{{.Tag}} {{.Size}}
+telecom-lab-django:0.1 230MB
+telecom-lab-correlation:1.0 176MB
+telecom-lab-correlation:1.2 176MB
+telecom-lab-correlation:1.1 176MB
+telecom-lab-capture:1.0 15.4MB
+telecom-lab-jenkins:2.580.1-jdk21 1.18GB
+telecom-lab-selenium:1.0 3.29GB
+telecom-lab-nginx:p2 250MB
+telecom-lab-ueransim:3.3.0-p2 185MB
+nginx:alpine 95.7MB
+alpine:3.22 13.8MB
+python:3.12-slim 178MB
+nginx:latest 243MB
+ghcr.io/zaproxy/zaproxy:stable 3.73GB
+networkstatic/iperf3:latest 119MB
+docker_open5gs:latest 2.18GB
+ghcr.io/herlesupreeth/docker_open5gs:master 2.18GB
+docker_ueransim:latest 309MB
+ghcr.io/herlesupreeth/docker_ueransim:master 309MB
+docker_metrics:latest 934MB
+ghcr.io/herlesupreeth/docker_metrics:master 934MB
+jasonish/suricata:8.0 591MB
+curlimages/curl:latest 37MB
+ubuntu:jammy 118MB
+selenium/standalone-chrome:155.0-20261010 3.3GB
+aquasec/trivy:0.75.0 262MB
+jenkins/jenkins:2.580.1-jdk21 718MB
+anchore/syft:v1.52.0 117MB
+bkimminich/juice-shop:v20.2.0 502MB
+mongo:6.0 1.1GB
+
+### docker networks
+$ docker network ls --format {{.Name}} {{.Driver}}
+app-net bridge
+bridge bridge
+dn-net bridge
+docker_open5gs_default bridge
+host host
+none null
+security-net bridge
+
+### docker containers
+$ docker ps -a --format {{.Names}} {{.Image}} {{.Status}}
+scenario-b-nginx telecom-lab-nginx:p2 Up 2 hours
+nr_ue telecom-lab-ueransim:3.3.0-p2 Exited (255) 2 hours ago
+nr_gnb telecom-lab-ueransim:3.3.0-p2 Exited (255) 2 hours ago
+upf docker_open5gs Exited (255) 2 hours ago
+scenario-b-django telecom-lab-django:0.1 Up 2 hours (healthy)
+juice-shop bkimminich/juice-shop:v20.2.0 Up 2 hours
+scenario-b-selenium telecom-lab-selenium:1.0 Up 2 hours
+scenario-b-jenkins telecom-lab-jenkins:2.580.1-jdk21 Up 2 hours (healthy)
+sb-iperf3 networkstatic/iperf3:latest Up 2 hours
+smf docker_open5gs Exited (255) 2 hours ago
+amf docker_open5gs Exited (255) 2 hours ago
+nssf docker_open5gs Exited (255) 2 hours ago
+udr docker_open5gs Exited (255) 2 hours ago
+ausf docker_open5gs Exited (255) 2 hours ago
+bsf docker_open5gs Exited (255) 2 hours ago
+pcf docker_open5gs Exited (255) 2 hours ago
+udm docker_open5gs Exited (255) 2 hours ago
+scp docker_open5gs Exited (255) 2 hours ago
+webui docker_open5gs Exited (255) 2 hours ago
+nrf docker_open5gs Exited (255) 2 hours ago
+mongo mongo:6.0 Exited (255) 2 hours ago
+
+### ports in use
+$ bash -c ss -lntup 2>/dev/null | grep -E ":(6633|36421|36422|38412)\b" || echo "none of 6633/36421/36422/38412 is listening"
+none of 6633/36421/36422/38412 is listening
+
+### gh auth
+$ bash -c gh auth status 2>&1 | sed -n "1,4p"
+github.com
+  ✓ Logged in to github.com account javiverdu (keyring)
+  - Active account: true
+  - Git operations protocol: https

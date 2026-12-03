@@ -1,0 +1,66 @@
+# ============================================================
+# 5G-3-SDN-ORAN - .gitignore
+# ============================================================
+
+# ---------- Raw captures and bulky experiment output ----------
+*.pcap
+*.pcapng
+*.cap
+results/raw/
+scenario-a-sdn/experiments/*/
+!scenario-a-sdn/experiments/.gitkeep
+scenario-b-oran/runs/*/
+!scenario-b-oran/runs/.gitkeep
+
+# ---------- Inherited / fetched sources (pinned by script) ----------
+core/upstream/
+scenario-b-oran/vendor/
+
+# ---------- Secrets and local configuration ----------
+.env
+*.env.local
+!*.env.example
+secrets/
+*.key
+*.pem
+
+# ---------- Logs and temporary files ----------
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ---------- Editors / IDEs ----------
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# ---------- Docker local overrides ----------
+docker-compose.override.yml
+
+# ---------- Defence material (kept outside the deliverable) ----------
+SEGUIMIENTO.md
+DEFENSA.md
+docs/presentation*
+docs/defense*
+presentation/
+
+# ---------- OS / VM artefacts ----------
+*.iso
+*.vdi
+*.vmdk
