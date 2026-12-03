@@ -18,8 +18,8 @@ before it is observed.
 
 | ID | Check | Command | Expected | Observed | Evidence | Status |
 |---|---|---|---|---|---|---|
-| A1 | Mininet + OVS functional | `sudo mn --test pingall` | 0 % dropped | — | — | PENDING |
-| A2 | Two-host baseline and clean teardown | `scenario-a-sdn/scripts/verify-a2.sh` | ping 0 % loss, no bridges left | — | — | PENDING |
+| A1 | Mininet + OVS functional | `sudo ./scenario-a-sdn/scripts/verify-a1.sh` | 0 % dropped, OVS sane | 2/2 at 0 % dropped in 5.17 s; both daemons active; openvswitch module loaded; bridge create/delete OK; no residual bridges, processes or interfaces | `results/a1-environment.txt` | PASS |
+| A2 | Two-host baseline and clean teardown | `sudo ./scenario-a-sdn/scripts/verify-a2.sh` | ping 0 % loss, no bridges left | 2/2 at 0 % dropped in 0.105 s with `--controller none` (0 controllers started); clean teardown | `results/a2-baseline.txt` | PASS |
 | A3 | Reference topology and shaping | `scenario-a-sdn/scripts/verify-a3.sh` | 6 links, tbf+netem qdiscs everywhere | — | — | PENDING |
 | A4 | OS-Ken container and listener | `docker logs scenario-a-osken`, `ss -ltnp \| grep 6633` | listening, no fatal errors | — | — | PENDING |
 | A5 | OpenFlow 1.3 sessions | `ovs-vsctl get controller ...`, `ovs-ofctl dump-flows` | 3 sessions, DPIDs 1/2/3, OF1.3 | — | — | PENDING |

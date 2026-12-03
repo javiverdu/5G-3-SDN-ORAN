@@ -26,11 +26,13 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
 
 ## A — Scenario A (BASIC): SDN deployment, measurement, observability
 
-- [ ] **A1** Host preparation and verification. Mininet creates a basic
+- [x] **A1** Host preparation and verification. Mininet creates a basic
       topology, OVS creates/removes bridges, controller port reachable.
       *Gate:* `mn --test pingall` 0 % loss, OVS clean afterwards.
-- [ ] **A2** Two-host OVS baseline without external controller; ping 0 % loss;
+      *Done:* `results/a1-environment.txt` (2/2, 0 % dropped).
+- [x] **A2** Two-host OVS baseline without external controller; ping 0 % loss;
       cleanup leaves no bridges, no `mn` processes, no stale veths.
+      *Done:* `results/a2-baseline.txt` (2/2, 0 controllers, clean teardown).
 - [ ] **A3** Reference topology `scenario-a-sdn/topology/scenario_a.py`:
       s1–s2–s3 linear, h1/h2 on s1, h3/h4 on s3, fixed IPs and DPIDs, TCLink
       **TBF** 100 Mbit/s / 1 ms / 0 % / 1000 packets.

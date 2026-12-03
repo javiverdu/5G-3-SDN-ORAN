@@ -1,0 +1,73 @@
+# A1 — host preparation and verification
+# generated: 2026-12-03T17:02:59+02:00
+# host: t14g2
+
+### versions
+mn           /usr/bin/mn
+ovs-vsctl    /usr/bin/ovs-vsctl
+ovs-ofctl    /usr/bin/ovs-ofctl
+ovs-appctl   /usr/bin/ovs-appctl
+iperf3       /usr/bin/iperf3
+tcpdump      /usr/bin/tcpdump
+tc           /usr/bin/tc
+mininet      2.3.1b4
+ovs          ovs-vsctl (Open vSwitch) 4.0.0
+iperf3       iperf 3.22.1 (cJSON 1.7.15)
+tcpdump      tcpdump version 4.99.7
+python3      Python 3.14.10
+kernel       7.3.6-1-cachyos
+
+### services and kernel module
+[ok]   ovsdb-server active
+[ok]   ovs-vswitchd active
+[ok]   openvswitch module loaded: 225280 refs
+
+### clean slate before the test
+[ok]   no OVS bridges before the test
+
+### OVS bridge create / delete
+[ok]   br-a1-test created
+[ok]   br-a1-test visible to ovs-vsctl
+[ok]   br-a1-test deleted
+[ok]   br-a1-test gone after delete
+
+### Mininet basic topology (OVS kernel switch, Mininet's internal controller)
+*** Creating network
+*** Adding controller
+*** Adding hosts:
+h1 h2 
+*** Adding switches:
+s1 
+*** Adding links:
+(h1, s1) (h2, s1) 
+*** Configuring hosts
+h1 h2 
+*** Starting controller
+c0 
+*** Starting 1 switches
+s1 ...
+*** Waiting for switches to connect
+s1 
+*** Ping: testing ping reachability
+h1 -> h2 
+h2 -> h1 
+*** Results: 0% dropped (2/2 received)
+*** Stopping 1 controllers
+c0 
+*** Stopping 2 links
+..
+*** Stopping 1 switches
+s1 
+*** Stopping 2 hosts
+h1 h2 
+*** Done
+completed in 5.167 seconds
+[ok]   pingall 0% dropped
+
+### cleanup after the test
+[ok]   no OVS bridges left
+[ok]   no stale mininet/controller processes
+[ok]   no leftover Mininet interfaces
+
+### verdict
+A1 PASS
