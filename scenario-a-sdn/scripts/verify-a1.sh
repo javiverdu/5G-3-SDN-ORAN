@@ -46,8 +46,11 @@ for svc in ovsdb-server ovs-vswitchd; do
     state=$(systemctl is-active "$svc" 2>&1)
     [[ "$state" == "active" ]] && ok "$svc active" || fail "$svc is $state"
 done
-if lsmod | grep -qw openvswitch; then
-    ok "openvswitch module loaded: $(lsmod | awk '$1=="openvswitch"{print $2" refs"}')"
+# Capture first: `lsmod | grep -q` gets SIGPIPE from grep -q and, under
+# `set -o pipefail`, the pipeline would report 141 even on a successful match.
+MODULES=$(lsmod)
+if grep -qw openvswitch <<<"$MODULES"; then
+    ok "openvswitch module loaded: $(awk '$1=="openvswitch"{print $2" refs"}' <<<"$MODULES")"
 else
     fail "openvswitch module not loaded"
 fi

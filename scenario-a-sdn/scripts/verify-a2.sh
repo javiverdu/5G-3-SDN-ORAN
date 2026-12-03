@@ -35,7 +35,10 @@ mn -c >/dev/null 2>&1 || true
 [[ -z "$(ovs-vsctl list-br 2>/dev/null)" ]] && ok "no OVS bridges" || fail "pre-existing bridges"
 
 hdr "controller check before the run"
-if ss -ltn 2>/dev/null | grep -qE ':(6633|6653)\b'; then
+# Capture first: a `| grep -q` pipeline would die with SIGPIPE (141) under
+# pipefail as soon as grep matches.
+LISTEN=$(ss -ltn 2>/dev/null || true)
+if grep -qE ':(6633|6653)\b' <<<"$LISTEN"; then
     fail "something is already listening on 6633/6653"
 else
     ok "no controller listening on 6633/6653"
