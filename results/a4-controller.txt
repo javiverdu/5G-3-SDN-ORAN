@@ -1,0 +1,51 @@
+# A4 — Dockerized OS-Ken controller
+# generated: 2026-12-07T00:03:39+02:00
+# host: t14g2
+
+### image
+[ok]   image present: telecom-lab-osken:1.0
+id=sha256:f4f1490c5e5aa7dc726ddb632baa0bce9c393a62b653ce0b22173092f166fd36 created=2026-12-07T00:03:27.773674012+02:00 labels={"org.opencontainers.image.description":"OS-Ken 3.1.1 SDN controller for Project 3 Scenario A","org.opencontainers.image.source":"https://github.com/javiverdu/5G-3-SDN-ORAN","org.opencontainers.image.title":"telecom-lab-osken","org.opencontainers.image.version":"1.0"}
+[ok]   os-ken 3.1.1 installed in the image
+
+### container
+[ok]   container scenario-a-osken is running
+[ok]   network mode: host
+
+### listener
+[ok]   TCP 6633 is listening
+    LISTEN 0      50                                    0.0.0.0:6633       0.0.0.0:*
+
+### application loaded
+[ok]   OS-Ken loaded l2_learning.py
+[ok]   application instantiated (BRICK)
+[ok]   no Traceback/CRITICAL/ERROR in the controller log
+[ok]   known eventlet warning present (non-fatal, documented)
+
+### app syntax inside the container
+l2_learning.py parses
+[ok]   l2_learning.py parses inside the container
+
+### log tail
+    
+      import eventlet
+    1 RLock(s) were not greened, to fix this error make sure you run eventlet.monkey_patch() before importing any other modules.
+    loading app /app/l2_learning.py
+    loading app os_ken.controller.ofp_handler
+    instantiating app /app/l2_learning.py of ScenarioALearningSwitch
+    instantiating app os_ken.controller.ofp_handler of OFPHandler
+    BRICK ScenarioALearningSwitch
+      CONSUMES EventOFPPacketIn
+      CONSUMES EventOFPSwitchFeatures
+    BRICK ofp_event
+      PROVIDES EventOFPPacketIn TO {'ScenarioALearningSwitch': {'main'}}
+      PROVIDES EventOFPSwitchFeatures TO {'ScenarioALearningSwitch': {'config'}}
+      CONSUMES EventOFPEchoReply
+      CONSUMES EventOFPEchoRequest
+      CONSUMES EventOFPErrorMsg
+      CONSUMES EventOFPHello
+      CONSUMES EventOFPPortDescStatsReply
+      CONSUMES EventOFPPortStatus
+      CONSUMES EventOFPSwitchFeatures
+
+### verdict
+A4 PASS

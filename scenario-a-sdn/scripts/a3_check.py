@@ -116,7 +116,7 @@ def main():
 
         print('\n### forwarding (standalone OVS, no controller)')
         loss = net.pingAll()
-        check(loss == 0, 'pingall 0 %% dropped', 'loss %.1f %%' % loss)
+        check(loss == 0, 'pingall 0 % dropped', 'loss %.1f %%' % loss)
     finally:
         net.stop()
 

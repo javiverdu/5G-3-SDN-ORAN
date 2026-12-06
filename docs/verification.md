@@ -20,8 +20,8 @@ before it is observed.
 |---|---|---|---|---|---|---|
 | A1 | Mininet + OVS functional | `sudo ./scenario-a-sdn/scripts/verify-a1.sh` | 0 % dropped, OVS sane | 2/2 at 0 % dropped in 5.17 s; both daemons active; openvswitch module loaded; bridge create/delete OK; no residual bridges, processes or interfaces | `results/a1-environment.txt` | PASS |
 | A2 | Two-host baseline and clean teardown | `sudo ./scenario-a-sdn/scripts/verify-a2.sh` | ping 0 % loss, no bridges left | 2/2 at 0 % dropped in 0.105 s with `--controller none` (0 controllers started); clean teardown | `results/a2-baseline.txt` | PASS |
-| A3 | Reference topology and shaping | `scenario-a-sdn/scripts/verify-a3.sh` | 6 links, tbf+netem qdiscs everywhere | — | — | PENDING |
-| A4 | OS-Ken container and listener | `docker logs scenario-a-osken`, `ss -ltnp \| grep 6633` | listening, no fatal errors | — | — | PENDING |
+| A3 | Reference topology and shaping | `sudo ./scenario-a-sdn/scripts/verify-a3.sh` | 6 links, tbf+netem qdiscs everywhere | 4 hosts / 3 switches / 6 links; DPIDs 1/2/3 with 3/2/3 ports; 60 shaping checks on the 12 link ends (`tbf rate 100Mbit` + `netem limit 1000 delay 1ms`); pingall 0 %; clean teardown | `results/a3-topology.txt` | PASS |
+| A4 | OS-Ken container and listener | `./scenario-a-sdn/scripts/verify-a4.sh` | listening, no fatal errors | image `telecom-lab-osken:1.0` (`sha256:f4f1490c5e5a`) with os-ken 3.1.1; container running with host networking; TCP 6633 listening; `l2_learning.py` loaded and instantiated (BRICK); no Traceback/CRITICAL/ERROR; known non-fatal eventlet RLock warning | `results/a4-controller.txt` | PASS |
 | A5 | OpenFlow 1.3 sessions | `ovs-vsctl get controller ...`, `ovs-ofctl dump-flows` | 3 sessions, DPIDs 1/2/3, OF1.3 | — | — | PENDING |
 | A6 | Learning-switch behaviour | `pingall` + `ovs-ofctl dump-flows` + controller log | 0 % loss, table-miss + learned path rules | — | — | PENDING |
 | A7 | Traffic characterisation | `scenario-a-sdn/measurement/experiment.sh 50 80 100` | offered vs received recorded, saturation documented | — | — | PENDING |

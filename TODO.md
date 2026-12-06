@@ -33,13 +33,15 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
 - [x] **A2** Two-host OVS baseline without external controller; ping 0 % loss;
       cleanup leaves no bridges, no `mn` processes, no stale veths.
       *Done:* `results/a2-baseline.txt` (2/2, 0 controllers, clean teardown).
-- [ ] **A3** Reference topology `scenario-a-sdn/topology/scenario_a.py`:
+- [x] **A3** Reference topology `scenario-a-sdn/topology/scenario_a.py`:
       s1–s2–s3 linear, h1/h2 on s1, h3/h4 on s3, fixed IPs and DPIDs, TCLink
       **TBF** 100 Mbit/s / 1 ms / 0 % / 1000 packets.
       *Gate:* 6 links up, `tc qdisc` shows tbf+netem on every interface.
-- [ ] **A4** OS-Ken `3.1.1` image `telecom-lab-osken:1.0`, container
+      *Done:* `results/a3-topology.txt` (60 shaping checks, pingall 0 %).
+- [x] **A4** OS-Ken `3.1.1` image `telecom-lab-osken:1.0`, container
       `scenario-a-osken` host network, listening on `6633`, learning-switch app
       loaded, no fatal errors. Controller starts **before** the switches.
+      *Done:* `results/a4-controller.txt` (listening, BRICK, no Traceback).
 - [ ] **A5** OpenFlow 1.3 integration, fail-secure mode; three sessions, three
       DPIDs, protocol 1.3 shown by `ovs-vsctl`.
 - [ ] **A6** Learning switch: table-miss rule, packet-in, MAC learning, flood,
