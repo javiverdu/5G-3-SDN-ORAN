@@ -129,8 +129,15 @@ def main():
     for name, dpid in SWITCHES:
         check('switch connected dpid=%s' % dpid in new,
               'controller logged %s (%s)' % (dpid, name))
+    check('Traceback' not in new and 'Exception occurred during handler' not in new,
+          "no exception in this run's controller handlers")
     print('--- new controller log lines ---')
-    print(new.strip() or '(none)')
+    # Summarise: packet-in/flood noise is expected from IPv6 link-local traffic;
+    # the connection and flow-mod lines are the evidence.
+    for line in new.splitlines():
+        if any(tag in line for tag in ('switch connected', 'flow-mod',
+                                       'Exception', 'Traceback')):
+            print(line)
 
     print('\n### verdict')
     if FAILS == 0:

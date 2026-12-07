@@ -1,0 +1,731 @@
+# A5 — OpenFlow 1.3 integration and fail-secure mode
+# generated: 2026-12-07T12:15:58+02:00
+# host: t14g2
+
+### controller container
+[ok]   scenario-a-osken is running
+
+### OpenFlow sessions
+[ok]   all switches connected within 20 s
+[ok]   s1 controller is_connected
+[ok]   s1 DPID 0000000000000001
+[ok]   s1 fail_mode secure
+[ok]   s1 protocols include OpenFlow13
+[ok]   s2 controller is_connected
+[ok]   s2 DPID 0000000000000002
+[ok]   s2 fail_mode secure
+[ok]   s2 protocols include OpenFlow13
+[ok]   s3 controller is_connected
+[ok]   s3 DPID 0000000000000003
+[ok]   s3 fail_mode secure
+[ok]   s3 protocols include OpenFlow13
+
+### table-miss installed by the controller
+[ok]   s1 has the controller table-miss entry
+[ok]   s2 has the controller table-miss entry
+[ok]   s3 has the controller table-miss entry
+
+### flow table (evidence)
+$ ovs-ofctl -O OpenFlow13 dump-flows s1
+cookie=0x0, duration=5.246s, table=0, n_packets=69, n_bytes=9683, priority=0 actions=CONTROLLER:65535
+$ ovs-ofctl -O OpenFlow13 dump-flows s2
+cookie=0x0, duration=5.240s, table=0, n_packets=70, n_bytes=10109, priority=0 actions=CONTROLLER:65535
+$ ovs-ofctl -O OpenFlow13 dump-flows s3
+cookie=0x0, duration=5.230s, table=0, n_packets=72, n_bytes=10814, priority=0 actions=CONTROLLER:65535
+
+### controller log for this run
+[FAIL] controller logged 0000000000000001 (s1)
+[FAIL] controller logged 0000000000000002 (s2)
+[FAIL] controller logged 0000000000000003 (s3)
+--- new controller log lines ---
+connected socket:<eventlet.greenio.base.GreenSocket object at 0x7fccf3a63fd0> address:('127.0.0.1', 40986)
+connected socket:<eventlet.greenio.base.GreenSocket object at 0x7fccf3bc2110> address:('127.0.0.1', 41000)
+hello ev <os_ken.controller.ofp_event.EventOFPHello object at 0x7fccf37a5490>
+move onto config mode
+EVENT ofp_event->ScenarioALearningSwitch EventOFPSwitchFeatures
+switch features ev version=0x4,msg_type=0x6,msg_len=0x20,xid=0xa55753a8,OFPSwitchFeatures(auxiliary_id=0,capabilities=79,datapath_id=1,n_buffers=0,n_tables=254)
+flow-mod dpid=0000000000000001 priority=0 match=OFPMatch(oxm_fields={}) actions=[OFPActionOutput(len=16,max_len=65535,port=4294967293,type=0)] buffer=none
+ScenarioALearningSwitch: Exception occurred during handler processing. Backtrace from offending handler [switch_features_handler] servicing event [EventOFPSwitchFeatures] follows.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/os_ken/base/app_manager.py", line 289, in _event_loop
+    handler(ev)
+  File "/app/l2_learning.py", line 77, in switch_features_handler
+    ports = sorted(port.port_no for port in ev.msg.ports)
+                                            ^^^^^^^^^^^^
+AttributeError: 'OFPSwitchFeatures' object has no attribute 'ports'
+move onto main mode
+connected socket:<eventlet.greenio.base.GreenSocket object at 0x7fccf3bc01d0> address:('127.0.0.1', 41016)
+hello ev <os_ken.controller.ofp_event.EventOFPHello object at 0x7fccf3bb2cd0>
+move onto config mode
+EVENT ofp_event->ScenarioALearningSwitch EventOFPSwitchFeatures
+switch features ev version=0x4,msg_type=0x6,msg_len=0x20,xid=0xeea3dbf9,OFPSwitchFeatures(auxiliary_id=0,capabilities=79,datapath_id=2,n_buffers=0,n_tables=254)
+flow-mod dpid=0000000000000002 priority=0 match=OFPMatch(oxm_fields={}) actions=[OFPActionOutput(len=16,max_len=65535,port=4294967293,type=0)] buffer=none
+ScenarioALearningSwitch: Exception occurred during handler processing. Backtrace from offending handler [switch_features_handler] servicing event [EventOFPSwitchFeatures] follows.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/os_ken/base/app_manager.py", line 289, in _event_loop
+    handler(ev)
+  File "/app/l2_learning.py", line 77, in switch_features_handler
+    ports = sorted(port.port_no for port in ev.msg.ports)
+                                            ^^^^^^^^^^^^
+AttributeError: 'OFPSwitchFeatures' object has no attribute 'ports'
+move onto main mode
+connected socket:<eventlet.greenio.base.GreenSocket object at 0x7fccf3bb1f90> address:('127.0.0.1', 41018)
+hello ev <os_ken.controller.ofp_event.EventOFPHello object at 0x7fccf3ba97d0>
+move onto config mode
+EVENT ofp_event->ScenarioALearningSwitch EventOFPSwitchFeatures
+switch features ev version=0x4,msg_type=0x6,msg_len=0x20,xid=0xefb0c44a,OFPSwitchFeatures(auxiliary_id=0,capabilities=79,datapath_id=3,n_buffers=0,n_tables=254)
+flow-mod dpid=0000000000000003 priority=0 match=OFPMatch(oxm_fields={}) actions=[OFPActionOutput(len=16,max_len=65535,port=4294967293,type=0)] buffer=none
+ScenarioALearningSwitch: Exception occurred during handler processing. Backtrace from offending handler [switch_features_handler] servicing event [EventOFPSwitchFeatures] follows.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/os_ken/base/app_manager.py", line 289, in _event_loop
+    handler(ev)
+  File "/app/l2_learning.py", line 77, in switch_features_handler
+    ports = sorted(port.port_no for port in ev.msg.ports)
+                                            ^^^^^^^^^^^^
+AttributeError: 'OFPSwitchFeatures' object has no attribute 'ports'
+move onto main mode
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=66:f8:0e:cd:a8:9f dst=33:33:ff:cd:a8:9f
+flood dpid=0000000000000003 dst=33:33:ff:cd:a8:9f unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=2 src=06:64:c8:cb:aa:b5 dst=33:33:ff:cb:aa:b5
+flood dpid=0000000000000003 dst=33:33:ff:cb:aa:b5 unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=06:64:c8:cb:aa:b5 dst=33:33:ff:cb:aa:b5
+flood dpid=0000000000000002 dst=33:33:ff:cb:aa:b5 unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=06:64:c8:cb:aa:b5 dst=33:33:ff:cb:aa:b5
+flood dpid=0000000000000001 dst=33:33:ff:cb:aa:b5 unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=1 src=72:ec:ba:77:7b:47 dst=33:33:00:00:00:16
+flood dpid=0000000000000001 dst=33:33:00:00:00:16 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=72:ec:ba:77:7b:47 dst=33:33:00:00:00:16
+flood dpid=0000000000000002 dst=33:33:00:00:00:16 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=72:ec:ba:77:7b:47 dst=33:33:00:00:00:16
+flood dpid=0000000000000003 dst=33:33:00:00:00:16 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=3 src=ea:e3:73:c1:b1:f1 dst=33:33:ff:c1:b1:f1
+flood dpid=0000000000000003 dst=33:33:ff:c1:b1:f1 unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=ea:e3:73:c1:b1:f1 dst=33:33:ff:c1:b1:f1
+flood dpid=0000000000000002 dst=33:33:ff:c1:b1:f1 unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=ea:e3:73:c1:b1:f1 dst=33:33:ff:c1:b1:f1
+flood dpid=0000000000000001 dst=33:33:ff:c1:b1:f1 unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:ff:3f:70:4d
+flood dpid=0000000000000002 dst=33:33:ff:3f:70:4d unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:ff:3f:70:4d
+flood dpid=0000000000000003 dst=33:33:ff:3f:70:4d unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=ce:81:58:0b:72:f3 dst=33:33:00:00:00:16
+flood dpid=0000000000000001 dst=33:33:00:00:00:16 unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=2 src=16:ca:97:71:9e:39 dst=33:33:ff:71:9e:39
+flood dpid=0000000000000001 dst=33:33:ff:71:9e:39 unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=16:ca:97:71:9e:39 dst=33:33:ff:71:9e:39
+flood dpid=0000000000000002 dst=33:33:ff:71:9e:39 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=16:ca:97:71:9e:39 dst=33:33:ff:71:9e:39
+flood dpid=0000000000000003 dst=33:33:ff:71:9e:39 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=66:f8:0e:cd:a8:9f dst=33:33:00:00:00:16
+flood dpid=0000000000000003 dst=33:33:00:00:00:16 unknown, in_port=1
+packet-in dpid=0000000000000003 in_port=3 src=ea:e3:73:c1:b1:f1 dst=33:33:00:00:00:16
+flood dpid=0000000000000003 dst=33:33:00:00:00:16 unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=ea:e3:73:c1:b1:f1 dst=33:33:00:00:00:16
+flood dpid=0000000000000002 dst=33:33:00:00:00:16 unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=ea:e3:73:c1:b1:f1 dst=33:33:00:00:00:16
+flood dpid=0000000000000001 dst=33:33:00:00:00:16 unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:16
+flood dpid=0000000000000002 dst=33:33:00:00:00:16 unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=2 src=06:64:c8:cb:aa:b5 dst=33:33:00:00:00:16
+flood dpid=0000000000000003 dst=33:33:00:00:00:16 unknown, in_port=2
+packet-in dpid=0000000000000001 in_port=3 src=ce:81:58:0b:72:f3 dst=33:33:ff:0b:72:f3
+flood dpid=0000000000000001 dst=33:33:ff:0b:72:f3 unknown, in_port=3
+packet-in dpid=0000000000000001 in_port=2 src=16:ca:97:71:9e:39 dst=33:33:00:00:00:16
+flood dpid=0000000000000001 dst=33:33:00:00:00:16 unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:16
+flood dpid=0000000000000001 dst=33:33:00:00:00:16 unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=16:ca:97:71:9e:39 dst=33:33:00:00:00:16
+flood dpid=0000000000000002 dst=33:33:00:00:00:16 unknown, in_port=1
+packet-in dpid=0000000000000002 in_port=2 src=06:64:c8:cb:aa:b5 dst=33:33:00:00:00:16
+flood dpid=0000000000000002 dst=33:33:00:00:00:16 unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=06:64:c8:cb:aa:b5 dst=33:33:00:00:00:16
+flood dpid=0000000000000001 dst=33:33:00:00:00:16 unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=16:ca:97:71:9e:39 dst=33:33:00:00:00:16
+flood dpid=0000000000000003 dst=33:33:00:00:00:16 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:16
+flood dpid=0000000000000002 dst=33:33:00:00:00:16 unknown, in_port=1
+packet-in dpid=0000000000000002 in_port=2 src=fe:eb:77:b6:f0:c0 dst=33:33:ff:b6:f0:c0
+flood dpid=0000000000000002 dst=33:33:ff:b6:f0:c0 unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=fe:eb:77:b6:f0:c0 dst=33:33:ff:b6:f0:c0
+flood dpid=0000000000000001 dst=33:33:ff:b6:f0:c0 unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:16
+flood dpid=0000000000000003 dst=33:33:00:00:00:16 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=1 src=72:ec:ba:77:7b:47 dst=33:33:00:00:00:16
+flood dpid=0000000000000001 dst=33:33:00:00:00:16 unknown, in_port=1
+packet-in dpid=0000000000000001 in_port=1 src=72:ec:ba:77:7b:47 dst=33:33:00:00:00:02
+flood dpid=0000000000000001 dst=33:33:00:00:00:02 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=72:ec:ba:77:7b:47 dst=33:33:00:00:00:16
+flood dpid=0000000000000002 dst=33:33:00:00:00:16 unknown, in_port=1
+packet-in dpid=0000000000000002 in_port=1 src=72:ec:ba:77:7b:47 dst=33:33:00:00:00:02
+flood dpid=0000000000000002 dst=33:33:00:00:00:02 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=72:ec:ba:77:7b:47 dst=33:33:00:00:00:16
+flood dpid=0000000000000003 dst=33:33:00:00:00:16 unknown, in_port=1
+packet-in dpid=0000000000000003 in_port=1 src=72:ec:ba:77:7b:47 dst=33:33:00:00:00:02
+flood dpid=0000000000000003 dst=33:33:00:00:00:02 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=66:f8:0e:cd:a8:9f dst=33:33:00:00:00:16
+flood dpid=0000000000000003 dst=33:33:00:00:00:16 unknown, in_port=1
+packet-in dpid=0000000000000003 in_port=1 src=66:f8:0e:cd:a8:9f dst=33:33:00:00:00:02
+flood dpid=0000000000000003 dst=33:33:00:00:00:02 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=66:f8:0e:cd:a8:9f dst=33:33:00:00:00:16
+flood dpid=0000000000000003 dst=33:33:00:00:00:16 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=66:f8:0e:cd:a8:9f dst=33:33:00:01:00:03
+flood dpid=0000000000000003 dst=33:33:00:01:00:03 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=66:f8:0e:cd:a8:9f dst=33:33:00:00:00:16
+flood dpid=0000000000000003 dst=33:33:00:00:00:16 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=66:f8:0e:cd:a8:9f dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=1 src=72:ec:ba:77:7b:47 dst=33:33:00:00:00:16
+flood dpid=0000000000000001 dst=33:33:00:00:00:16 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=72:ec:ba:77:7b:47 dst=33:33:00:00:00:16
+flood dpid=0000000000000002 dst=33:33:00:00:00:16 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=72:ec:ba:77:7b:47 dst=33:33:00:00:00:16
+flood dpid=0000000000000003 dst=33:33:00:00:00:16 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=2 src=06:64:c8:cb:aa:b5 dst=33:33:00:00:00:16
+flood dpid=0000000000000003 dst=33:33:00:00:00:16 unknown, in_port=2
+packet-in dpid=0000000000000003 in_port=2 src=06:64:c8:cb:aa:b5 dst=33:33:00:00:00:02
+flood dpid=0000000000000003 dst=33:33:00:00:00:02 unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=06:64:c8:cb:aa:b5 dst=33:33:00:00:00:16
+flood dpid=0000000000000002 dst=33:33:00:00:00:16 unknown, in_port=2
+packet-in dpid=0000000000000002 in_port=2 src=06:64:c8:cb:aa:b5 dst=33:33:00:00:00:02
+flood dpid=0000000000000002 dst=33:33:00:00:00:02 unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=06:64:c8:cb:aa:b5 dst=33:33:00:00:00:16
+flood dpid=0000000000000001 dst=33:33:00:00:00:16 unknown, in_port=3
+packet-in dpid=0000000000000001 in_port=3 src=06:64:c8:cb:aa:b5 dst=33:33:00:00:00:02
+flood dpid=0000000000000001 dst=33:33:00:00:00:02 unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=66:f8:0e:cd:a8:9f dst=33:33:00:01:00:03
+flood dpid=0000000000000003 dst=33:33:00:01:00:03 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=66:f8:0e:cd:a8:9f dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=66:f8:0e:cd:a8:9f dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:16
+flood dpid=0000000000000002 dst=33:33:00:00:00:16 unknown, in_port=1
+packet-in dpid=0000000000000002 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:02
+flood dpid=0000000000000002 dst=33:33:00:00:00:02 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=3 src=ea:e3:73:c1:b1:f1 dst=33:33:00:00:00:16
+flood dpid=0000000000000003 dst=33:33:00:00:00:16 unknown, in_port=3
+packet-in dpid=0000000000000003 in_port=3 src=ea:e3:73:c1:b1:f1 dst=33:33:00:00:00:02
+flood dpid=0000000000000003 dst=33:33:00:00:00:02 unknown, in_port=3
+packet-in dpid=0000000000000003 in_port=1 src=66:f8:0e:cd:a8:9f dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:16
+flood dpid=0000000000000003 dst=33:33:00:00:00:16 unknown, in_port=1
+packet-in dpid=0000000000000003 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:02
+flood dpid=0000000000000003 dst=33:33:00:00:00:02 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=ea:e3:73:c1:b1:f1 dst=33:33:00:00:00:16
+flood dpid=0000000000000002 dst=33:33:00:00:00:16 unknown, in_port=2
+packet-in dpid=0000000000000002 in_port=2 src=ea:e3:73:c1:b1:f1 dst=33:33:00:00:00:02
+flood dpid=0000000000000002 dst=33:33:00:00:00:02 unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:16
+flood dpid=0000000000000002 dst=33:33:00:00:00:16 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=ea:e3:73:c1:b1:f1 dst=33:33:00:00:00:16
+flood dpid=0000000000000001 dst=33:33:00:00:00:16 unknown, in_port=3
+packet-in dpid=0000000000000001 in_port=3 src=ea:e3:73:c1:b1:f1 dst=33:33:00:00:00:02
+flood dpid=0000000000000001 dst=33:33:00:00:00:02 unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:16
+flood dpid=0000000000000003 dst=33:33:00:00:00:16 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=1
+packet-in dpid=0000000000000002 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:01:00:03
+flood dpid=0000000000000002 dst=33:33:00:01:00:03 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=66:f8:0e:cd:a8:9f dst=33:33:00:01:00:03
+flood dpid=0000000000000003 dst=33:33:00:01:00:03 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+packet-in dpid=0000000000000003 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:01:00:03
+flood dpid=0000000000000003 dst=33:33:00:01:00:03 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=66:f8:0e:cd:a8:9f dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:16
+flood dpid=0000000000000002 dst=33:33:00:00:00:16 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:16
+flood dpid=0000000000000003 dst=33:33:00:00:00:16 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=66:f8:0e:cd:a8:9f dst=33:33:00:00:00:16
+flood dpid=0000000000000003 dst=33:33:00:00:00:16 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:01:00:03
+flood dpid=0000000000000002 dst=33:33:00:01:00:03 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:01:00:03
+flood dpid=0000000000000003 dst=33:33:00:01:00:03 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=2 src=16:ca:97:71:9e:39 dst=33:33:00:00:00:16
+flood dpid=0000000000000001 dst=33:33:00:00:00:16 unknown, in_port=2
+packet-in dpid=0000000000000001 in_port=2 src=16:ca:97:71:9e:39 dst=33:33:00:00:00:02
+flood dpid=0000000000000001 dst=33:33:00:00:00:02 unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=66:f8:0e:cd:a8:9f dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=16:ca:97:71:9e:39 dst=33:33:00:00:00:16
+flood dpid=0000000000000002 dst=33:33:00:00:00:16 unknown, in_port=1
+packet-in dpid=0000000000000002 in_port=1 src=16:ca:97:71:9e:39 dst=33:33:00:00:00:02
+flood dpid=0000000000000002 dst=33:33:00:00:00:02 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=16:ca:97:71:9e:39 dst=33:33:00:00:00:16
+flood dpid=0000000000000003 dst=33:33:00:00:00:16 unknown, in_port=1
+packet-in dpid=0000000000000003 in_port=1 src=16:ca:97:71:9e:39 dst=33:33:00:00:00:02
+flood dpid=0000000000000003 dst=33:33:00:00:00:02 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=66:f8:0e:cd:a8:9f dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=2 src=06:64:c8:cb:aa:b5 dst=33:33:00:00:00:16
+flood dpid=0000000000000003 dst=33:33:00:00:00:16 unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:01:00:03
+flood dpid=0000000000000002 dst=33:33:00:01:00:03 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=06:64:c8:cb:aa:b5 dst=33:33:00:00:00:16
+flood dpid=0000000000000002 dst=33:33:00:00:00:16 unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:01:00:03
+flood dpid=0000000000000003 dst=33:33:00:01:00:03 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=06:64:c8:cb:aa:b5 dst=33:33:00:00:00:16
+flood dpid=0000000000000001 dst=33:33:00:00:00:16 unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:16
+flood dpid=0000000000000002 dst=33:33:00:00:00:16 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:16
+flood dpid=0000000000000003 dst=33:33:00:00:00:16 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=ce:81:58:0b:72:f3 dst=33:33:00:00:00:16
+flood dpid=0000000000000001 dst=33:33:00:00:00:16 unknown, in_port=3
+packet-in dpid=0000000000000001 in_port=3 src=ce:81:58:0b:72:f3 dst=33:33:00:00:00:02
+flood dpid=0000000000000001 dst=33:33:00:00:00:02 unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=ce:81:58:0b:72:f3 dst=33:33:00:00:00:16
+flood dpid=0000000000000001 dst=33:33:00:00:00:16 unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=ce:81:58:0b:72:f3 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:16
+flood dpid=0000000000000002 dst=33:33:00:00:00:16 unknown, in_port=2
+packet-in dpid=0000000000000002 in_port=2 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:02
+flood dpid=0000000000000002 dst=33:33:00:00:00:02 unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=66:f8:0e:cd:a8:9f dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:16
+flood dpid=0000000000000001 dst=33:33:00:00:00:16 unknown, in_port=3
+packet-in dpid=0000000000000001 in_port=3 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:02
+flood dpid=0000000000000001 dst=33:33:00:00:00:02 unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:16
+flood dpid=0000000000000002 dst=33:33:00:00:00:16 unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:16
+flood dpid=0000000000000001 dst=33:33:00:00:00:16 unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=ce:81:58:0b:72:f3 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+packet-in dpid=0000000000000001 in_port=3 src=ce:81:58:0b:72:f3 dst=33:33:00:01:00:03
+flood dpid=0000000000000001 dst=33:33:00:01:00:03 unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=fe:eb:77:b6:f0:c0 dst=33:33:00:01:00:03
+flood dpid=0000000000000002 dst=33:33:00:01:00:03 unknown, in_port=2
+packet-in dpid=0000000000000002 in_port=2 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=fe:eb:77:b6:f0:c0 dst=33:33:00:01:00:03
+flood dpid=0000000000000001 dst=33:33:00:01:00:03 unknown, in_port=3
+packet-in dpid=0000000000000001 in_port=3 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=66:f8:0e:cd:a8:9f dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=2
+packet-in dpid=0000000000000002 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=ce:81:58:0b:72:f3 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=ce:81:58:0b:72:f3 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=fe:eb:77:b6:f0:c0 dst=33:33:00:01:00:03
+flood dpid=0000000000000002 dst=33:33:00:01:00:03 unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=ce:81:58:0b:72:f3 dst=33:33:00:01:00:03
+flood dpid=0000000000000001 dst=33:33:00:01:00:03 unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=fe:eb:77:b6:f0:c0 dst=33:33:00:01:00:03
+flood dpid=0000000000000001 dst=33:33:00:01:00:03 unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=3 src=ea:e3:73:c1:b1:f1 dst=33:33:00:00:00:16
+flood dpid=0000000000000003 dst=33:33:00:00:00:16 unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=ea:e3:73:c1:b1:f1 dst=33:33:00:00:00:16
+flood dpid=0000000000000002 dst=33:33:00:00:00:16 unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=ea:e3:73:c1:b1:f1 dst=33:33:00:00:00:16
+flood dpid=0000000000000001 dst=33:33:00:00:00:16 unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=ce:81:58:0b:72:f3 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=66:f8:0e:cd:a8:9f dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=66:f8:0e:cd:a8:9f dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=fe:eb:77:b6:f0:c0 dst=33:33:00:01:00:03
+flood dpid=0000000000000002 dst=33:33:00:01:00:03 unknown, in_port=2
+packet-in dpid=0000000000000002 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=ce:81:58:0b:72:f3 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+packet-in dpid=0000000000000001 in_port=3 src=ce:81:58:0b:72:f3 dst=33:33:00:01:00:03
+flood dpid=0000000000000001 dst=33:33:00:01:00:03 unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=fe:eb:77:b6:f0:c0 dst=33:33:00:01:00:03
+flood dpid=0000000000000001 dst=33:33:00:01:00:03 unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:16
+flood dpid=0000000000000002 dst=33:33:00:00:00:16 unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:16
+flood dpid=0000000000000001 dst=33:33:00:00:00:16 unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=ce:81:58:0b:72:f3 dst=33:33:00:00:00:16
+flood dpid=0000000000000001 dst=33:33:00:00:00:16 unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=ce:81:58:0b:72:f3 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=66:f8:0e:cd:a8:9f dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:16
+flood dpid=0000000000000002 dst=33:33:00:00:00:16 unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=2 src=16:ca:97:71:9e:39 dst=33:33:00:00:00:16
+flood dpid=0000000000000001 dst=33:33:00:00:00:16 unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:16
+flood dpid=0000000000000001 dst=33:33:00:00:00:16 unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=16:ca:97:71:9e:39 dst=33:33:00:00:00:16
+flood dpid=0000000000000002 dst=33:33:00:00:00:16 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=16:ca:97:71:9e:39 dst=33:33:00:00:00:16
+flood dpid=0000000000000003 dst=33:33:00:00:00:16 unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=ce:81:58:0b:72:f3 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=ce:81:58:0b:72:f3 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=ce:81:58:0b:72:f3 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=ce:81:58:0b:72:f3 dst=33:33:00:00:00:16
+flood dpid=0000000000000001 dst=33:33:00:00:00:16 unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=ce:81:58:0b:72:f3 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=66:f8:0e:cd:a8:9f dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=ce:81:58:0b:72:f3 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=66:f8:0e:cd:a8:9f dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=ce:81:58:0b:72:f3 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=ce:81:58:0b:72:f3 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=66:f8:0e:cd:a8:9f dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=66:f8:0e:cd:a8:9f dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=f6:fe:4c:3f:70:4d dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=2 src=06:64:c8:cb:aa:b5 dst=33:33:00:00:00:02
+flood dpid=0000000000000003 dst=33:33:00:00:00:02 unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=06:64:c8:cb:aa:b5 dst=33:33:00:00:00:02
+flood dpid=0000000000000002 dst=33:33:00:00:00:02 unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=06:64:c8:cb:aa:b5 dst=33:33:00:00:00:02
+flood dpid=0000000000000001 dst=33:33:00:00:00:02 unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=ce:81:58:0b:72:f3 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000002 in_port=2 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000002 dst=33:33:00:00:00:fb unknown, in_port=2
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000001 in_port=3 src=fe:eb:77:b6:f0:c0 dst=33:33:00:00:00:fb
+flood dpid=0000000000000001 dst=33:33:00:00:00:fb unknown, in_port=3
+EVENT ofp_event->ScenarioALearningSwitch EventOFPPacketIn
+packet-in dpid=0000000000000003 in_port=1 src=66:f8:0e:cd:a8:9f dst=33:33:00:00:00:fb
+flood dpid=0000000000000003 dst=33:33:00:00:00:fb unknown, in_port=1
+
+### verdict
+A5 FAIL (3 check(s) failed)

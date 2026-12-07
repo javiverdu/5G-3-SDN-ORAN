@@ -67,16 +67,20 @@ class ScenarioALearningSwitch(app_manager.OSKenApp):
         ofproto = datapath.ofproto
         parser = datapath.ofproto_parser
 
+        # OpenFlow 1.3 carries no port list in the features reply (ports arrive
+        # in a separate OFPPortDescStatsReply), so log only the fields the reply
+        # actually has. Log the connection first: it is the evidence A5 looks
+        # for even if a later step fails.
+        self.logger.info(
+            "switch connected dpid=%016x n_buffers=%d n_tables=%d auxiliary_id=%d",
+            datapath.id, ev.msg.n_buffers, ev.msg.n_tables, ev.msg.auxiliary_id)
+
         # Table-miss: unmatched traffic goes to the controller, no buffering
         # so the controller always receives the full frame.
         match = parser.OFPMatch()
         actions = [parser.OFPActionOutput(ofproto.OFPP_CONTROLLER,
                                          ofproto.OFPCML_NO_BUFFER)]
         self.add_flow(datapath, TABLE_MISS_PRIORITY, match, actions)
-
-        ports = sorted(port.port_no for port in ev.msg.ports)
-        self.logger.info("switch connected dpid=%016x ports=%s",
-                         datapath.id, ports)
 
     @set_ev_cls(ofp_event.EventOFPPacketIn, MAIN_DISPATCHER)
     def packet_in_handler(self, ev):
