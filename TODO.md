@@ -42,8 +42,9 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
       `scenario-a-osken` host network, listening on `6633`, learning-switch app
       loaded, no fatal errors. Controller starts **before** the switches.
       *Done:* `results/a4-controller.txt` (listening, BRICK, no Traceback).
-- [ ] **A5** OpenFlow 1.3 integration, fail-secure mode; three sessions, three
+- [x] **A5** OpenFlow 1.3 integration, fail-secure mode; three sessions, three
       DPIDs, protocol 1.3 shown by `ovs-vsctl`.
+      *Done:* `results/a5-openflow.txt` (3 sessions, table-miss on all three).
 - [ ] **A6** Learning switch: table-miss rule, packet-in, MAC learning, flood,
       flow install. *Gate:* `pingall` 0 % loss; flow tables show the
       `h1–s1–s2–s3–h4` path with the expected port pairs; logs show

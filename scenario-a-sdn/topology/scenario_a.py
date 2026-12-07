@@ -46,14 +46,19 @@ LINK_OPTS = dict(
     use_tbf=True,         # TBF, not HTB
 )
 
-#: (node1, node2) in the order the brief describes them.
+#: (node1, node2) in creation order. The order is deliberate: it fixes the
+#: switch port map so the measured path matches the brief —
+#:   s1: h1=1, h2=2, s2=3     (h1 -> s2 is 1 -> 3)
+#:   s2: s1=1, s3=2           (s1 -> s3 is 1 -> 2)
+#:   s3: h3=1, h4=2, s2=3     (s2 -> h4 is 3 -> 2)
+#: Changing the order changes the port numbers and breaks that comparison.
 LINKS = (
     ('h1', 's1'),
     ('h2', 's1'),
     ('s1', 's2'),
-    ('s2', 's3'),
     ('h3', 's3'),
     ('h4', 's3'),
+    ('s2', 's3'),
 )
 
 
