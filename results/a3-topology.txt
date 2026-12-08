@@ -1,7 +1,47 @@
 # A3 — reference topology and traffic shaping
-# generated: 2026-12-07T00:01:19+02:00
+# generated: 2026-12-08T14:58:28+02:00
 # host: t14g2
 
+*** Error: Error: Specified qdisc kind is unknown.
+*** Error: Error: Failed to find specified qdisc.
+*** Error: Error: Specified qdisc kind is unknown.
+*** Error: Error: Failed to find specified qdisc.
+*** Error: Error: Specified qdisc kind is unknown.
+*** Error: Error: Failed to find specified qdisc.
+*** Error: Error: Specified qdisc kind is unknown.
+*** Error: Error: Failed to find specified qdisc.
+*** Error: Error: Specified qdisc kind is unknown.
+*** Error: Error: Failed to find specified qdisc.
+*** Error: Error: Specified qdisc kind is unknown.
+*** Error: Error: Failed to find specified qdisc.
+*** Error: Error: Specified qdisc kind is unknown.
+*** Error: Error: Failed to find specified qdisc.
+*** Error: Error: Specified qdisc kind is unknown.
+*** Error: Error: Failed to find specified qdisc.
+*** Error: Error: Specified qdisc kind is unknown.
+*** Error: Error: Failed to find specified qdisc.
+*** Error: Error: Specified qdisc kind is unknown.
+*** Error: Error: Failed to find specified qdisc.
+*** Error: Error: Specified qdisc kind is unknown.
+*** Error: Error: Failed to find specified qdisc.
+*** Error: Error: Specified qdisc kind is unknown.
+*** Error: Error: Failed to find specified qdisc.
+*** Error: Error: Specified qdisc kind is unknown.
+*** Error: Error: Failed to find specified qdisc.
+*** Error: Error: Specified qdisc kind is unknown.
+*** Error: Error: Failed to find specified qdisc.
+*** Error: Error: Specified qdisc kind is unknown.
+*** Error: Error: Failed to find specified qdisc.
+*** Error: Error: Specified qdisc kind is unknown.
+*** Error: Error: Failed to find specified qdisc.
+*** Error: Error: Specified qdisc kind is unknown.
+*** Error: Error: Failed to find specified qdisc.
+*** Error: Error: Specified qdisc kind is unknown.
+*** Error: Error: Failed to find specified qdisc.
+*** Error: Error: Specified qdisc kind is unknown.
+*** Error: Error: Failed to find specified qdisc.
+*** Error: Error: Specified qdisc kind is unknown.
+*** Error: Error: Failed to find specified qdisc.
 ### topology
 [ok]   four hosts
 [ok]   three switches
@@ -27,81 +67,79 @@
 
 ### traffic shaping (every interface, both link ends)
 # contract: {'bw': 100, 'delay': '1ms', 'loss': 0, 'max_queue_size': 1000, 'use_tbf': True}
-[ok]   h1/h1-eth0 has a TBF root qdisc
-[ok]   h1/h1-eth0 rate 100 Mbit/s
-[ok]   h1/h1-eth0 has a netem child
-[ok]   h1/h1-eth0 delay 1 ms
-[ok]   h1/h1-eth0 queue limit 1000 packets
-[ok]   s1/s1-eth1 has a TBF root qdisc
-[ok]   s1/s1-eth1 rate 100 Mbit/s
-[ok]   s1/s1-eth1 has a netem child
-[ok]   s1/s1-eth1 delay 1 ms
-[ok]   s1/s1-eth1 queue limit 1000 packets
-[ok]   h2/h2-eth0 has a TBF root qdisc
-[ok]   h2/h2-eth0 rate 100 Mbit/s
-[ok]   h2/h2-eth0 has a netem child
-[ok]   h2/h2-eth0 delay 1 ms
-[ok]   h2/h2-eth0 queue limit 1000 packets
-[ok]   s1/s1-eth2 has a TBF root qdisc
-[ok]   s1/s1-eth2 rate 100 Mbit/s
-[ok]   s1/s1-eth2 has a netem child
-[ok]   s1/s1-eth2 delay 1 ms
-[ok]   s1/s1-eth2 queue limit 1000 packets
-[ok]   h3/h3-eth0 has a TBF root qdisc
-[ok]   h3/h3-eth0 rate 100 Mbit/s
-[ok]   h3/h3-eth0 has a netem child
-[ok]   h3/h3-eth0 delay 1 ms
-[ok]   h3/h3-eth0 queue limit 1000 packets
-[ok]   s3/s3-eth2 has a TBF root qdisc
-[ok]   s3/s3-eth2 rate 100 Mbit/s
-[ok]   s3/s3-eth2 has a netem child
-[ok]   s3/s3-eth2 delay 1 ms
-[ok]   s3/s3-eth2 queue limit 1000 packets
-[ok]   h4/h4-eth0 has a TBF root qdisc
-[ok]   h4/h4-eth0 rate 100 Mbit/s
-[ok]   h4/h4-eth0 has a netem child
-[ok]   h4/h4-eth0 delay 1 ms
-[ok]   h4/h4-eth0 queue limit 1000 packets
-[ok]   s3/s3-eth3 has a TBF root qdisc
-[ok]   s3/s3-eth3 rate 100 Mbit/s
-[ok]   s3/s3-eth3 has a netem child
-[ok]   s3/s3-eth3 delay 1 ms
-[ok]   s3/s3-eth3 queue limit 1000 packets
-[ok]   s1/s1-eth3 has a TBF root qdisc
-[ok]   s1/s1-eth3 rate 100 Mbit/s
-[ok]   s1/s1-eth3 has a netem child
-[ok]   s1/s1-eth3 delay 1 ms
-[ok]   s1/s1-eth3 queue limit 1000 packets
-[ok]   s2/s2-eth1 has a TBF root qdisc
-[ok]   s2/s2-eth1 rate 100 Mbit/s
-[ok]   s2/s2-eth1 has a netem child
-[ok]   s2/s2-eth1 delay 1 ms
-[ok]   s2/s2-eth1 queue limit 1000 packets
-[ok]   s2/s2-eth2 has a TBF root qdisc
-[ok]   s2/s2-eth2 rate 100 Mbit/s
-[ok]   s2/s2-eth2 has a netem child
-[ok]   s2/s2-eth2 delay 1 ms
-[ok]   s2/s2-eth2 queue limit 1000 packets
-[ok]   s3/s3-eth1 has a TBF root qdisc
-[ok]   s3/s3-eth1 rate 100 Mbit/s
-[ok]   s3/s3-eth1 has a netem child
-[ok]   s3/s3-eth1 delay 1 ms
-[ok]   s3/s3-eth1 queue limit 1000 packets
+[FAIL] h1/h1-eth0 has a TBF root qdisc -> qdisc noqueue 0: root refcnt 2
+[FAIL] h1/h1-eth0 rate 100 Mbit/s -> qdisc noqueue 0: root refcnt 2
+[FAIL] h1/h1-eth0 has a netem child -> qdisc noqueue 0: root refcnt 2
+[FAIL] h1/h1-eth0 delay 1 ms -> qdisc noqueue 0: root refcnt 2
+[FAIL] h1/h1-eth0 queue limit 1000 packets -> qdisc noqueue 0: root refcnt 2
+[FAIL] s1/s1-eth1 has a TBF root qdisc -> qdisc noqueue 0: root refcnt 2
+[FAIL] s1/s1-eth1 rate 100 Mbit/s -> qdisc noqueue 0: root refcnt 2
+[FAIL] s1/s1-eth1 has a netem child -> qdisc noqueue 0: root refcnt 2
+[FAIL] s1/s1-eth1 delay 1 ms -> qdisc noqueue 0: root refcnt 2
+[FAIL] s1/s1-eth1 queue limit 1000 packets -> qdisc noqueue 0: root refcnt 2
+[FAIL] h2/h2-eth0 has a TBF root qdisc -> qdisc noqueue 0: root refcnt 2
+[FAIL] h2/h2-eth0 rate 100 Mbit/s -> qdisc noqueue 0: root refcnt 2
+[FAIL] h2/h2-eth0 has a netem child -> qdisc noqueue 0: root refcnt 2
+[FAIL] h2/h2-eth0 delay 1 ms -> qdisc noqueue 0: root refcnt 2
+[FAIL] h2/h2-eth0 queue limit 1000 packets -> qdisc noqueue 0: root refcnt 2
+[FAIL] s1/s1-eth2 has a TBF root qdisc -> qdisc noqueue 0: root refcnt 2
+[FAIL] s1/s1-eth2 rate 100 Mbit/s -> qdisc noqueue 0: root refcnt 2
+[FAIL] s1/s1-eth2 has a netem child -> qdisc noqueue 0: root refcnt 2
+[FAIL] s1/s1-eth2 delay 1 ms -> qdisc noqueue 0: root refcnt 2
+[FAIL] s1/s1-eth2 queue limit 1000 packets -> qdisc noqueue 0: root refcnt 2
+[FAIL] h3/h3-eth0 has a TBF root qdisc -> qdisc noqueue 0: root refcnt 2
+[FAIL] h3/h3-eth0 rate 100 Mbit/s -> qdisc noqueue 0: root refcnt 2
+[FAIL] h3/h3-eth0 has a netem child -> qdisc noqueue 0: root refcnt 2
+[FAIL] h3/h3-eth0 delay 1 ms -> qdisc noqueue 0: root refcnt 2
+[FAIL] h3/h3-eth0 queue limit 1000 packets -> qdisc noqueue 0: root refcnt 2
+[FAIL] s3/s3-eth1 has a TBF root qdisc -> qdisc noqueue 0: root refcnt 2
+[FAIL] s3/s3-eth1 rate 100 Mbit/s -> qdisc noqueue 0: root refcnt 2
+[FAIL] s3/s3-eth1 has a netem child -> qdisc noqueue 0: root refcnt 2
+[FAIL] s3/s3-eth1 delay 1 ms -> qdisc noqueue 0: root refcnt 2
+[FAIL] s3/s3-eth1 queue limit 1000 packets -> qdisc noqueue 0: root refcnt 2
+[FAIL] h4/h4-eth0 has a TBF root qdisc -> qdisc noqueue 0: root refcnt 2
+[FAIL] h4/h4-eth0 rate 100 Mbit/s -> qdisc noqueue 0: root refcnt 2
+[FAIL] h4/h4-eth0 has a netem child -> qdisc noqueue 0: root refcnt 2
+[FAIL] h4/h4-eth0 delay 1 ms -> qdisc noqueue 0: root refcnt 2
+[FAIL] h4/h4-eth0 queue limit 1000 packets -> qdisc noqueue 0: root refcnt 2
+[FAIL] s3/s3-eth2 has a TBF root qdisc -> qdisc noqueue 0: root refcnt 2
+[FAIL] s3/s3-eth2 rate 100 Mbit/s -> qdisc noqueue 0: root refcnt 2
+[FAIL] s3/s3-eth2 has a netem child -> qdisc noqueue 0: root refcnt 2
+[FAIL] s3/s3-eth2 delay 1 ms -> qdisc noqueue 0: root refcnt 2
+[FAIL] s3/s3-eth2 queue limit 1000 packets -> qdisc noqueue 0: root refcnt 2
+[FAIL] s1/s1-eth3 has a TBF root qdisc -> qdisc noqueue 0: root refcnt 2
+[FAIL] s1/s1-eth3 rate 100 Mbit/s -> qdisc noqueue 0: root refcnt 2
+[FAIL] s1/s1-eth3 has a netem child -> qdisc noqueue 0: root refcnt 2
+[FAIL] s1/s1-eth3 delay 1 ms -> qdisc noqueue 0: root refcnt 2
+[FAIL] s1/s1-eth3 queue limit 1000 packets -> qdisc noqueue 0: root refcnt 2
+[FAIL] s2/s2-eth1 has a TBF root qdisc -> qdisc noqueue 0: root refcnt 2
+[FAIL] s2/s2-eth1 rate 100 Mbit/s -> qdisc noqueue 0: root refcnt 2
+[FAIL] s2/s2-eth1 has a netem child -> qdisc noqueue 0: root refcnt 2
+[FAIL] s2/s2-eth1 delay 1 ms -> qdisc noqueue 0: root refcnt 2
+[FAIL] s2/s2-eth1 queue limit 1000 packets -> qdisc noqueue 0: root refcnt 2
+[FAIL] s2/s2-eth2 has a TBF root qdisc -> qdisc noqueue 0: root refcnt 2
+[FAIL] s2/s2-eth2 rate 100 Mbit/s -> qdisc noqueue 0: root refcnt 2
+[FAIL] s2/s2-eth2 has a netem child -> qdisc noqueue 0: root refcnt 2
+[FAIL] s2/s2-eth2 delay 1 ms -> qdisc noqueue 0: root refcnt 2
+[FAIL] s2/s2-eth2 queue limit 1000 packets -> qdisc noqueue 0: root refcnt 2
+[FAIL] s3/s3-eth3 has a TBF root qdisc -> qdisc noqueue 0: root refcnt 2
+[FAIL] s3/s3-eth3 rate 100 Mbit/s -> qdisc noqueue 0: root refcnt 2
+[FAIL] s3/s3-eth3 has a netem child -> qdisc noqueue 0: root refcnt 2
+[FAIL] s3/s3-eth3 delay 1 ms -> qdisc noqueue 0: root refcnt 2
+[FAIL] s3/s3-eth3 queue limit 1000 packets -> qdisc noqueue 0: root refcnt 2
 
 ### reference qdisc (evidence)
 $ tc qdisc show dev s1-eth1
-qdisc tbf 5: root refcnt 9 rate 100Mbit burst 15000b lat 1.2ms 
-qdisc netem 10: parent 5:1 limit 1000 delay 1ms seed 13743791893107401266
+qdisc noqueue 0: root refcnt 2
 $ tc qdisc show dev s1-eth3
-qdisc tbf 5: root refcnt 9 rate 100Mbit burst 15000b lat 1.2ms 
-qdisc netem 10: parent 5:1 limit 1000 delay 1ms seed 15903640971586928857
+qdisc noqueue 0: root refcnt 2
 
 ### forwarding (standalone OVS, no controller)
-[ok]   pingall 0 %% dropped
+[ok]   pingall 0 % dropped
 
 ### teardown
 [ok]   no OVS bridges left
 [ok]   no leftover Mininet interfaces
 
 ### verdict
-A3 PASS
+A3 FAIL (60 check(s) failed)

@@ -1,0 +1,163 @@
+# A6 — learning-switch behaviour
+# generated: 2026-12-07T13:29:38+02:00
+# host: t14g2
+
+[ok]   scenario-a-osken is running
+[ok]   all switches connected within 20 s
+# h1 mac 22:ec:86:68:97:6f / h4 mac f2:f4:cc:d5:a6:6b
+
+### port map (evidence)
+$ ovs-ofctl -O OpenFlow13 show s1
+OFPT_FEATURES_REPLY (OF1.3) (xid=0x2): dpid:0000000000000001
+n_tables:254, n_buffers:0
+capabilities: FLOW_STATS TABLE_STATS PORT_STATS GROUP_STATS QUEUE_STATS
+OFPST_PORT_DESC reply (OF1.3) (xid=0x3):
+ 1(s1-eth1): addr:1a:f0:65:db:20:cb
+     config:     0
+     state:      LIVE
+     current:    10GB-FD COPPER
+     speed: 10000 Mbps now, 0 Mbps max
+ 2(s1-eth2): addr:22:f6:49:6b:0b:8f
+     config:     0
+     state:      LIVE
+     current:    10GB-FD COPPER
+     speed: 10000 Mbps now, 0 Mbps max
+ 3(s1-eth3): addr:ba:a0:e5:5a:ad:88
+     config:     0
+     state:      LIVE
+     current:    10GB-FD COPPER
+     speed: 10000 Mbps now, 0 Mbps max
+ LOCAL(s1): addr:2e:1d:25:cd:cc:4d
+     config:     PORT_DOWN
+     state:      LINK_DOWN
+     speed: 0 Mbps now, 0 Mbps max
+OFPT_GET_CONFIG_REPLY (OF1.3) (xid=0x9): frags=normal miss_send_len=0
+$ ovs-ofctl -O OpenFlow13 show s2
+OFPT_FEATURES_REPLY (OF1.3) (xid=0x2): dpid:0000000000000002
+n_tables:254, n_buffers:0
+capabilities: FLOW_STATS TABLE_STATS PORT_STATS GROUP_STATS QUEUE_STATS
+OFPST_PORT_DESC reply (OF1.3) (xid=0x3):
+ 1(s2-eth1): addr:12:49:0d:c4:2c:e8
+     config:     0
+     state:      LIVE
+     current:    10GB-FD COPPER
+     speed: 10000 Mbps now, 0 Mbps max
+ 2(s2-eth2): addr:6a:44:4f:d2:99:1a
+     config:     0
+     state:      LIVE
+     current:    10GB-FD COPPER
+     speed: 10000 Mbps now, 0 Mbps max
+ LOCAL(s2): addr:16:7a:87:9c:ab:4a
+     config:     PORT_DOWN
+     state:      LINK_DOWN
+     speed: 0 Mbps now, 0 Mbps max
+OFPT_GET_CONFIG_REPLY (OF1.3) (xid=0x9): frags=normal miss_send_len=0
+$ ovs-ofctl -O OpenFlow13 show s3
+OFPT_FEATURES_REPLY (OF1.3) (xid=0x2): dpid:0000000000000003
+n_tables:254, n_buffers:0
+capabilities: FLOW_STATS TABLE_STATS PORT_STATS GROUP_STATS QUEUE_STATS
+OFPST_PORT_DESC reply (OF1.3) (xid=0x3):
+ 1(s3-eth1): addr:76:df:9a:6d:aa:ba
+     config:     0
+     state:      LIVE
+     current:    10GB-FD COPPER
+     speed: 10000 Mbps now, 0 Mbps max
+ 2(s3-eth2): addr:3e:db:c8:30:24:b4
+     config:     0
+     state:      LIVE
+     current:    10GB-FD COPPER
+     speed: 10000 Mbps now, 0 Mbps max
+ 3(s3-eth3): addr:fa:c3:fe:1c:76:5a
+     config:     0
+     state:      LIVE
+     current:    10GB-FD COPPER
+     speed: 10000 Mbps now, 0 Mbps max
+ LOCAL(s3): addr:4a:a5:39:59:2a:44
+     config:     PORT_DOWN
+     state:      LINK_DOWN
+     speed: 0 Mbps now, 0 Mbps max
+OFPT_GET_CONFIG_REPLY (OF1.3) (xid=0x9): frags=normal miss_send_len=0
+
+### before traffic: only the table-miss rule
+[ok]   s1 has no learned flows yet
+[ok]   s2 has no learned flows yet
+[ok]   s3 has no learned flows yet
+
+### first contact h1 -> h4 (controller-assisted)
+[ok]   ping h1 -> h4 with 0 % loss
+
+### learned path for h4 MAC (flow tables)
+[FAIL] s1 in_port=1 -> output:3 (dl_dst=f2:f4:cc:d5:a6:6b) -> cookie=0x0, duration=2.004s, table=0, n_packets=2, n_bytes=196, priority=10,in_port="s1-eth3",dl_src=f2:f4:cc:d5:a6:6b,dl_dst=22:ec:86:68:97:6f actions=output:"s1-eth1"
+ cookie=0x0, duration=2.001s, table=0, n_packets=1, n_bytes=98, priority=10,in_port="s1-eth1",dl_src=22:ec:86:68:97:6f,dl_dst=f2:f4:cc:d5:a6:6b actions=output:"s1-eth3"
+ cookie=0x0, duration=6.768s, table=0, n_packets=82, n_bytes=12204, priority=0 actions=CONTROLLER:65535
+  (not found)
+[FAIL] s2 in_port=1 -> output:2 (dl_dst=f2:f4:cc:d5:a6:6b) -> cookie=0x0, duration=2.015s, table=0, n_packets=3, n_bytes=294, priority=10,in_port="s2-eth2",dl_src=f2:f4:cc:d5:a6:6b,dl_dst=22:ec:86:68:97:6f actions=output:"s2-eth1"
+ cookie=0x0, duration=2.009s, table=0, n_packets=2, n_bytes=196, priority=10,in_port="s2-eth1",dl_src=22:ec:86:68:97:6f,dl_dst=f2:f4:cc:d5:a6:6b actions=output:"s2-eth2"
+ cookie=0x0, duration=6.757s, table=0, n_packets=81, n_bytes=12078, priority=0 actions=CONTROLLER:65535
+  (not found)
+[FAIL] s3 in_port=3 -> output:2 (dl_dst=f2:f4:cc:d5:a6:6b) -> cookie=0x0, duration=2.027s, table=0, n_packets=3, n_bytes=294, priority=10,in_port="s3-eth2",dl_src=f2:f4:cc:d5:a6:6b,dl_dst=22:ec:86:68:97:6f actions=output:"s3-eth3"
+ cookie=0x0, duration=2.018s, table=0, n_packets=2, n_bytes=196, priority=10,in_port="s3-eth3",dl_src=22:ec:86:68:97:6f,dl_dst=f2:f4:cc:d5:a6:6b actions=output:"s3-eth2"
+ cookie=0x0, duration=6.747s, table=0, n_packets=81, n_bytes=11850, priority=0 actions=CONTROLLER:65535
+  (not found)
+
+### second identical ping: switch-local forwarding
+[ok]   no packet-in for src=22:ec:86:68:97:6f dst=f2:f4:cc:d5:a6:6b after the flow was learned
+# controller lines with h1 -> h4 packet-in in this window: 0
+[FAIL] s1 flow counter grew by >= 3 (-1 -> -1)
+
+### full reachability
+[ok]   pingall 0 % dropped
+
+### controller log evidence
+[ok]   switch connected 0000000000000001
+[ok]   switch connected 0000000000000002
+[ok]   switch connected 0000000000000003
+[ok]   packet-in events logged
+[ok]   s3 learned h4 on port 2
+[ok]   flow-mod events logged
+[ok]   no exception in this run's controller handlers
+--- selected controller lines ---
+switch connected dpid=0000000000000001 n_buffers=0 n_tables=254 auxiliary_id=0
+flow-mod dpid=0000000000000001 priority=0 match=OFPMatch(oxm_fields={}) actions=[OFPActionOutput(len=16,max_len=65535,port=4294967293,type=0)] buffer=none
+switch connected dpid=0000000000000002 n_buffers=0 n_tables=254 auxiliary_id=0
+flow-mod dpid=0000000000000002 priority=0 match=OFPMatch(oxm_fields={}) actions=[OFPActionOutput(len=16,max_len=65535,port=4294967293,type=0)] buffer=none
+switch connected dpid=0000000000000003 n_buffers=0 n_tables=254 auxiliary_id=0
+flow-mod dpid=0000000000000003 priority=0 match=OFPMatch(oxm_fields={}) actions=[OFPActionOutput(len=16,max_len=65535,port=4294967293,type=0)] buffer=none
+packet-in dpid=0000000000000003 in_port=2 src=f2:f4:cc:d5:a6:6b dst=33:33:ff:d5:a6:6b
+flood dpid=0000000000000003 dst=33:33:ff:d5:a6:6b unknown, in_port=2
+packet-in dpid=0000000000000002 in_port=2 src=f2:f4:cc:d5:a6:6b dst=33:33:ff:d5:a6:6b
+flood dpid=0000000000000002 dst=33:33:ff:d5:a6:6b unknown, in_port=2
+packet-in dpid=0000000000000001 in_port=3 src=f2:f4:cc:d5:a6:6b dst=33:33:ff:d5:a6:6b
+flood dpid=0000000000000001 dst=33:33:ff:d5:a6:6b unknown, in_port=3
+packet-in dpid=0000000000000002 in_port=2 src=fa:c3:fe:1c:76:5a dst=33:33:ff:1c:76:5a
+flood dpid=0000000000000002 dst=33:33:ff:1c:76:5a unknown, in_port=2
+packet-in dpid=0000000000000001 in_port=3 src=fa:c3:fe:1c:76:5a dst=33:33:ff:1c:76:5a
+flood dpid=0000000000000001 dst=33:33:ff:1c:76:5a unknown, in_port=3
+packet-in dpid=0000000000000001 in_port=2 src=2a:12:44:77:0b:fc dst=33:33:ff:77:0b:fc
+flood dpid=0000000000000001 dst=33:33:ff:77:0b:fc unknown, in_port=2
+packet-in dpid=0000000000000002 in_port=1 src=2a:12:44:77:0b:fc dst=33:33:ff:77:0b:fc
+flood dpid=0000000000000002 dst=33:33:ff:77:0b:fc unknown, in_port=1
+packet-in dpid=0000000000000003 in_port=3 src=2a:12:44:77:0b:fc dst=33:33:ff:77:0b:fc
+flood dpid=0000000000000003 dst=33:33:ff:77:0b:fc unknown, in_port=3
+packet-in dpid=0000000000000003 in_port=3 src=6a:44:4f:d2:99:1a dst=33:33:ff:d2:99:1a
+flood dpid=0000000000000003 dst=33:33:ff:d2:99:1a unknown, in_port=3
+packet-in dpid=0000000000000003 in_port=1 src=26:1a:6f:eb:28:0b dst=33:33:00:00:00:16
+flood dpid=0000000000000003 dst=33:33:00:00:00:16 unknown, in_port=1
+packet-in dpid=0000000000000002 in_port=2 src=26:1a:6f:eb:28:0b dst=33:33:00:00:00:16
+flood dpid=0000000000000002 dst=33:33:00:00:00:16 unknown, in_port=2
+packet-in dpid=0000000000000001 in_port=3 src=26:1a:6f:eb:28:0b dst=33:33:00:00:00:16
+flood dpid=0000000000000001 dst=33:33:00:00:00:16 unknown, in_port=3
+packet-in dpid=0000000000000003 in_port=2 src=f2:f4:cc:d5:a6:6b dst=33:33:00:00:00:16
+flood dpid=0000000000000003 dst=33:33:00:00:00:16 unknown, in_port=2
+packet-in dpid=0000000000000002 in_port=2 src=f2:f4:cc:d5:a6:6b dst=33:33:00:00:00:16
+flood dpid=0000000000000002 dst=33:33:00:00:00:16 unknown, in_port=2
+packet-in dpid=0000000000000001 in_port=3 src=f2:f4:cc:d5:a6:6b dst=33:33:00:00:00:16
+flood dpid=0000000000000001 dst=33:33:00:00:00:16 unknown, in_port=3
+packet-in dpid=0000000000000001 in_port=3 src=12:49:0d:c4:2c:e8 dst=33:33:ff:c4:2c:e8
+flood dpid=0000000000000001 dst=33:33:ff:c4:2c:e8 unknown, in_port=3
+packet-in dpid=0000000000000001 in_port=1 src=22:ec:86:68:97:6f dst=33:33:00:00:00:16
+flood dpid=0000000000000001 dst=33:33:00:00:00:16 unknown, in_port=1
+... (truncated)
+
+### verdict
+A6 FAIL (4 check(s) failed)

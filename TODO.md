@@ -33,11 +33,13 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
 - [x] **A2** Two-host OVS baseline without external controller; ping 0 % loss;
       cleanup leaves no bridges, no `mn` processes, no stale veths.
       *Done:* `results/a2-baseline.txt` (2/2, 0 controllers, clean teardown).
-- [x] **A3** Reference topology `scenario-a-sdn/topology/scenario_a.py`:
+- [ ] **A3** Reference topology `scenario-a-sdn/topology/scenario_a.py`:
       s1–s2–s3 linear, h1/h2 on s1, h3/h4 on s3, fixed IPs and DPIDs, TCLink
       **TBF** 100 Mbit/s / 1 ms / 0 % / 1000 packets.
       *Gate:* 6 links up, `tc qdisc` shows tbf+netem on every interface.
-      *Done:* `results/a3-topology.txt` (60 shaping checks, pingall 0 %).
+      *Blocked:* passed on the old link order; the port map was reordered to match
+      the brief (s3 3→2) and the re-run needs a reboot into kernel `7.3.8-1`
+      (the running `7.3.7-2` has no module tree, so `sch_tbf` cannot load).
 - [x] **A4** OS-Ken `3.1.1` image `telecom-lab-osken:1.0`, container
       `scenario-a-osken` host network, listening on `6633`, learning-switch app
       loaded, no fatal errors. Controller starts **before** the switches.

@@ -30,6 +30,7 @@ from mininet.net import Mininet                       # noqa: E402
 from mininet.node import OVSSwitch, RemoteController  # noqa: E402
 
 from scenario_a import ScenarioATopo                  # noqa: E402
+from kernel_check import sched_module_problems        # noqa: E402
 
 CONTROLLER = 'scenario-a-osken'
 OF_PORT = 6633
@@ -83,6 +84,16 @@ def packet_count(line):
 
 def main():
     setLogLevel('warning')
+
+    print('### kernel preflight')
+    problems = sched_module_problems()
+    if problems:
+        for problem in problems:
+            fail(problem)
+        print('\n### verdict')
+        print('A6 FAIL (kernel/module preflight)')
+        return 1
+    ok('module tree present and sch_tbf/sch_netem available')
 
     state = subprocess.run(
         ['docker', 'inspect', '-f', '{{.State.Running}}', CONTROLLER],

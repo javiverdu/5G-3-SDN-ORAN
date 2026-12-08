@@ -28,6 +28,7 @@ from mininet.net import Mininet              # noqa: E402
 from mininet.node import OVSBridge           # noqa: E402
 
 from scenario_a import HOSTS, LINK_OPTS, LINKS, SWITCHES, ScenarioATopo  # noqa: E402
+from kernel_check import sched_module_problems                      # noqa: E402
 
 FAILS = 0
 
@@ -55,6 +56,16 @@ def qdisc(interface):
 
 def main():
     setLogLevel('warning')
+
+    print('### kernel preflight')
+    problems = sched_module_problems()
+    if problems:
+        for problem in problems:
+            fail(problem)
+        print('\n### verdict')
+        print('A3 FAIL (kernel/module preflight)')
+        return 1
+    ok('module tree present and sch_tbf/sch_netem available')
 
     net = Mininet(topo=ScenarioATopo(), switch=OVSBridge, controller=None,
                   link=TCLink, build=False)
