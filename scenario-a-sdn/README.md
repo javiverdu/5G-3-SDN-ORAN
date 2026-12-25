@@ -1,6 +1,8 @@
 # Scenario A — SDN deployment, measurement and observability
 
-Status: **not started** (planned in `../TODO.md`, phases A1–A10).
+Status: **core complete** — A1–A10 verified with evidence under `results/`;
+A11 (multi-path traffic engineering) is optional and not started. See
+`../TODO.md`.
 
 ## Planned layout
 

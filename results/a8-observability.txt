@@ -1,0 +1,89 @@
+# A8 — packet capture, OpenFlow measurement and cross-layer observability
+# generated: 2026-12-25T18:40:26+02:00
+# host: t14g2
+
+[exp] run udp 50 Mbit/s -> /home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN/scenario-a-sdn/experiments/20261225T184026_udp_50mbit
+[exp] udp 50 Mbit/s: offered 50.000 Mbit/s, received 49.959 Mbit/s, jitter 0.010 ms, lost 0/42522 (0.0000 %)
+[exp] matrix complete: 1 protocol(s) x 1 rate(s)
+
+### checks
+[ok]   manifest holds exactly one observability run
+[ok]   observability block present in result.json
+### record files
+[ok]   flows_before snapshot present
+[ok]   ports_before snapshot present
+[ok]   flows_after snapshot present
+[ok]   ports_after snapshot present
+[ok]   bounded pcap present
+[ok]   iperf3-client.json present
+[ok]   iperf3-server.txt present
+[ok]   summary.txt present
+
+### stable MAC state
+[ok]   h1/h4 MACs recorded
+[ok]   h1/h4 MACs unchanged across the experiment
+
+### flow counter stabilization
+# settle: stable=True waited=0.664 s over 5 poll(s)
+# last poll counts: {'s1': 42539, 's2': 42539, 's3': 42539}
+[ok]   flow counters stabilized across s1/s2/s3 before the after snapshot
+
+### learned flow counters (h1 -> h4)
+[ok]   s1 learned flow in_port=1 -> output:3 present before traffic
+[ok]   s1 learned flow in_port=1 -> output:3 present after traffic
+[ok]   s1 flow counters non-decreasing
+  s1 in_port=1 -> output:3: +42537 packets, +64294811 bytes
+[ok]   s2 learned flow in_port=1 -> output:2 present before traffic
+[ok]   s2 learned flow in_port=1 -> output:2 present after traffic
+[ok]   s2 flow counters non-decreasing
+  s2 in_port=1 -> output:2: +42537 packets, +64294811 bytes
+[ok]   s3 learned flow in_port=3 -> output:2 present before traffic
+[ok]   s3 learned flow in_port=3 -> output:2 present after traffic
+[ok]   s3 flow counters non-decreasing
+  s3 in_port=3 -> output:2: +42537 packets, +64294811 bytes
+[ok]   identical packet delta on s1/s2/s3
+[ok]   identical byte delta on s1/s2/s3
+
+### inter-switch port deltas
+  s1 p3 tx +42542 pkts/+64295351 bytes  <->  s2 p1 rx +42542 pkts/+64295351 bytes
+[ok]   s1 p3 carries the traffic
+[ok]   s1 p3 TX packets agree with s2 p1 RX
+[ok]   s1 p3 TX bytes agree with s2 p1 RX
+  s2 p2 tx +42545 pkts/+64295751 bytes  <->  s3 p3 rx +42545 pkts/+64295751 bytes
+[ok]   s2 p2 carries the traffic
+[ok]   s2 p2 TX packets agree with s3 p3 RX
+[ok]   s2 p2 TX bytes agree with s3 p3 RX
+
+### bounded pcap on h1
+[ok]   finite packet limit recorded
+[ok]   capture bounded at 25000 packets
+[ok]   all captured packets match the UDP flow filter
+[ok]   pcap source address is h1
+[ok]   pcap destination address is h4
+[ok]   pcap transport protocol is UDP
+[ok]   pcap destination port is 5201
+[ok]   pcap UDP data payload is 1470 bytes
+# non-data UDP datagrams in the capture: {'4': 1} (iperf3 sends a 4-byte "9876" probe datagram)
+# pcap: 25000 packets, 36.43 MiB, span 5.888 s (2026-12-25T16:40:34.722+00:00 -> 2026-12-25T16:40:40.610+00:00)
+# frame sizes: {'46': 1, '1512': 24999}
+# payload sizes: {'4': 1, '1470': 24999}
+[ok]   pcap spans a positive time window
+[ok]   pcap starts inside the traffic window
+[ok]   pcap ends inside the traffic window
+
+### aggregate flow counter vs protocol-specific UDP packets
+[ok]   flow delta covers the UDP datagrams plus small control overhead
+# aggregate flow delta=42537 packets; filter-specific UDP=42522 (difference +15 = iperf3 TCP control frames counted by the MAC-level rule)
+
+### timeline
+[ok]   before snapshots precede the traffic
+[ok]   capture is armed before the traffic starts
+[ok]   after snapshots follow the traffic
+[ok]   capture is stopped before the after snapshots
+[ok]   observation interval is positive
+# observation interval (snapshot midpoints): 10.963 s
+# iperf3 test duration: 10.068 s
+# timeline: before_end=2026-12-25T16:40:34.485+00:00 traffic_start=2026-12-25T16:40:34.689+00:00 traffic_end=2026-12-25T16:40:44.756+00:00 after_start=2026-12-25T16:40:45.420+00:00
+
+### verdict
+A8 PASS

@@ -1,0 +1,174 @@
+# B1 — Project 3 core profile on the split N2/N3/N4/N6 networks
+# generated: 2026-12-25T19:15:33+02:00
+# host: t14g2
+
+### containers
+[ok]   p3-mongo running
+[ok]   p3-webui running
+[ok]   p3-nrf running
+[ok]   p3-scp running
+[ok]   p3-ausf running
+[ok]   p3-udr running
+[ok]   p3-udm running
+[ok]   p3-pcf running
+[ok]   p3-bsf running
+[ok]   p3-nssf running
+[ok]   p3-amf running
+[ok]   p3-smf running
+[ok]   p3-upf running
+[ok]   p3-dn running
+
+### network attachment and fixed addresses
+[ok]   p3-amf on project3-ric-lab_n2-net has 10.20.2.12
+[ok]   p3-amf on project3-ric-lab_sbi-net has 10.20.4.18
+[ok]   p3-smf on project3-ric-lab_n4-net has 10.20.5.13
+[ok]   p3-smf on project3-ric-lab_sbi-net has 10.20.4.19
+[ok]   p3-upf on project3-ric-lab_n4-net has 10.20.5.14
+[ok]   p3-upf on project3-ric-lab_n3-net has 10.20.3.14
+[ok]   p3-upf on project3-ric-lab_n6-net has 10.20.6.14
+[ok]   p3-dn on project3-ric-lab_n6-net has 10.20.6.20
+[ok]   p3-mongo on project3-ric-lab_sbi-net has 10.20.4.21
+[ok]   p3-nrf on project3-ric-lab_sbi-net has 10.20.4.10
+[ok]   p3-scp on project3-ric-lab_sbi-net has 10.20.4.11
+[ok]   p3-ausf on project3-ric-lab_sbi-net has 10.20.4.12
+[ok]   p3-udm on project3-ric-lab_sbi-net has 10.20.4.13
+[ok]   p3-udr on project3-ric-lab_sbi-net has 10.20.4.14
+[ok]   p3-pcf on project3-ric-lab_sbi-net has 10.20.4.15
+[ok]   p3-bsf on project3-ric-lab_sbi-net has 10.20.4.16
+[ok]   p3-nssf on project3-ric-lab_sbi-net has 10.20.4.17
+[ok]   p3-webui on project3-ric-lab_sbi-net has 10.20.4.20
+
+### network subnets
+[ok]   project3-ric-lab_n2-net subnet 10.20.2.0/24
+[ok]   project3-ric-lab_n3-net subnet 10.20.3.0/24
+[ok]   project3-ric-lab_n4-net subnet 10.20.5.0/24
+[ok]   project3-ric-lab_n6-net subnet 10.20.6.0/24
+[ok]   project3-ric-lab_sbi-net subnet 10.20.4.0/24
+
+### subscriber provisioning (mongo open5gs.subscribers)
+[ok]   subscriber 001011234567895 present
+[ok]   subscriber session uses the internet APN
+# subscriber documents with that IMSI: 1
+
+### core sockets and interfaces
+[ok]   AMF NGAP listener on 10.20.2.12:38412 (SCTP)
+[ok]   AMF SBI listener on 10.20.4.18:7777
+[ok]   SMF SBI listener on 10.20.4.19:7777
+[ok]   SMF PFCP listener on 10.20.5.13:8805
+[ok]   UPF PFCP listener on 10.20.5.14:8805
+[ok]   UPF GTP-U listener on 10.20.3.14:2152
+[ok]   UPF ogstun carries 10.45.0.1/16
+
+### SBI reachability from the core functions
+[ok]   AMF reaches NRF SBI 10.20.4.10:7777 over HTTP/2 (HTTP 400)
+[ok]   SMF reaches NRF SBI 10.20.4.10:7777 over HTTP/2 (HTTP 400)
+[ok]   NRF log holds 9 NF registrations (all SBI producers registered)
+
+### split-plane reachability probes (bounded ICMP captures)
+# [n2] tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+# [n2] listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+# [n2] 17:15:36.296677 IP 10.20.2.99 > 10.20.2.12: ICMP echo request, id 18299, seq 1, length 64
+# [n2] 17:15:36.296686 IP 10.20.2.12 > 10.20.2.99: ICMP echo reply, id 18299, seq 1, length 64
+# [n2] 17:15:37.312499 IP 10.20.2.99 > 10.20.2.12: ICMP echo request, id 18299, seq 2, length 64
+# [n2] 17:15:37.312520 IP 10.20.2.12 > 10.20.2.99: ICMP echo reply, id 18299, seq 2, length 64
+# [n2] 4 packets captured
+# [n2] 4 packets received by filter
+# [n2] 0 packets dropped by kernel
+# [n2] PING 10.20.2.12 (10.20.2.12) 56(84) bytes of data.
+# [n2] 64 bytes from 10.20.2.12: icmp_seq=1 ttl=64 time=0.041 ms
+# [n2] 64 bytes from 10.20.2.12: icmp_seq=2 ttl=64 time=0.033 ms
+# [n2] 
+# [n2] --- 10.20.2.12 ping statistics ---
+# [n2] 2 packets transmitted, 2 received, 0% packet loss, time 1016ms
+# [n2] rtt min/avg/max/mdev = 0.033/0.037/0.041/0.004 ms
+[ok]   n2: 10.20.2.99 -> 10.20.2.12 ICMP echo and bounded capture
+# [n3] tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+# [n3] listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+# [n3] 17:15:38.517065 IP 10.20.3.99 > 10.20.3.14: ICMP echo request, id 25097, seq 1, length 64
+# [n3] 17:15:38.517076 IP 10.20.3.14 > 10.20.3.99: ICMP echo reply, id 25097, seq 1, length 64
+# [n3] 17:15:39.551636 IP 10.20.3.99 > 10.20.3.14: ICMP echo request, id 25097, seq 2, length 64
+# [n3] 17:15:39.551657 IP 10.20.3.14 > 10.20.3.99: ICMP echo reply, id 25097, seq 2, length 64
+# [n3] 4 packets captured
+# [n3] 4 packets received by filter
+# [n3] 0 packets dropped by kernel
+# [n3] PING 10.20.3.14 (10.20.3.14) 56(84) bytes of data.
+# [n3] 64 bytes from 10.20.3.14: icmp_seq=1 ttl=64 time=0.056 ms
+# [n3] 64 bytes from 10.20.3.14: icmp_seq=2 ttl=64 time=0.036 ms
+# [n3] 
+# [n3] --- 10.20.3.14 ping statistics ---
+# [n3] 2 packets transmitted, 2 received, 0% packet loss, time 1035ms
+# [n3] rtt min/avg/max/mdev = 0.036/0.046/0.056/0.010 ms
+[ok]   n3: 10.20.3.99 -> 10.20.3.14 ICMP echo and bounded capture
+# [n4] tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+# [n4] listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+# [n4] 17:15:40.718789 IP 10.20.5.99 > 10.20.5.13: ICMP echo request, id 15597, seq 1, length 64
+# [n4] 17:15:40.718799 IP 10.20.5.13 > 10.20.5.99: ICMP echo reply, id 15597, seq 1, length 64
+# [n4] 17:15:41.727592 IP 10.20.5.99 > 10.20.5.13: ICMP echo request, id 15597, seq 2, length 64
+# [n4] 17:15:41.727623 IP 10.20.5.13 > 10.20.5.99: ICMP echo reply, id 15597, seq 2, length 64
+# [n4] 4 packets captured
+# [n4] 4 packets received by filter
+# [n4] 0 packets dropped by kernel
+# [n4] PING 10.20.5.13 (10.20.5.13) 56(84) bytes of data.
+# [n4] 64 bytes from 10.20.5.13: icmp_seq=1 ttl=64 time=0.048 ms
+# [n4] 64 bytes from 10.20.5.13: icmp_seq=2 ttl=64 time=0.066 ms
+# [n4] 
+# [n4] --- 10.20.5.13 ping statistics ---
+# [n4] 2 packets transmitted, 2 received, 0% packet loss, time 1009ms
+# [n4] rtt min/avg/max/mdev = 0.048/0.057/0.066/0.009 ms
+[ok]   n4: 10.20.5.99 -> 10.20.5.13 ICMP echo and bounded capture
+# [n6] tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+# [n6] listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+# [n6] 17:15:42.990511 IP 10.20.6.99 > 10.20.6.20: ICMP echo request, id 35905, seq 1, length 64
+# [n6] 17:15:42.990520 IP 10.20.6.20 > 10.20.6.99: ICMP echo reply, id 35905, seq 1, length 64
+# [n6] 17:15:44.031619 IP 10.20.6.99 > 10.20.6.20: ICMP echo request, id 35905, seq 2, length 64
+# [n6] 17:15:44.031646 IP 10.20.6.20 > 10.20.6.99: ICMP echo reply, id 35905, seq 2, length 64
+# [n6] 4 packets captured
+# [n6] 4 packets received by filter
+# [n6] 0 packets dropped by kernel
+# [n6] PING 10.20.6.20 (10.20.6.20) 56(84) bytes of data.
+# [n6] 64 bytes from 10.20.6.20: icmp_seq=1 ttl=64 time=0.068 ms
+# [n6] 64 bytes from 10.20.6.20: icmp_seq=2 ttl=64 time=0.046 ms
+# [n6] 
+# [n6] --- 10.20.6.20 ping statistics ---
+# [n6] 2 packets transmitted, 2 received, 0% packet loss, time 1041ms
+# [n6] rtt min/avg/max/mdev = 0.046/0.057/0.068/0.011 ms
+[ok]   n6: 10.20.6.99 -> 10.20.6.20 ICMP echo and bounded capture
+
+### N6 data endpoint (iperf3) and return route
+[ok]   DN return route to UE pool goes via UPF 10.20.6.14
+[ok]   UPF reaches the N6 iperf3 endpoint 10.20.6.20
+# n6 - - - - - - - - - - - - - - - - - - - - - - - - -
+# n6 [ ID] Interval           Transfer     Bitrate         Retr
+# n6 [  5]   0.00-2.00   sec  14.6 GBytes  62.6 Gbits/sec    0             sender
+# n6 [  5]   0.00-2.04   sec  14.6 GBytes  61.3 Gbits/sec                  receiver
+# n6 
+# n6 iperf Done.
+
+### logs (tail)
+# --- p3-amf / amf.log
+#   12/25 17:14:44.544: [sbi] INFO: [ade75270-0086-41f2-85d3-75a107dbbb73] (NRF-notify) NF Profile updated [type:SMF] (../lib/sbi/nnrf-handler.c:1435)
+#   12/25 17:14:44.544: [sbi] INFO: [SMF] NFInstance associated [ade75270-0086-41f2-85d3-75a107dbbb73] (../lib/sbi/context.c:2498)
+#   12/25 17:14:44.544: [sbi] INFO: Setup NF EndPoint(addr) [10.20.4.19:80] (../lib/sbi/context.c:2503)
+#   12/25 17:14:44.544: [sbi] INFO: [nsmf-pdusession] NFService associated [adebbe50-0086-41f2-85d3-75a107dbbb73] (../lib/sbi/context.c:2138)
+#   12/25 17:14:44.544: [sbi] INFO: Setup NF EndPoint(addr) [10.20.4.19:7777] (../lib/sbi/context.c:2141)
+# --- p3-smf / smf.log
+#   12/25 17:14:44.547: [sbi] INFO: [npcf-smpolicycontrol] NFService associated [a4e90ba0-0086-41f2-b726-570e3156b968] (../lib/sbi/context.c:2138)
+#   12/25 17:14:44.547: [sbi] INFO: Setup NF EndPoint(addr) [10.20.4.15:7777] (../lib/sbi/context.c:2141)
+#   12/25 17:14:44.547: [sbi] INFO: [npcf-policyauthorization] NFService associated [a4e90be6-0086-41f2-b726-570e3156b968] (../lib/sbi/context.c:2138)
+#   12/25 17:14:44.547: [sbi] INFO: Setup NF EndPoint(addr) [10.20.4.15:7777] (../lib/sbi/context.c:2141)
+#   12/25 17:14:45.227: [smf] WARNING: PFCP[REQ] has already been associated [10.20.5.14]:8805 (../src/smf/pfcp-sm.c:287)
+# --- p3-upf / upf.log
+#   12/25 17:14:31.723: [upf] WARNING: Retry association with peer failed [10.20.5.13]:8805 (../src/upf/pfcp-sm.c:96)
+#   12/25 17:14:39.230: [pfcp] WARNING: [2] LOCAL  No Reponse. Give up! for step 1 type 5 peer [10.20.5.13]:8805 (../lib/pfcp/xact.c:640)
+#   12/25 17:14:42.726: [upf] WARNING: Retry association with peer failed [10.20.5.13]:8805 (../src/upf/pfcp-sm.c:96)
+#   12/25 17:14:44.543: [upf] INFO: PFCP associated [10.20.5.13]:8805 (../src/upf/pfcp-sm.c:168)
+#   12/25 17:14:45.227: [upf] WARNING: PFCP[RSP] has already been associated [10.20.5.13]:8805 (../src/upf/pfcp-sm.c:262)
+# --- p3-nrf / nrf.log
+#   12/25 17:15:35.384: [sbi] ERROR: ogs_sbi_parse_header() failed (../lib/sbi/message.c:948)
+#   12/25 17:15:35.384: [nrf] ERROR: cannot parse HTTP message (../src/nrf/nrf-sm.c:81)
+#   12/25 17:15:35.443: [sbi] ERROR: ogs_sbi_parse_uri() failed (../lib/sbi/message.c:1407)
+#   12/25 17:15:35.443: [sbi] ERROR: ogs_sbi_parse_header() failed (../lib/sbi/message.c:948)
+#   12/25 17:15:35.443: [nrf] ERROR: cannot parse HTTP message (../src/nrf/nrf-sm.c:81)
+
+### verdict
+B1 PASS

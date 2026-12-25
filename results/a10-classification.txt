@@ -1,0 +1,161 @@
+# A10 — traffic classification and differentiated SDN policy
+# generated: 2026-12-25T19:05:20+02:00
+# host: t14g2
+
+[a10] starting controller app classify_policy.py
+[a4] removing previous container scenario-a-osken
+[a4] starting scenario-a-osken (host network, OpenFlow 1.3 on 6633, app classify_policy.py)
+[a4] waiting for the controller to listen on 6633
+[a4] listening on 6633
+[a10] experiment directory: /home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN/scenario-a-sdn/experiments/20261225T190521_a10_classification
+[exp] classification run: icmp ping loss 0.0 %; udp received 19.974 Mbit/s (0/10205 lost); tcp received 20.067 Mbit/s (0 retransmits)
+[exp] class rules: {"s1": [[20, "6", 10422], [30, "17", 10205], [15, "1", 2]], "s2": [[20, "6", 10422], [30, "17", 10205], [15, "1", 2]], "s3": [[20, "6", 10422], [30, "17", 10205], [15, "1", 2]]}
+
+### checks
+[ok]   result.json present
+[ok]   controller-log.txt present
+[ok]   flows-initial.txt present
+[ok]   flows-final.txt present
+[ok]   iperf3-udp.json present
+[ok]   iperf3-tcp.json present
+[ok]   iperf3-server-udp.txt present
+[ok]   iperf3-server-tcp.txt present
+[ok]   ping-icmp.txt present
+[ok]   icmp.pcap present
+[ok]   udp.pcap present
+[ok]   tcp.pcap present
+[ok]   host MACs stable across the classification run
+
+### controlled classes and controller decisions
+[ok]   ground-truth classes are icmp/tcp/udp
+[ok]   controller logged classification decisions
+[ok]   controller classified a icmp flow
+[ok]   icmp decision carries ip_proto=1
+[ok]   icmp decision carries the h1->h4 endpoints
+[ok]   icmp decision carries eth_type IPv4
+[ok]   icmp decision carries the sampled packet size
+[ok]   icmp classification matches the generator ground truth
+[ok]   controller classified a tcp flow
+[ok]   tcp decision carries ip_proto=6
+[ok]   tcp decision carries the h1->h4 endpoints
+[ok]   tcp decision carries eth_type IPv4
+[ok]   tcp decision carries the sampled packet size
+[ok]   tcp decision carries dport 5201
+[ok]   tcp classification matches the generator ground truth
+[ok]   controller classified a udp flow
+[ok]   udp decision carries ip_proto=17
+[ok]   udp decision carries the h1->h4 endpoints
+[ok]   udp decision carries eth_type IPv4
+[ok]   udp decision carries the sampled packet size
+[ok]   udp decision carries dport 5201
+[ok]   udp classification matches the generator ground truth
+[ok]   no decision contradicts its header evidence
+
+### per-flow controller state
+[ok]   icmp has per-flow state records
+[ok]   icmp state records hits and bytes
+[ok]   icmp state records sizes, timing and duration
+  icmp: hits=3 bytes=294 sizes=98 duration_ms=5.038
+[ok]   tcp has per-flow state records
+[ok]   tcp state records hits and bytes
+[ok]   tcp state records sizes, timing and duration
+  tcp: hits=3 bytes=222 sizes=74 duration_ms=4.354
+[ok]   udp has per-flow state records
+[ok]   udp state records hits and bytes
+[ok]   udp state records sizes, timing and duration
+  udp: hits=3 bytes=138 sizes=46 duration_ms=3.637
+
+### policy decisions
+[ok]   udp policy installed on all three switches
+[ok]   udp policy priority 30
+[ok]   udp policy cookie 0x554450
+[ok]   udp policy forwards out port 3 on s1
+[ok]   udp policy priority 30
+[ok]   udp policy cookie 0x554450
+[ok]   udp policy forwards out port 2 on s2
+[ok]   udp policy priority 30
+[ok]   udp policy cookie 0x554450
+[ok]   udp policy forwards out port 2 on s3
+[ok]   tcp policy installed on all three switches
+[ok]   tcp policy priority 20
+[ok]   tcp policy cookie 0x544350
+[ok]   tcp policy forwards out port 3 on s1
+[ok]   tcp policy priority 20
+[ok]   tcp policy cookie 0x544350
+[ok]   tcp policy forwards out port 2 on s2
+[ok]   tcp policy priority 20
+[ok]   tcp policy cookie 0x544350
+[ok]   tcp policy forwards out port 2 on s3
+[ok]   icmp policy installed on all three switches
+[ok]   icmp policy priority 15
+[ok]   icmp policy cookie 0x49434d
+[ok]   icmp policy forwards out port 3 on s1
+[ok]   icmp policy priority 15
+[ok]   icmp policy cookie 0x49434d
+[ok]   icmp policy forwards out port 2 on s2
+[ok]   icmp policy priority 15
+[ok]   icmp policy cookie 0x49434d
+[ok]   icmp policy forwards out port 2 on s3
+
+### flow-table changes and differentiated rules
+[ok]   s1 initial table holds only the table-miss rule
+[ok]   s2 initial table holds only the table-miss rule
+[ok]   s3 initial table holds only the table-miss rule
+[ok]   class-rule counters stabilized across the switches
+[ok]   udp class rule priority 30 on s1 -> output:3
+[ok]   udp rule on s1 has positive counters
+[ok]   udp class rule priority 30 on s2 -> output:2
+[ok]   udp rule on s2 has positive counters
+[ok]   udp class rule priority 30 on s3 -> output:2
+[ok]   udp rule on s3 has positive counters
+[ok]   udp rule packet counters equal on s1/s2/s3
+[ok]   udp rule byte counters equal on s1/s2/s3
+  udp rule counters (packets): {'s1': 10205, 's2': 10205, 's3': 10205}
+[ok]   tcp class rule priority 20 on s1 -> output:3
+[ok]   tcp rule on s1 has positive counters
+[ok]   tcp class rule priority 20 on s2 -> output:2
+[ok]   tcp rule on s2 has positive counters
+[ok]   tcp class rule priority 20 on s3 -> output:2
+[ok]   tcp rule on s3 has positive counters
+[ok]   tcp rule packet counters equal on s1/s2/s3
+[ok]   tcp rule byte counters equal on s1/s2/s3
+  tcp rule counters (packets): {'s1': 10422, 's2': 10422, 's3': 10422}
+[ok]   icmp class rule priority 15 on s1 -> output:3
+[ok]   icmp rule on s1 has positive counters
+[ok]   icmp class rule priority 15 on s2 -> output:2
+[ok]   icmp rule on s2 has positive counters
+[ok]   icmp class rule priority 15 on s3 -> output:2
+[ok]   icmp rule on s3 has positive counters
+[ok]   icmp rule packet counters equal on s1/s2/s3
+[ok]   icmp rule byte counters equal on s1/s2/s3
+  icmp rule counters (packets): {'s1': 2, 's2': 2, 's3': 2}
+[ok]   distinct class priorities 15/20/30 present in the tables
+
+### iperf3 validation and measured evaluation
+[ok]   stored UDP metrics match the raw iperf3 JSON
+[ok]   stored TCP metrics match the raw iperf3 JSON
+[ok]   UDP throughput close to the offered rate
+[ok]   UDP jitter recorded
+[ok]   UDP loss recorded and bounded
+[ok]   TCP retransmits recorded
+[ok]   TCP throughput close to the offered rate
+# udp: offered 20.001 Mbit/s, received 19.974 Mbit/s, jitter 0.0076 ms, lost 0/10205 (0.0000 %)
+# tcp: sent 20.095 Mbit/s, received 20.067 Mbit/s, retransmits 0
+[ok]   UDP class rule counter matches the iperf3 UDP datagram count
+# cross-check: UDP class rule=10205 packets vs iperf3=10205 datagrams
+
+### packet-level evidence
+[ok]   ICMP capture bounded at 6 request+reply packets
+[ok]   ICMP capture contains only ICMP
+[ok]   ICMP capture holds the h1->h4 echo requests
+[ok]   UDP capture bounded at 2000 packets
+[ok]   UDP capture matches only the selected flow
+[ok]   UDP capture protocol/port verified
+[ok]   UDP capture payload is 1470 B apart from the iperf3 probe
+[ok]   TCP capture bounded at 200 packets
+[ok]   TCP capture matches only the selected flow
+[ok]   TCP capture protocol/port verified
+# pcap icmp: 6 pkts; udp: 2000 pkts (2.91 MiB); tcp: 200 pkts (0.36 MiB)
+
+### verdict
+A10 PASS

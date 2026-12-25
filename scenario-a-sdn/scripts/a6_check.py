@@ -64,7 +64,10 @@ def controller_log():
 
 
 def dump(switch):
-    return switch.cmd('ovs-ofctl -O OpenFlow13 dump-flows %s' % switch.name)
+    # --no-names keeps in_port/actions numeric (e.g. in_port=1,
+    # actions=output:3) so find_flow() can match what it expects.
+    return switch.cmd('ovs-ofctl --no-names -O OpenFlow13 dump-flows %s'
+                      % switch.name)
 
 
 def find_flow(text, in_port, dst_mac, out_port):

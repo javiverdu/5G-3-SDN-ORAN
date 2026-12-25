@@ -2,87 +2,111 @@
 
 **Project 3 — Software-Defined Telecommunication Networks**
 
-Two programmable-networking scenarios built on the same Docker-based,
-reproducible engineering workflow:
+Two programmable-networking scenarios built with the same Docker-based,
+evidence-driven workflow:
+
+```text
+Deploy → Control → Measure → Observe → Analyze → Infer → Manage
+```
 
 | Scenario | Level | What it demonstrates |
 |---|---|---|
-| **A — SDN deployment, measurement and observability** | BASIC | Mininet + Open vSwitch + external OS-Ken controller, OpenFlow 1.3 learning switch, TBF traffic shaping, iperf3/pcap/flow-and-port measurements, traffic classification and SDN policy |
-| **B — O-RAN intelligent RAN monitoring and resource management** | ADVANCED | OCUDU gNB + srsUE over ZeroMQ, Open5GS 5G SA core, FlexRIC Near-RT RIC, KPM monitoring xApp, Edge-AI xApp, Resource-Management xApp (dry-run) |
-
-The end-to-end chain the project must prove:
-
-```text
-Deploy -> Control -> Measure -> Observe -> Analyze -> Infer -> Manage
-```
-
-## Relationship to the previous projects
-
-- **Scenario B reuses the Project 2 5G Standalone core** (Open5GS: AMF, SMF, UPF,
-  MongoDB, SBI) and the N6 data-network model. The Project 3 brief calls this
-  reuse explicitly ("Scenario 2 reuses the existing Project 2 Open5GS core
-  network and data-network endpoint"). The build here keeps the same Open5GS
-  images and subscriber/DNN configuration, but deploys a **separate Project 3
-  core profile** on the brief's split N2/N3/N4/N6 addressing, because the
-  Project 2 deployment uses a single flat core network (`172.22.0.0/24`) and
-  cannot satisfy the Project 3 address plan.
-- **Scenario A does not build on Project 1 or Project 2.** Mininet, Open vSwitch
-  and OS-Ken are new in Project 3.
-- The inherited base lives under [`core/`](core/) and is documented with its
-  provenance. Project 2 is not modified.
+| **A — SDN deployment, measurement and observability** | BASIC | Mininet + Open vSwitch + OS-Ken (OpenFlow 1.3), TBF traffic shaping, controlled TCP/UDP traffic, bounded captures, flow/port counters, automated analysis, traffic classification and differentiated SDN policy |
+| **B — O-RAN intelligent RAN monitoring and resource management** | ADVANCED | Open5GS 5G SA core (split addressing), OCUDU gNB + srsUE over ZeroMQ, FlexRIC Near-RT RIC, KPM xApp, Edge-AI xApp, Resource-Management xApp (`DRY_RUN`) |
 
 ## Status
 
-| Track | Phases | Status |
-|---|---|---|
-| F — foundations | repository, plan, host capability check | in progress |
-| A — SDN (BASIC) | A1–A10 | not started |
-| B — O-RAN (ADVANCED) | B1–B10 | not started |
-| C — deliverables | report, evidence index, reproducibility | not started |
+| Track | Status |
+|---|---|
+| **F — foundations** | Complete: repository, host baseline, upstream pins frozen |
+| **A — SDN (BASIC)** | Complete: A1–A10 verified (A11 multi-path optional, not started) |
+| **B — O-RAN (ADVANCED)** | In progress: B1 (Project 3 core) verified; B2–B10 pending |
+| **C — deliverables** | Report and final acceptance pending |
 
-Live checklist: [`TODO.md`](TODO.md). Phase plan and gates:
-[`docs/plan.md`](docs/plan.md).
+Live checklist: [`TODO.md`](TODO.md) · Gates and evidence:
+[`docs/verification.md`](docs/verification.md) · Plan:
+[`docs/plan.md`](docs/plan.md) · Architecture:
+[`docs/architecture.md`](docs/architecture.md).
 
-## Structure
+## Quick start
+
+### Scenario A (verified)
+
+```bash
+# 1. Start the OS-Ken controller (image telecom-lab-osken:1.0, host network, TCP 6633)
+scenario-a-sdn/scripts/up-controller.sh
+
+# 2. Run the gates (root needed for Mininet/OVS; A4 and A9 do not need it)
+sudo scenario-a-sdn/scripts/verify-a3.sh    # topology + TBF shaping
+sudo scenario-a-sdn/scripts/verify-a5.sh    # OpenFlow 1.3 sessions
+sudo scenario-a-sdn/scripts/verify-a6.sh    # learning switch and path
+sudo scenario-a-sdn/scripts/verify-a7.sh    # TCP/UDP 50-80-100 Mbit/s matrix
+sudo scenario-a-sdn/scripts/verify-a8.sh    # observability: snapshots + pcap
+./scenario-a-sdn/scripts/verify-a9.sh       # automated analysis (CSV + report)
+sudo scenario-a-sdn/scripts/verify-a10.sh   # classification + SDN policy
+
+# Single controlled run (any rate/protocol)
+sudo scenario-a-sdn/measurement/experiment.sh --proto udp --duration 10 50
+
+# Analyse any experiment directory
+scenario-a-sdn/measurement/analyze_experiment.py \
+    scenario-a-sdn/experiments/<run_id>
+```
+
+Each gate writes its evidence to `results/`; per-run records live in
+`scenario-a-sdn/experiments/` (raw pcaps are gitignored).
+
+### Scenario B (B1 verified)
+
+```bash
+# Project 3 core profile (14 containers, project3-ric-lab, split 10.20.x nets)
+./core/scripts/up.sh
+./core/scripts/verify-b1.sh
+./core/scripts/down.sh
+```
+
+The core profile is mutually exclusive with the Project 2 lab stack on this
+host (overlapping subnets such as `10.20.6.0/24`). Stop Project 2 before
+starting it; `core/scripts/up.sh` refuses otherwise. The RAN containers
+(FlexRIC, OCUDU, srsUE) and xApps are the next phases (B2–B10); their planned
+layout is in [`scenario-b-oran/README.md`](scenario-b-oran/README.md).
+
+## Repository layout
 
 ```text
 5G-3-SDN-ORAN/
-├── README.md               # this file
-├── AGENTS.md               # design invariants that survive compaction
-├── TODO.md                 # full task list, phase by phase
-├── docs/
-│   ├── requirements.md     # condensed requirements (our words, not the brief text)
-│   ├── plan.md             # phase plan, gates, schedule, risks, decisions
-│   ├── architecture.md     # topologies, addressing, interfaces, versions
-│   ├── verification.md     # per-phase check -> command -> expected -> evidence
-│   └── report.md           # technical report (deliverable), grows per phase
-├── core/                   # Project 3 Open5GS core profile (from the Project 2 base)
-├── scenario-a-sdn/         # Mininet topology, OS-Ken controller, measurement tooling
-├── scenario-b-oran/        # OCUDU, srsUE, FlexRIC, compose, xApps
-├── scripts/                # host preparation and shared verification helpers
-└── results/                # tracked summaries; raw captures stay out of Git
+├── AGENTS.md                 # design invariants and frozen values
+├── TODO.md                   # phase checklist with acceptance criteria
+├── docs/                     # requirements, plan, architecture, verification, report
+├── scenario-a-sdn/
+│   ├── topology/             # frozen 3-switch/4-host Mininet topology
+│   ├── controller/           # OS-Ken learning switch + classifier/policy app
+│   ├── measurement/          # experiment runner, parsers, analyser, classifier run
+│   ├── scripts/              # gates verify-a1..a10, controller launcher
+│   └── experiments/          # per-run records (gitignored raw data)
+├── scenario-b-oran/          # planned RAN compose, configs, images, xApps
+├── core/                     # Project 3 Open5GS core profile (B1)
+│   ├── docker-compose.yaml
+│   ├── config/               # per-NF templates + core.env
+│   └── scripts/              # up.sh, down.sh, verify-b1.sh
+├── scripts/                  # host baseline helper
+└── results/                  # tracked evidence summaries (one per gate)
 ```
 
-## How to run (grows as phases land)
+## Relationship to Project 1 and Project 2
 
-Nothing runs yet. The intended entry points are:
-
-```bash
-# Scenario A
-scenario-a-sdn/scripts/up.sh          # controller container + Mininet topology
-scenario-a-sdn/scripts/experiment.sh  # controlled traffic + snapshots + pcap
-
-# Scenario B
-core/scripts/up.sh                    # Project 3 core profile
-scenario-b-oran/scripts/up.sh         # RIC, gNB, sUE, then xApps
-```
-
-Both stacks are **mutually exclusive on the lab host**: they claim the same
-container names, ports and subnets. A guard script refuses to start one while
-the other is running.
+- **Scenario A** is new work: Mininet, Open vSwitch and OS-Ken do not appear in
+  the previous projects.
+- **Scenario B** reuses the Project 2 Open5GS software and N6 model but **not**
+  its flat `172.22.0.0/24` core network: the brief fixes split N2/N3/N4/N6
+  addressing, so `core/` deploys a dedicated Project 3 profile. Project 2 is a
+  read-only reference and is never modified from this repository.
 
 ## Evidence rules
 
-Every claim in `docs/` must be backed by a file under `results/` or by a command
-the reader can rerun. Raw captures, keys and `env` files are never committed.
-No measurement, version or output in this repository is invented.
+- Every claim in `docs/` is backed by a file under `results/` or a command the
+  reader can rerun.
+- Deterministic measurements are kept separate from model-based inference, and
+  validated capabilities separate from experimental extensions.
+- Raw captures (`*.pcap`), runtime records, keys and `env` files are never
+  committed; no measurement, version or output here is invented.

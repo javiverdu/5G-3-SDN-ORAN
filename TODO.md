@@ -20,9 +20,14 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
       `telecom-lab-*`, `gnb_zmq.yaml`, `ue_zmq.conf`, custom monitor xApp). If
       not, freeze decision D5 and build equivalents.
       *Done:* the user confirmed there is no bundle; D5 stands.
-- [ ] **F5** Freeze upstream pins: Open5GS commit, OCUDU commit, srsRAN_4G
+- [x] **F5** Freeze upstream pins: Open5GS commit, OCUDU commit, srsRAN_4G
       release, FlexRIC commit, OS-Ken version. Write them in
       `docs/architecture.md` and in each Dockerfile label.
+      *Done:* `docs/architecture.md` §3 records docker_open5gs
+      `1f3bcf73f9...`, OCUDU `4baf426001...` (main 2026-12-21), srsRAN_4G
+      `release_26_10` (`a5ed6e78f1...`), FlexRIC `1f04cc558e...` (master
+      2023-12-07), OS-Ken 3.1.1. Dockerfile `revision` labels are set when the
+      three Scenario B images are built in B3–B5.
 
 ## A — Scenario A (BASIC): SDN deployment, measurement, observability
 
@@ -33,13 +38,13 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
 - [x] **A2** Two-host OVS baseline without external controller; ping 0 % loss;
       cleanup leaves no bridges, no `mn` processes, no stale veths.
       *Done:* `results/a2-baseline.txt` (2/2, 0 controllers, clean teardown).
-- [ ] **A3** Reference topology `scenario-a-sdn/topology/scenario_a.py`:
+- [x] **A3** Reference topology `scenario-a-sdn/topology/scenario_a.py`:
       s1–s2–s3 linear, h1/h2 on s1, h3/h4 on s3, fixed IPs and DPIDs, TCLink
       **TBF** 100 Mbit/s / 1 ms / 0 % / 1000 packets.
       *Gate:* 6 links up, `tc qdisc` shows tbf+netem on every interface.
-      *Blocked:* passed on the old link order; the port map was reordered to match
-      the brief (s3 3→2) and the re-run needs a reboot into kernel `7.3.8-1`
-      (the running `7.3.7-2` has no module tree, so `sch_tbf` cannot load).
+      *Done:* `results/a3-topology.txt` (A3 PASS, 79 checks on kernel
+      `7.3.8-1-cachyos`: 6 links, tbf rate 100Mbit + netem delay 1ms/limit 1000
+      on both ends of every link, pingall 0 %, clean teardown).
 - [x] **A4** OS-Ken `3.1.1` image `telecom-lab-osken:1.0`, container
       `scenario-a-osken` host network, listening on `6633`, learning-switch app
       loaded, no fatal errors. Controller starts **before** the switches.
@@ -47,39 +52,76 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
 - [x] **A5** OpenFlow 1.3 integration, fail-secure mode; three sessions, three
       DPIDs, protocol 1.3 shown by `ovs-vsctl`.
       *Done:* `results/a5-openflow.txt` (3 sessions, table-miss on all three).
-- [ ] **A6** Learning switch: table-miss rule, packet-in, MAC learning, flood,
+- [x] **A6** Learning switch: table-miss rule, packet-in, MAC learning, flood,
       flow install. *Gate:* `pingall` 0 % loss; flow tables show the
       `h1–s1–s2–s3–h4` path with the expected port pairs; logs show
       connection/packet-in/learn/flow-mod events.
-- [ ] **A7** Traffic characterisation: TCP and UDP `h1→h4` at 50 / 80 /
+      *Done:* `results/a6-learning.txt` (A6 PASS: learned path s1 1→3, s2 1→2,
+      s3 3→2, no packet-in after learning, flow counter grew, pingall 0 %).
+- [x] **A7** Traffic characterisation: TCP and UDP `h1→h4` at 50 / 80 /
       100 Mbit/s. Record offered vs received, jitter, retransmits, loss.
       Reproduce the reference shape (~49.7 Mbit/s @50, ~79 Mbit/s @80,
       100 = saturation with loss). One directory per run.
-- [ ] **A8** Observability: stable MAC state, before/after flow and port
+      *Done:* `results/a7-traffic.txt` (A7 PASS, 6 run dirs under
+      `scenario-a-sdn/experiments/`): UDP 49.958 @50 and 79.934 @80 with zero
+      loss (jitter 0.011/0.008 ms), UDP 97.151 @100 with 1362/85043 (1.60 %)
+      loss; TCP 49.972/79.935/95.400 with 0/0/39 retransmits.
+- [x] **A8** Observability: stable MAC state, before/after flow and port
       snapshots, bounded pcap on h1 (UDP filter + packet limit), counter deltas
       per switch, adjacent-port consistency, PCAP metadata inspection.
       *Gate:* the three switches describe the same path and the inter-switch
       counters agree.
-- [ ] **A9** `scenario-a-sdn/measurement/analyze_experiment.py`: consumes an
+      *Done:* `results/a8-observability.txt` (A8 PASS): flow delta identical on
+      s1/s2/s3 (+42537 packets, +64294811 bytes; flow stats stabilized after
+      0.664 s), inter-switch ports match exactly (s1 p3 TX = s2 p1 RX 42542;
+      s2 p2 TX = s3 p3 RX 42545), bounded pcap 25000 packets (24999 x 1470 B
+      data + 1 x 4 B iperf3 probe) over 5.888 s; aggregate flow counter vs
+      42522 UDP datagrams differs by +15 TCP control frames; observation
+      interval 10.963 s (snapshot midpoints).
+- [x] **A9** `scenario-a-sdn/measurement/analyze_experiment.py`: consumes an
       experiment directory, parses before/after flow and port snapshots, iperf3
       JSON and pcap metadata; emits CSV + human report; normalises byte deltas
       by the tightly timestamped observation interval; separates aggregate
       destination-MAC counters from protocol-specific packets.
-- [ ] **A10** Traffic classification and SDN policy: per-flow controller state
+      *Done:* `results/a9-analysis.txt` + `results/a9-metrics.csv` (A9 PASS,
+      idempotent): reproduces the A8 run from its files alone; observation
+      interval 10.963 s used for normalisation (46.917 Mbit/s flow-level;
+      naive iperf3-duration division 51.091 Mbit/s rejected); flow delta
+      42537 pkts / 64294811 B identical on s1/s2/s3; ports 42542/42545 exact;
+      pcap 25000; aggregate flow - UDP = +15 control frames kept separate.
+- [x] **A10** Traffic classification and SDN policy: per-flow controller state
       (headers, transport, sizes, timing, duration, counters), classification
       of known ground-truth classes, differentiated flow rules, validation
       against the generator configuration and evaluation with throughput, loss,
       delay/jitter, flow-table changes and packet evidence.
+      *Done:* `results/a10-classification.txt` (A10 PASS, run
+      `20261225T190521_a10_classification`): controller classified icmp/tcp/udp
+      matching ground truth; per-flow state (hits, bytes, sizes, timing,
+      duration); policy rules on s1/s2/s3 — udp prio 30 cookie 0x554450
+      (10205 pkts), tcp prio 20 cookie 0x544350 (10422), icmp prio 15 cookie
+      0x49434d (2), counters equal across switches; UDP 19.974 Mbit/s received,
+      jitter 0.0076 ms, 0/10205 lost; TCP 20.067 Mbit/s, 0 retransmits;
+      bounded pcaps icmp 6 / udp 2000 / tcp 200 packets; initial tables only
+      table-miss.
 - [ ] **A11** *(optional)* Multi-path traffic engineering with an explicit
       second inter-switch path and path selection by class/load.
 
 ## B — Scenario B (ADVANCED): O-RAN intelligent RAN
 
-- [ ] **B1** Project 3 core profile under `core/`: Open5GS with split
+- [x] **B1** Project 3 core profile under `core/`: Open5GS with split
       N2/N3/N4/SBI/N6 networks and the brief's addresses; AMF/SMF/UPF up;
       subscriber for srsUE provisioned; DNN `internet`; DN endpoint
       `10.20.6.20` serving iperf3. *Gate:* N2/N3/N4/N6 path verified from a
       test UE or from the core side, with captures.
+      *Done:* `results/b1-core.txt` (B1 PASS): 14 containers up (p3-*);
+      fixed addresses on 5 networks (10.20.2/3/4/5/6.0/24); subscriber
+      001011234567895 with APN internet in Mongo; AMF NGAP 10.20.2.12:38412,
+      AMF/SMF SBI 7777, SMF/UPF PFCP 8805, UPF GTP-U 10.20.3.14:2152,
+      ogstun 10.45.0.1/16; NRF HTTP/2 reachable from AMF/SMF and 9 NF
+      registrations; bounded ICMP captures on N2/N3/N4/N6; DN return route
+      via 10.20.6.14 and iperf3 10.20.6.20 reachable from UPF. Project 2
+      stack was stopped for the mutual-exclusion rule (restore with its
+      `host-up.sh`).
 - [ ] **B2** RAN network `project3-ric-lab_ran-net` `10.20.11.0/24` and the
       three foundational containers; gNB multi-homed `.10` + N2 `.11` +
       N3 `.11`; xApp addresses `.31`–`.34` reserved. *Gate:* interfaces and
