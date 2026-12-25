@@ -122,10 +122,17 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
       via 10.20.6.14 and iperf3 10.20.6.20 reachable from UPF. Project 2
       stack was stopped for the mutual-exclusion rule (restore with its
       `host-up.sh`).
-- [ ] **B2** RAN network `project3-ric-lab_ran-net` `10.20.11.0/24` and the
+- [x] **B2** RAN network `project3-ric-lab_ran-net` `10.20.11.0/24` and the
       three foundational containers; gNB multi-homed `.10` + N2 `.11` +
       N3 `.11`; xApp addresses `.31`–`.34` reserved. *Gate:* interfaces and
       addresses verified; gNB reaches AMF/UPF.
+      *Done:* `results/b2-ran-network.txt` (B2 PASS): ran-net 10.20.11.0/24
+      with p3-gnb `.10` (plus N2 `.11`, N3 `.11`), p3-srsue `.20`,
+      p3-flexric `.30`; `.31`–`.34` unassigned; gNB reaches AMF 10.20.2.12 and
+      UPF 10.20.3.14 with bounded ICMP captures; ran-net reachability ok.
+      Images `telecom-lab-{flexric,srsue,ocudu}:1.0` built from the F5 pins
+      (labels verified; FlexRIC E2AP_V3+KPM_V3_00 built with clang, srsUE ZMQ,
+      OCUDU gnb ZMQ/E2). Containers run idle (`sleep infinity`) until B3–B5.
 - [ ] **B3** FlexRIC Near-RT RIC `telecom-lab-flexric:1.0`: `/usr/local/lib/flexric`,
       `10.20.11.30`, E2 `36421`/SCTP, E42 `36422`, KPM + RC service models
       loaded, RAN function IDs 2 and 3.

@@ -1,0 +1,52 @@
+# Project 3 — Scenario B RAN (dedicated 10.20.11.0/24 networks for srsUE and FlexRIC/RIC)
+# Compose project: project3-ric-lab (same as the core profile).
+# The core compose file owns n2-net/n3-net; this file attaches the gNB to them
+# as external networks. Phase B2 runs the three containers idle (sleep); B3–B5
+# switch each service to its real command.
+name: project3-ric-lab
+
+services:
+  flexric:
+    image: telecom-lab-flexric:1.0
+    container_name: p3-flexric
+    restart: unless-stopped
+    command: ["sleep", "infinity"]
+    networks:
+      ran-net:
+        ipv4_address: 10.20.11.30
+
+  gnb:
+    image: telecom-lab-ocudu:1.0
+    container_name: p3-gnb
+    restart: unless-stopped
+    command: ["sleep", "infinity"]
+    networks:
+      ran-net:
+        ipv4_address: 10.20.11.10
+      n2-net:
+        ipv4_address: 10.20.2.11
+      n3-net:
+        ipv4_address: 10.20.3.11
+
+  srsue:
+    image: telecom-lab-srsue:1.0
+    container_name: p3-srsue
+    restart: unless-stopped
+    command: ["sleep", "infinity"]
+    networks:
+      ran-net:
+        ipv4_address: 10.20.11.20
+
+networks:
+  ran-net:
+    name: project3-ric-lab_ran-net
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.20.11.0/24
+  n2-net:
+    name: project3-ric-lab_n2-net
+    external: true
+  n3-net:
+    name: project3-ric-lab_n3-net
+    external: true

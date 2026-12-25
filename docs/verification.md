@@ -34,7 +34,7 @@ before it is observed.
 | ID | Check | Command | Expected | Observed | Evidence | Status |
 |---|---|---|---|---|---|---|
 | B1 | Project 3 core operational | `./core/scripts/verify-b1.sh` | AMF/SMF/UPF up, subscriber present, DN reachable | B1 PASS: 14 p3-* containers up; fixed split addresses on 10.20.2/3/4/5/6.0/24; subscriber 001011234567895 + internet APN in Mongo; AMF NGAP 10.20.2.12:38412 (SCTP), AMF/SMF SBI 7777, SMF/UPF PFCP 8805, UPF GTP-U 10.20.3.14:2152, ogstun 10.45.0.1/16; NRF HTTP/2 reachable from AMF/SMF + 9 NF registrations; bounded ICMP captures on N2/N3/N4/N6; DN return route via 10.20.6.14; iperf3 10.20.6.20 reachable from UPF | `results/b1-core.txt` | PASS |
-| B2 | RAN network and containers | `docker network inspect project3-ric-lab_ran-net` | addresses `.10/.20/.30`, gNB on N2/N3 | — | — | PENDING |
+| B2 | RAN network and containers | `./scenario-b-oran/scripts/verify-b2.sh` | addresses `.10/.20/.30`, gNB on N2/N3, gNB reaches AMF/UPF | B2 PASS: ran-net 10.20.11.0/24; p3-gnb 10.20.11.10 + 10.20.2.11 + 10.20.3.11, p3-srsue 10.20.11.20, p3-flexric 10.20.11.30; .31–.34 unassigned; gNB ICMP capture + 0% loss to AMF 10.20.2.12 and UPF 10.20.3.14; ran-net reachability ok | `results/b2-ran-network.txt` | PASS |
 | B3 | FlexRIC E2 setup | RIC log + gNB log | Setup Request/Response, KPM id 2, RC id 3 | — | — | PENDING |
 | B4 | OCUDU gNB | `docker logs` + `ss -sctp` | cell up, NG Setup, E2 setup | — | — | PENDING |
 | B5 | srsUE end-to-end | `docker exec ... ip netns exec ue1 ...` | `10.45.0.5` on `tun_srsue`, DN reachable both ways | — | — | PENDING |

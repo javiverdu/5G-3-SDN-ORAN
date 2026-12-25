@@ -64,3 +64,6 @@ presentation/
 *.iso
 *.vdi
 *.vmdk
+
+# ---------- Scenario B build logs ----------
+scenario-b-oran/logs-build/
