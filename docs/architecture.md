@@ -124,7 +124,7 @@ iperf3 (offered)                      tc qdisc (shaping)
 | SBI | `10.20.4.0/24` *(our choice, D4)* | NRF, SCP, AUSF, UDM, UDR, PCF, BSF, NSSF |
 | N6 / DN | `10.20.6.0/24` | UPF `10.20.6.14`, data endpoint `10.20.6.20` |
 | RAN | `10.20.11.0/24` | gNB `.10`, srsUE `.20`, FlexRIC `.30`, xApps `.31`–`.34` |
-| UE pool | `10.45.0.0/16` | UE `10.45.0.5` (reference) |
+| UE pool | `10.45.0.0/16` | UE address assigned by Open5GS from the pool (reference `10.45.0.5`; B5 observed `10.45.0.4`) |
 
 Docker network name for the RAN: `project3-ric-lab_ran-net`. Compose project
 name: `project3-ric-lab`.

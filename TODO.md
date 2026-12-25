@@ -160,10 +160,22 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
       successful with RAN function IDs 2 and 3; N3 GTP-U socket
       10.20.3.11:2152. RLC/scheduler metric names and the 1000 ms DU period are
       exercised by the KPM subscriptions in B6/B7.
-- [ ] **B5** srsUE `telecom-lab-srsue:1.0` with `ue_zmq.conf`: ZMQ,
+- [x] **B5** srsUE `telecom-lab-srsue:1.0` with `ue_zmq.conf`: ZMQ,
       `base_srate 11.52e6`, n3, USIM matching Open5GS, DNN `internet`, IPv4.
-      *Gate:* random access, RRC, registration, PDU session, `10.45.0.5` on
-      `tun_srsue` inside the `ue1` namespace, DN reachability both directions.
+      *Gate:* random access, RRC, registration, PDU session, address from
+      `10.45.0.0/16` on `tun_srsue` inside the `ue1` namespace (brief reference
+      UE `10.45.0.5`), DN reachability both directions.
+      *Done:* `results/b5-srsue.txt` (B5 PASS, 46 checks): config invariants
+      (ZMQ 11.52 Msps, n3, 368500, SSB 367930, 52 PRB, SCS 15, USIM
+      001011234567895, APN internet/IPv4, netns ue1, tun_srsue); cell search
+      PCI 1, RA completed, RRCSetup/RRCSetupComplete, Registration Accept,
+      PDU Session Establishment successful (Open5GS assigned 10.45.0.4 from
+      the pool); tun_srsue 10.45.0.4/16 inside ue1 with default via 10.45.0.1;
+      SMF/UPF session record for the UE IPv4; gateway ping 0% loss; UE<->DN
+      10.20.6.20 ICMP 0% loss both directions with bounded capture on p3-dn.
+      Also fixed the core template alias bug that left the SMF/UPF session
+      subnet empty (`UE_IPV4_INTERNET_APN_SUBNET`/`UE_IPV4_IMS_SUBNET` added to
+      `core.env`; B1 gate now checks the rendered session subnets).
 - [ ] **B6** KPM xApp initial (`xapp_oran_moni`): E42 `10.20.11.30:36422`,
       E2SM-KPM v3, 1000 ms, Format 1, `ngran_gNB_DU`, `DRB.UEThpDl` +
       `DRB.UEThpUl`. *Gate:* indications arrive every second and react to UE

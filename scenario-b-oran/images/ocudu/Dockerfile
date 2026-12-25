@@ -27,6 +27,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         libzmq5 libcap2-bin iproute2 iputils-ping tcpdump netcat-openbsd procps \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=build /src/build/apps/gnb/gnb /usr/local/bin/gnb
+RUN ln -sf gnb /usr/local/bin/ocudu-gnb
 LABEL org.opencontainers.image.title="telecom-lab-ocudu" \
       org.opencontainers.image.version="1.0" \
       org.opencontainers.image.revision="${REV}" \

@@ -1,0 +1,83 @@
+# B5 — srsUE end-to-end over ZeroMQ with the OCUDU gNB
+# generated: 2026-12-25T20:20:55+02:00
+# host: t14g2
+
+### container and process
+[ok]   p3-srsue running
+[ok]   srsue process runs /config/ue_zmq.conf
+# 11 srsue /config/ue_zmq.conf
+
+### configuration invariants (ue_zmq.conf)
+[ok]   RF device ZeroMQ
+[ok]   ZMQ base sample rate 11.52 Msps
+[ok]   RF sampling rate 11.52 Msps
+[ok]   NR band n3
+[ok]   DL ARFCN 368500
+[ok]   SSB ARFCN 367930
+[ok]   52 PRBs (10 MHz)
+[ok]   SCS 15 kHz
+[ok]   USIM IMSI matches the provisioned subscriber
+[ok]   USIM OPc matches the subscriber
+[ok]   USIM K matches the subscriber
+[ok]   DNN/APN internet
+[ok]   IPv4 session requested
+[ok]   TUN device requested in netns ue1
+[ok]   TUN device name tun_srsue
+
+### radio init, RA, RRC and 5G registration (srsUE log)
+[ok]   USIM reads home PLMN 00101
+[ok]   cell search finds PCI 1
+[ok]   random access completed
+[ok]   RRCSetup received on SRB0
+[ok]   RRCSetupComplete transmitted
+[ok]   RRC connection setup successful
+[ok]   5G registration request sent
+[ok]   5G registration accepted
+[ok]   PDU session establishment requested
+[ok]   PDU session establishment successful
+
+### gNB view of the UE
+[ok]   gNB detects PRACH preamble
+[ok]   gNB completes RRC Setup
+[ok]   gNB completes PDU Session Resource Setup
+
+### netns ue1 and tun_srsue
+[ok]   ue1 network namespace exists inside p3-srsue
+[ok]   tun_srsue present inside netns ue1
+# 2: tun_srsue    inet 10.45.0.4/16 scope global tun_srsue\       valid_lft forever preferred_lft forever
+[ok]   tun_srsue has 10.45.0.4/16 (from pool 10.45.0.0/16)
+[ok]   UE address 10.45.0.4 is a valid host address in the pool
+# route: default via 10.45.0.1 dev tun_srsue 
+# route: 10.45.0.0/16 dev tun_srsue proto kernel scope link src 10.45.0.4 
+[ok]   default route via PDU gateway 10.45.0.1
+[ok]   connected route 10.45.0.0/16 on tun_srsue
+
+### core session record
+[ok]   SMF records the UE session with IPv4 10.45.0.4
+[ok]   UPF records the UE F-SEID with IPv4 10.45.0.4
+
+### DN reachability both directions (bounded ICMP capture on p3-dn)
+[ok]   UE reaches PDU gateway 10.45.0.1
+[ok]   UE -> DN 10.20.6.20 ICMP echo, 0% loss
+[ok]   DN 10.20.6.20 -> UE 10.45.0.4 ICMP echo, 0% loss
+# cap: tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+# cap: listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+# cap: 18:21:03.372243 IP 10.45.0.4 > 10.20.6.20: ICMP echo request, id 177, seq 1, length 64
+# cap: 18:21:03.372264 IP 10.20.6.20 > 10.45.0.4: ICMP echo reply, id 177, seq 1, length 64
+# cap: 18:21:04.348533 IP 10.45.0.4 > 10.20.6.20: ICMP echo request, id 177, seq 2, length 64
+# cap: 18:21:04.348553 IP 10.20.6.20 > 10.45.0.4: ICMP echo reply, id 177, seq 2, length 64
+# cap: 18:21:04.725639 IP 10.20.6.20 > 10.45.0.4: ICMP echo request, id 29214, seq 1, length 64
+# cap: 18:21:04.770827 IP 10.45.0.4 > 10.20.6.20: ICMP echo reply, id 29214, seq 1, length 64
+# cap: 18:21:05.725574 IP 10.20.6.20 > 10.45.0.4: ICMP echo request, id 29214, seq 2, length 64
+# cap: 18:21:05.783083 IP 10.45.0.4 > 10.20.6.20: ICMP echo reply, id 29214, seq 2, length 64
+# cap: 8 packets captured
+# cap: 8 packets received by filter
+# cap: 0 packets dropped by kernel
+[ok]   capture: UE 10.45.0.4 -> DN echo request
+[ok]   capture: DN -> UE echo reply
+[ok]   capture: DN -> UE echo request
+[ok]   capture: UE -> DN echo reply
+[ok]   bounded pcap ended without kernel drops
+
+### verdict
+B5 PASS

@@ -92,6 +92,11 @@ check_contains "$upf_pfcp" "10.20.5.14:8805" "UPF PFCP listener on 10.20.5.14:88
 check_contains "$upf_pfcp" "10.20.3.14:2152" "UPF GTP-U listener on 10.20.3.14:2152"
 ogstun=$(docker exec p3-upf ip -4 addr show ogstun 2>/dev/null || true)
 check_contains "$ogstun" "10.45.0.1/16" "UPF ogstun carries 10.45.0.1/16"
+smf_cfg=$(docker exec p3-smf cat /open5gs/install/etc/open5gs/smf.yaml 2>/dev/null || true)
+upf_cfg=$(docker exec p3-upf cat /open5gs/install/etc/open5gs/upf.yaml 2>/dev/null || true)
+check_contains "$smf_cfg" "subnet: 10.45.0.0/16" "SMF session subnet 10.45.0.0/16 rendered"
+check_contains "$smf_cfg" "gateway: 10.45.0.1" "SMF session gateway 10.45.0.1 rendered"
+check_contains "$upf_cfg" "subnet: 10.45.0.0/16" "UPF session subnet 10.45.0.0/16 rendered"
 
 hdr "SBI reachability from the core functions"
 # NRF SBI speaks HTTP/2 only; HTTP/1.1 triggers 'bad client magic byte string'.

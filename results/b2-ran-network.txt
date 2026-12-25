@@ -1,10 +1,10 @@
 # B2 — Scenario B RAN network project3-ric-lab_ran-net 10.20.11.0/24
-# generated: 2026-12-25T20:00:56+02:00
+# generated: 2026-12-25T20:20:31+02:00
 # host: t14g2
 
 ### ran network
 [ok]   project3-ric-lab_ran-net subnet 10.20.11.0/24
-# containers on ran-net: p3-srsue p3-flexric p3-gnb 
+# containers on ran-net: p3-srsue p3-gnb p3-flexric 
 
 ### containers
 [ok]   p3-flexric running
@@ -25,37 +25,37 @@
 ### gNB reaches AMF (N2) and UPF (N3)
 # [N2] tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
 # [N2] listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
-# [N2] 18:00:57.321836 IP 10.20.2.11 > 10.20.2.12: ICMP echo request, id 32541, seq 1, length 64
-# [N2] 18:00:57.321856 IP 10.20.2.12 > 10.20.2.11: ICMP echo reply, id 32541, seq 1, length 64
-# [N2] 18:00:58.335504 IP 10.20.2.11 > 10.20.2.12: ICMP echo request, id 32541, seq 2, length 64
-# [N2] 18:00:58.335528 IP 10.20.2.12 > 10.20.2.11: ICMP echo reply, id 32541, seq 2, length 64
+# [N2] 18:20:36.276691 IP 10.20.2.11 > 10.20.2.12: ICMP echo request, id 58877, seq 1, length 64
+# [N2] 18:20:36.276725 IP 10.20.2.12 > 10.20.2.11: ICMP echo reply, id 58877, seq 1, length 64
+# [N2] 18:20:37.279574 IP 10.20.2.11 > 10.20.2.12: ICMP echo request, id 58877, seq 2, length 64
+# [N2] 18:20:37.279599 IP 10.20.2.12 > 10.20.2.11: ICMP echo reply, id 58877, seq 2, length 64
 # [N2] 4 packets captured
 # [N2] 4 packets received by filter
 # [N2] 0 packets dropped by kernel
 # [N2] PING 10.20.2.12 (10.20.2.12) 56(84) bytes of data.
-# [N2] 64 bytes from 10.20.2.12: icmp_seq=1 ttl=64 time=0.034 ms
-# [N2] 64 bytes from 10.20.2.12: icmp_seq=2 ttl=64 time=0.043 ms
+# [N2] 64 bytes from 10.20.2.12: icmp_seq=1 ttl=64 time=0.059 ms
+# [N2] 64 bytes from 10.20.2.12: icmp_seq=2 ttl=64 time=0.060 ms
 # [N2] 
 # [N2] --- 10.20.2.12 ping statistics ---
-# [N2] 2 packets transmitted, 2 received, 0% packet loss, time 1014ms
-# [N2] rtt min/avg/max/mdev = 0.034/0.038/0.043/0.004 ms
+# [N2] 2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+# [N2] rtt min/avg/max/mdev = 0.059/0.059/0.060/0.000 ms
 [ok]   N2: gNB 10.20.2.11 -> 10.20.2.12 ICMP echo and bounded capture
 # [N3] tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
 # [N3] listening on eth1, link-type EN10MB (Ethernet), snapshot length 262144 bytes
-# [N3] 18:00:59.304639 IP 10.20.3.11 > 10.20.3.14: ICMP echo request, id 32542, seq 1, length 64
-# [N3] 18:00:59.304651 IP 10.20.3.14 > 10.20.3.11: ICMP echo reply, id 32542, seq 1, length 64
-# [N3] 18:01:00.320497 IP 10.20.3.11 > 10.20.3.14: ICMP echo request, id 32542, seq 2, length 64
-# [N3] 18:01:00.320518 IP 10.20.3.14 > 10.20.3.11: ICMP echo reply, id 32542, seq 2, length 64
+# [N3] 18:20:38.596071 IP 10.20.3.11 > 10.20.3.14: ICMP echo request, id 58878, seq 1, length 64
+# [N3] 18:20:38.596107 IP 10.20.3.14 > 10.20.3.11: ICMP echo reply, id 58878, seq 1, length 64
+# [N3] 18:20:39.648520 IP 10.20.3.11 > 10.20.3.14: ICMP echo request, id 58878, seq 2, length 64
+# [N3] 18:20:39.648553 IP 10.20.3.14 > 10.20.3.11: ICMP echo reply, id 58878, seq 2, length 64
 # [N3] 4 packets captured
 # [N3] 4 packets received by filter
 # [N3] 0 packets dropped by kernel
 # [N3] PING 10.20.3.14 (10.20.3.14) 56(84) bytes of data.
 # [N3] 64 bytes from 10.20.3.14: icmp_seq=1 ttl=64 time=0.061 ms
-# [N3] 64 bytes from 10.20.3.14: icmp_seq=2 ttl=64 time=0.037 ms
+# [N3] 64 bytes from 10.20.3.14: icmp_seq=2 ttl=64 time=0.054 ms
 # [N3] 
 # [N3] --- 10.20.3.14 ping statistics ---
-# [N3] 2 packets transmitted, 2 received, 0% packet loss, time 1016ms
-# [N3] rtt min/avg/max/mdev = 0.037/0.049/0.061/0.012 ms
+# [N3] 2 packets transmitted, 2 received, 0% packet loss, time 1052ms
+# [N3] rtt min/avg/max/mdev = 0.054/0.057/0.061/0.003 ms
 [ok]   N3: gNB 10.20.3.11 -> 10.20.3.14 ICMP echo and bounded capture
 
 ### RAN plane reachability

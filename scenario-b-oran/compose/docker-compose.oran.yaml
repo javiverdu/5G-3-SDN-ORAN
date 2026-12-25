@@ -21,9 +21,14 @@ services:
     image: telecom-lab-ocudu:1.0
     container_name: p3-gnb
     restart: unless-stopped
-    command: ["stdbuf", "-oL", "-eL", "gnb", "-c", "/etc/ocudu/gnb_zmq.yaml"]
+    command:
+      - sh
+      - -c
+      - |
+        ln -sf /usr/local/bin/gnb /usr/local/bin/ocudu-gnb
+        exec stdbuf -oL -eL ocudu-gnb -c /config/gnb_zmq.yaml
     volumes:
-      - ../configs/gnb_zmq.yaml:/etc/ocudu/gnb_zmq.yaml:ro
+      - ../configs/gnb_zmq.yaml:/config/gnb_zmq.yaml:ro
     networks:
       ran-net:
         ipv4_address: 10.20.11.10
@@ -36,7 +41,33 @@ services:
     image: telecom-lab-srsue:1.0
     container_name: p3-srsue
     restart: unless-stopped
-    command: ["sleep", "infinity"]
+    command:
+      - sh
+      - -c
+      - |
+        mkdir -p /run/netns
+        ip netns del ue1 2>/dev/null || true
+        rm -f /run/netns/ue1
+        ip netns add ue1
+        stdbuf -oL -eL srsue /config/ue_zmq.conf &
+        UE_PID=$!
+        (
+          for _ in $(seq 1 120); do
+            if ip netns exec ue1 ip link show tun_srsue >/dev/null 2>&1; then
+              ip netns exec ue1 ip route replace default via 10.45.0.1 dev tun_srsue 2>/dev/null || true
+              break
+            fi
+            sleep 0.5
+          done
+        ) &
+        wait $UE_PID
+    volumes:
+      - ../configs/ue_zmq.conf:/config/ue_zmq.conf:ro
+    cap_add:
+      - NET_ADMIN
+      - SYS_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
     networks:
       ran-net:
         ipv4_address: 10.20.11.20

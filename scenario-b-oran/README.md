@@ -1,7 +1,7 @@
 # Scenario B — O-RAN intelligent RAN monitoring and resource management
 
-Status: **B1–B4 verified** (core in `../core/`, RAN network, FlexRIC Near-RT
-RIC and OCUDU gNB running). B5–B10 pending; see `../TODO.md`.
+Status: **B1–B5 verified** (core in `../core/`, RAN network, FlexRIC Near-RT
+RIC, OCUDU gNB and srsUE end-to-end). B6–B10 pending; see `../TODO.md`.
 
 ## What exists now
 

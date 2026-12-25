@@ -1,5 +1,5 @@
 # B3 — FlexRIC Near-RT RIC (E2AP v3.01, KPM v3.00, RC v1.03)
-# generated: 2026-12-25T20:01:09+02:00
+# generated: 2026-12-25T20:20:44+02:00
 # host: t14g2
 
 ### container and process
@@ -37,7 +37,7 @@
 [ok]   E2 SCTP association ESTAB FlexRIC 10.20.11.30:36421 <-> gNB 10.20.11.10
 # State    Recv-Q Send-Q    Local Address:Port  Peer Address:Port Process
 # LISTEN   0      32          10.20.11.30:36421      0.0.0.0:*           
-# `- ESTAB 0      0      10.20.11.30%eth0:36421  10.20.11.10:58786       
+# `- ESTAB 0      0      10.20.11.30%eth0:36421  10.20.11.10:54002       
 
 ### verdict
 B3 PASS

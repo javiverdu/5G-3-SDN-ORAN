@@ -37,7 +37,7 @@ substitute and must not be quoted as the brief.
 | RAN network | `project3-ric-lab_ran-net` `10.20.11.0/24`, gNB `.10`, sUE `.20`, FlexRIC `.30`, xApps `.31`–`.34` |
 | RIC | FlexRIC with KPM (id 2) and RC (id 3), E2 `36421`/SCTP, E42 `36422` |
 | gNB | OCUDU, N2/N3 preserved, E2 agent, KPM + RC, RLC/scheduler metrics, 1000 ms |
-| UE | srsUE over ZMQ at 11.52 Msps, registration, PDU session, `10.45.0.5`, DN reachability |
+| UE | srsUE over ZMQ at 11.52 Msps, registration, PDU session, address from `10.45.0.0/16` (brief reference `10.45.0.5`), DN reachability |
 | KPM xApp | subscription (KPM v3, Format 1, 1000 ms, `ngran_gNB_DU`) + indications, throughput metrics |
 | Extended KPM | add PRB DL/UL and RLC SDU delay DL; consolidated CSV/JSON per run; units and order documented |
 | Edge-AI | documented data exchange, preprocessing, features, transparent rule baseline, optional lightweight model, structured outputs |

@@ -31,11 +31,11 @@ hdr "container and process"
 state=$(docker inspect -f '{{.State.Running}}' p3-gnb 2>/dev/null)
 if [[ "$state" == "true" ]]; then ok "p3-gnb running"; else fail "p3-gnb not running (state=${state:-missing})"; fi
 proc=$(docker exec p3-gnb pgrep -a gnb 2>/dev/null || true)
-check_contains "$proc" "gnb -c /etc/ocudu/gnb_zmq.yaml" "gnb process runs gnb_zmq.yaml"
+check_contains "$proc" "gnb_zmq.yaml" "gnb process runs gnb_zmq.yaml"
 printf '%s\n' "$proc" | sed 's/^/# /'
 
 hdr "configuration invariants (gnb_zmq.yaml)"
-cfg=$(docker exec p3-gnb cat /etc/ocudu/gnb_zmq.yaml 2>/dev/null || true)
+cfg=$(docker exec p3-gnb cat /config/gnb_zmq.yaml 2>/dev/null || true)
 check_contains "$cfg" "device_driver: zmq" "radio driver ZMQ"
 check_contains "$cfg" "srate: 11.52" "sample rate 11.52 Msps"
 check_contains "$cfg" "band: 3" "band n3"

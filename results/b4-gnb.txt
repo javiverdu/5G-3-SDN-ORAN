@@ -1,11 +1,11 @@
 # B4 — OCUDU gNB on 10.20.11.10 (ZMQ, n3, E2 DU agent)
-# generated: 2026-12-25T20:00:55+02:00
+# generated: 2026-12-25T20:20:49+02:00
 # host: t14g2
 
 ### container and process
 [ok]   p3-gnb running
 [ok]   gnb process runs gnb_zmq.yaml
-# 1 gnb -c /etc/ocudu/gnb_zmq.yaml
+# 1 ocudu-gnb -c /config/gnb_zmq.yaml
 
 ### configuration invariants (gnb_zmq.yaml)
 [ok]   radio driver ZMQ
@@ -51,10 +51,10 @@
 ### sockets and SCTP associations
 [ok]   gNB SCTP associations ESTAB to AMF (10.20.2.12:38412) and FlexRIC (10.20.11.30:36421)
 # State    Recv-Q Send-Q    Local Address:Port  Peer Address:Port 
-# ESTAB    0      0           10.20.11.10:58786  10.20.11.30:36421
-# `- ESTAB 0      0      10.20.11.10%eth2:58786  10.20.11.30:36421
-# ESTAB    0      0            10.20.2.11:48008   10.20.2.12:38412
-# `- ESTAB 0      0       10.20.2.11%eth0:48008   10.20.2.12:38412
+# ESTAB    0      0           10.20.11.10:54002  10.20.11.30:36421
+# `- ESTAB 0      0      10.20.11.10%eth2:54002  10.20.11.30:36421
+# ESTAB    0      0            10.20.2.11:57130   10.20.2.12:38412
+# `- ESTAB 0      0       10.20.2.11%eth0:57130   10.20.2.12:38412
 [ok]   N3 GTP-U socket bound on 10.20.3.11:2152
 
 ### verdict
