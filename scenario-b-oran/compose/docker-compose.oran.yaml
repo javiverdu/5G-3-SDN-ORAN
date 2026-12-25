@@ -10,7 +10,9 @@ services:
     image: telecom-lab-flexric:1.0
     container_name: p3-flexric
     restart: unless-stopped
-    command: ["sleep", "infinity"]
+    command: ["stdbuf", "-oL", "-eL", "nearRT-RIC", "-c", "/etc/flexric/flexric.conf", "-p", "/usr/local/lib/flexric/"]
+    volumes:
+      - ../configs/flexric.conf:/etc/flexric/flexric.conf:ro
     networks:
       ran-net:
         ipv4_address: 10.20.11.30
@@ -19,7 +21,9 @@ services:
     image: telecom-lab-ocudu:1.0
     container_name: p3-gnb
     restart: unless-stopped
-    command: ["sleep", "infinity"]
+    command: ["stdbuf", "-oL", "-eL", "gnb", "-c", "/etc/ocudu/gnb_zmq.yaml"]
+    volumes:
+      - ../configs/gnb_zmq.yaml:/etc/ocudu/gnb_zmq.yaml:ro
     networks:
       ran-net:
         ipv4_address: 10.20.11.10

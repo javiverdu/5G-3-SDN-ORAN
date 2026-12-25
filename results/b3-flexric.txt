@@ -1,0 +1,43 @@
+# B3 — FlexRIC Near-RT RIC (E2AP v3.01, KPM v3.00, RC v1.03)
+# generated: 2026-12-25T20:01:09+02:00
+# host: t14g2
+
+### container and process
+[ok]   p3-flexric running
+[ok]   nearRT-RIC process alive
+# 1 nearRT-RIC -c /etc/flexric/flexric.conf -p /usr/local/lib/flexric/
+
+### flexric configuration
+[ok]   config binds NEAR_RIC_IP 10.20.11.30
+
+### listeners (E2 36421, E42 36422)
+[ok]   E2 SCTP listener on 10.20.11.30:36421
+[ok]   E42 listener on 10.20.11.30:36422
+[ok]   E42 listener 10.20.11.30:36422 is SCTP (documented: FlexRIC 1f04cc5 binds E42 with SOCK_SEQPACKET/IPPROTO_SCTP; see docs/architecture.md)
+
+### service models loaded
+[ok]   libkpm_sm.so present
+[ok]   librc_sm.so present
+[ok]   KPM v3.00 loaded as service model id 2
+[ok]   RC v1.03 loaded as service model id 3
+[ok]   RIC binds E2 on 10.20.11.30:36421
+[ok]   RIC binds E42 on 10.20.11.30:36422
+
+### E2 Setup Request -> Response and RAN functions
+[ok]   RIC received E2 Setup Request
+[ok]   E2 Setup Request from gNB node 411 (ngran_gNB_DU)
+[ok]   RIC accepted RAN function ID 2 (KPM v3.00)
+[ok]   RIC accepted RAN function ID 3 (RC v1.03)
+[ok]   gNB received E2 Setup Response
+[ok]   gNB reports E2 Setup procedure successful
+[ok]   gNB registered RAN function id 2
+[ok]   gNB registered RAN function id 3
+
+### E2 SCTP association
+[ok]   E2 SCTP association ESTAB FlexRIC 10.20.11.30:36421 <-> gNB 10.20.11.10
+# State    Recv-Q Send-Q    Local Address:Port  Peer Address:Port Process
+# LISTEN   0      32          10.20.11.30:36421      0.0.0.0:*           
+# `- ESTAB 0      0      10.20.11.30%eth0:36421  10.20.11.10:58786       
+
+### verdict
+B3 PASS

@@ -104,7 +104,7 @@ iperf3 (offered)                      tc qdisc (shaping)
                        | FlexRIC   |   | srsUE             |
                        | 10.20.11.30|  | 10.20.11.20       |
                        +------+----+   +---+---------------+
-                              | E42 TCP 36422      | tun_srsue (ue1 netns)
+                              | E42 SCTP 36422     | tun_srsue (ue1 netns)
                               |                    | 10.45.0.5
               +---------------+--------------+     |
               | KPM .31  custom KPM .32      |     |
@@ -135,6 +135,11 @@ UPF `10.20.5.14` (N4 PFCP), `10.20.3.14` (N3 GTP-U), `10.20.6.14` (N6); data
 endpoint `10.20.6.20` (iperf3 server); SBI peers mongo `.21`, NRF `.10`, SCP
 `.11`, AUSF `.12`, UDM `.13`, UDR `.14`, PCF `.15`, BSF `.16`, NSSF `.17`, AMF
 `.18`, SMF `.19`, WebUI `.20`.
+
+Transport note (B3): the pinned FlexRIC (`1f04cc5`) binds E42 port `36422`
+with SCTP (`SOCK_SEQPACKET`/`IPPROTO_SCTP` in `endpoint_iapp.c`), not TCP as
+previously written in AGENTS.md. E2 remains SCTP `36421`; verified with `ss` in
+`results/b3-flexric.txt`.
 
 ### Radio and E2 configuration
 

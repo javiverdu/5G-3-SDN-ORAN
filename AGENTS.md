@@ -67,7 +67,7 @@ them.
 | RAN nodes | gNB `.10`, srsUE `.20`, FlexRIC `.30` |
 | xApp addresses | KPM `.31`, custom KPM `.32`, Edge-AI `.33`, Resource-Mgmt `.34` |
 | UE pool | `10.45.0.0/16`; reference UE `10.45.0.5` |
-| E2 / E42 | SCTP `36421` / TCP `36422` |
+| E2 / E42 | E2 SCTP `36421` (gNB↔RIC); E42 `36422` (xApp↔RIC; the pinned FlexRIC binds it with SCTP, see B3) |
 | RAN function IDs | KPM `2`, RC `3` |
 | Radio | n3, DL ARFCN `368500`, 10 MHz, SCS 15 kHz, PCI 1, PLMN `00101`, TAC 1 |
 | KPM | E2SM-KPM v3, Format 1, 1000 ms, RAN type `ngran_gNB_DU` |

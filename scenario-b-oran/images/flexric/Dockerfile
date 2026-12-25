@@ -26,7 +26,7 @@ FROM ubuntu:24.04 AS runtime
 ARG REV
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        ca-certificates libsctp1 libpcre2-8-0 python3 \
+        ca-certificates libblocksruntime0 libsctp1 libpcre2-8-0 python3 \
         iproute2 iputils-ping tcpdump netcat-openbsd procps \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=build /usr/local/lib/flexric /usr/local/lib/flexric

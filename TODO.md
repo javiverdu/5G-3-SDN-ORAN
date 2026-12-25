@@ -132,16 +132,34 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
       UPF 10.20.3.14 with bounded ICMP captures; ran-net reachability ok.
       Images `telecom-lab-{flexric,srsue,ocudu}:1.0` built from the F5 pins
       (labels verified; FlexRIC E2AP_V3+KPM_V3_00 built with clang, srsUE ZMQ,
-      OCUDU gnb ZMQ/E2). Containers run idle (`sleep infinity`) until B3–B5.
-- [ ] **B3** FlexRIC Near-RT RIC `telecom-lab-flexric:1.0`: `/usr/local/lib/flexric`,
+      OCUDU gnb ZMQ/E2). In B2 the containers ran idle (`sleep infinity`);
+      B3/B4 now run `nearRT-RIC` and `gnb`.
+- [x] **B3** FlexRIC Near-RT RIC `telecom-lab-flexric:1.0`: `/usr/local/lib/flexric`,
       `10.20.11.30`, E2 `36421`/SCTP, E42 `36422`, KPM + RC service models
       loaded, RAN function IDs 2 and 3.
       *Gate:* E2 Setup Request → Response, both RAN functions registered.
-- [ ] **B4** OCUDU gNB `telecom-lab-ocudu:1.0` with `gnb_zmq.yaml`: N2/N3
+      *Done:* `results/b3-flexric.txt` (B3 PASS, 21 checks): nearRT-RIC on
+      10.20.11.30; E2 SCTP 10.20.11.30:36421 and E42 10.20.11.30:36422
+      listeners (E42 is SCTP in this FlexRIC snapshot, documented in AGENTS and
+      architecture); KPM v3.00 loaded as SM id 2, RC v1.03 as SM id 3; RIC
+      received E2 Setup Request from gNB node 411 (`ngran_gNB_DU`), gNB got
+      `E2setupResponse` and both sides registered RAN function IDs 2 (KPM) and
+      3 (RC); SCTP association ESTAB 10.20.11.10↔10.20.11.30. The E2 Setup
+      exchange uses the gNB E2 agent from B4, brought up in the same compose.
+- [x] **B4** OCUDU gNB `telecom-lab-ocudu:1.0` with `gnb_zmq.yaml`: N2/N3
       preserved, `e2.enable_du_e2`, KPM + RC enabled, RIC `10.20.11.30:36421`,
       bind `10.20.11.10`, RLC + scheduler metrics, DU period 1000 ms, radio
       n3/368500/10 MHz/SCS15/PCI 1/PLMN 00101/TAC 1.
       *Gate:* cell up, NG Setup with AMF, E2 setup with RIC.
+      *Done:* `results/b4-gnb.txt` (B4 PASS, 37 checks): config invariants
+      (ZMQ 11.52 Msps, n3, ARFCN 368500, 10 MHz, SCS 15, PCI 1, PLMN 00101,
+      TAC 1, N2 bind 10.20.2.11, N3 bind 10.20.3.11, DU E2 + KPM + RC, RIC
+      10.20.11.30:36421, E2 bind 10.20.11.10); cell up (52 CRBs, scheduling and
+      MAC cell activated, DU-High started, F1 Setup ok); NG Setup
+      10.20.2.11→10.20.2.12:38412 successful, AMF counts 1 gNB; E2 Setup
+      successful with RAN function IDs 2 and 3; N3 GTP-U socket
+      10.20.3.11:2152. RLC/scheduler metric names and the 1000 ms DU period are
+      exercised by the KPM subscriptions in B6/B7.
 - [ ] **B5** srsUE `telecom-lab-srsue:1.0` with `ue_zmq.conf`: ZMQ,
       `base_srate 11.52e6`, n3, USIM matching Open5GS, DNN `internet`, IPv4.
       *Gate:* random access, RRC, registration, PDU session, `10.45.0.5` on

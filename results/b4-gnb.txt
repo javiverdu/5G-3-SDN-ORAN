@@ -1,0 +1,61 @@
+# B4 — OCUDU gNB on 10.20.11.10 (ZMQ, n3, E2 DU agent)
+# generated: 2026-12-25T20:00:55+02:00
+# host: t14g2
+
+### container and process
+[ok]   p3-gnb running
+[ok]   gnb process runs gnb_zmq.yaml
+# 1 gnb -c /etc/ocudu/gnb_zmq.yaml
+
+### configuration invariants (gnb_zmq.yaml)
+[ok]   radio driver ZMQ
+[ok]   sample rate 11.52 Msps
+[ok]   band n3
+[ok]   DL ARFCN 368500
+[ok]   channel bandwidth 10 MHz
+[ok]   SCS 15 kHz
+[ok]   PCI 1
+[ok]   PLMN 00101
+[ok]   TAC 1
+[ok]   AMF address 10.20.2.12
+[ok]   N2 bind address 10.20.2.11
+[ok]   N3 GTP-U bind address 10.20.3.11
+[ok]   DU E2 agent enabled
+[ok]   E2SM-KPM enabled
+[ok]   E2SM-RC enabled
+[ok]   RIC address 10.20.11.30
+[ok]   E2 bind address 10.20.11.10
+
+### cell bring-up
+[ok]   cell configured: PCI 1, 10 MHz, 1T1R, ARFCN 368500, n3
+[ok]   52 CRBs, SCS 15 kHz, SSB SCS 15 kHz
+[ok]   cell scheduling activated
+[ok]   cell activated (MAC)
+[ok]   DU-High started
+[ok]   F1 Setup DU<->CU-CP completed
+
+### NG Setup with the AMF
+[ok]   N2 SCTP connection to AMF 10.20.2.12:38412
+[ok]   NGSetupRequest sent
+[ok]   NGSetupResponse received
+[ok]   NG Setup procedure successful
+[ok]   AMF accepted gNB-N2 10.20.2.11
+[ok]   AMF counts one gNB
+
+### E2 Setup with FlexRIC
+[ok]   E2 SCTP connection to FlexRIC 10.20.11.30:36421
+[ok]   E2 Setup procedure successful
+[ok]   RAN function id 2 (KPM) registered
+[ok]   RAN function id 3 (RC) registered
+
+### sockets and SCTP associations
+[ok]   gNB SCTP associations ESTAB to AMF (10.20.2.12:38412) and FlexRIC (10.20.11.30:36421)
+# State    Recv-Q Send-Q    Local Address:Port  Peer Address:Port 
+# ESTAB    0      0           10.20.11.10:58786  10.20.11.30:36421
+# `- ESTAB 0      0      10.20.11.10%eth2:58786  10.20.11.30:36421
+# ESTAB    0      0            10.20.2.11:48008   10.20.2.12:38412
+# `- ESTAB 0      0       10.20.2.11%eth0:48008   10.20.2.12:38412
+[ok]   N3 GTP-U socket bound on 10.20.3.11:2152
+
+### verdict
+B4 PASS
