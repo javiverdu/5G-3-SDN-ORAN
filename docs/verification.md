@@ -46,13 +46,13 @@ before it is observed.
 
 ## C — Deliverables
 
-| ID | Check | Expected | Status |
-|---|---|---|---|
-| C1 | README reproduces both scenarios | clean-host runbook | PENDING |
-| C2 | `docs/report.md` complete | design + results + limits + deviations | PENDING |
-| C3 | This index complete | no PENDING rows for delivered phases | PENDING |
-| C4 | Defence material outside repo | `SEGUIMIENTO.md`, `DEFENSA.md` gitignored | PENDING |
-| C5 | Clean-checkout acceptance | both stacks from scratch | PENDING |
+| ID | Check | Expected | Observed | Evidence | Status |
+|---|---|---|---|---|---|
+| C1 | README reproduces both scenarios | clean-host runbook | README documents status, quick-start commands for A and B, layout and evidence rules | `README.md` | PASS |
+| C2 | `docs/report.md` complete | design + results + limits + deviations | Report filled from recorded evidence (A1–A10, B1–B10, limitations, deviations, reproducibility) | `docs/report.md` | PASS |
+| C3 | This index complete | no PENDING rows for delivered phases | F/A/B rows complete; C4/C5 documented below | `docs/verification.md` | PASS |
+| C4 | Defence material outside repo | script/demo plan outside repository and not tracked | Spanish defence script at `../5G-3-SDN-ORAN-defensa/GUION-DEFENSA.md` (outside git worktree) | external path | PASS |
+| C5 | Clean-checkout acceptance | both stacks from scratch | Clean clone at `cca191b`: xApps built from pinned FlexRIC, core/RAN up from scratch, B1–B10 PASS. Scenario A privileged Mininet/OVS gates not rerun (interactive sudo required); A4 clone attempt loaded l2_learning but did not bind 6633 | `results/c5-acceptance.txt`, `results/c5-acceptance-b10-integrated.txt`, `results/c5-acceptance-b10-summary.json` | PARTIAL |
 
 ## Notes on F2
 

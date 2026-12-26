@@ -21,7 +21,7 @@ Deploy → Control → Measure → Observe → Analyze → Infer → Manage
 | **F — foundations** | Complete: repository, host baseline, upstream pins frozen |
 | **A — SDN (BASIC)** | Complete: A1–A10 verified (A11 multi-path optional, not started) |
 | **B — O-RAN (ADVANCED)** | Complete: B1–B10 verified (core, RAN, FlexRIC, gNB, srsUE end-to-end, KPM xApp, extended KPM CSV export, Edge-AI rule baseline, Resource-Management DRY_RUN, integrated experiments) |
-| **C — deliverables** | Report and final acceptance pending |
+| **C — deliverables** | Report and verification complete; defence material external; final acceptance: Scenario B clean-checkout B1–B10 PASS, Scenario A privileged gates pending user sudo (C5 partial) |
 
 Live checklist: [`TODO.md`](TODO.md) · Gates and evidence:
 [`docs/verification.md`](docs/verification.md) · Plan:

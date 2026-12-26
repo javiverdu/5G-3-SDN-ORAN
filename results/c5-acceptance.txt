@@ -1,0 +1,68 @@
+# C5 — final acceptance run from a clean checkout (lab host)
+# generated: 2026-12-26
+# host: t14g2 (CachyOS, 8 cores, 15 GiB)
+# clone: /home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN-aceptacion
+#        local git clone of /home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN
+# code commit tested: cca191b (fix(scenario-b): retry first iperf3 phase and restart endpoints in B8/B9)
+# git status in clone before tests: clean (0 modified/untracked tracked files)
+#
+# Clean-checkout steps performed without sudo:
+#   1. git clone ... 5G-3-SDN-ORAN-aceptacion
+#   2. ./scenario-b-oran/xapps/build-xapps.sh   -> rc=0; xapp_kpm_p3 built from
+#      pinned FlexRIC tarball 1f04cc558ebc8da9de6a620762bc02f5db4ecb4a
+#   3. ./core/scripts/up.sh                     -> rc=0; verify-b1.sh -> B1 PASS
+#   4. ./scenario-b-oran/scripts/up.sh          -> rc=0
+#   5. B2..B10 gates run in order from the clean checkout
+#
+# Gate results from the clean checkout at cca191b:
+B1 PASS
+B2 PASS
+B3 PASS
+B4 PASS
+B5 PASS
+B6 PASS
+B7 PASS
+B8 PASS
+B9 PASS
+B10 PASS
+#
+# Run-order note: B3/B4/B5/B7 read startup/E2 log lines from p3-gnb; after
+# heavy iperf traffic the Docker log rotation (20 MB x 2) can drop those lines.
+# The acceptance gates were therefore executed in phase order on a fresh
+# bring-up (B1-B7, then B8, B9, B10), as documented in the runbook.
+#
+# Clean-checkout B10 result (copied alongside this file):
+#   results/c5-acceptance-b10-integrated.txt (B10 PASS)
+#   results/c5-acceptance-b10-summary.json
+#   classification: IDLE 42/42, NORMAL 37/37, elevated-or-high 19/19,
+#   HIGH_LOAD 25/25, recovery non-high 23/23, within-one-level 1.000
+#   RM: 6/6 runs selected actions (NOTIFY_OPERATOR 7, APP_RATE_REDUCTION 8);
+#   every record DRY_RUN, control_request_sent=false.
+#
+# Fixes found and committed during acceptance:
+#   - 28cbd3b: verify-b1.sh falls back to /proc/net/sctp/eps when ss -lSn
+#     lacks the SCTP diag module (AMF NGAP listener check).
+#   - cca191b: verify-b8.sh/verify-b9.sh retry the first iperf3 phase and
+#     restart the endpoint server if needed (same fix as B10).
+#
+# Scenario A from a clean checkout:
+#   - The Mininet/OVS gates (A1-A3, A5-A8, A10) require root; the agent cannot
+#     enter an interactive sudo password, so they were NOT rerun from the
+#     clean clone. Their recorded PASS evidence remains the host run in
+#     results/a*.txt.
+#   - A4 was attempted in the clean clone: scenario-a-osken started and loaded
+#     l2_learning.py but the controller did not bind TCP 6633 within the check
+#     window (up-controller.sh rc=1, verify-a4.sh FAIL "nothing listening on
+#     TCP 6633"); container was removed afterwards.
+#   - Remaining user action: run from a fresh clone with sudo:
+#       scenario-a-sdn/scripts/up-controller.sh
+#       sudo scenario-a-sdn/scripts/verify-a3.sh
+#       sudo scenario-a-sdn/scripts/verify-a5.sh
+#       sudo scenario-a-sdn/scripts/verify-a6.sh
+#       sudo scenario-a-sdn/scripts/verify-a7.sh
+#       sudo scenario-a-sdn/scripts/verify-a8.sh
+#       ./scenario-a-sdn/scripts/verify-a9.sh
+#       sudo scenario-a-sdn/scripts/verify-a10.sh
+#
+# The acceptance clone was stopped and removed after the run; no p3-* or
+# scenario-a-osken containers were left running.

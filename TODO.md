@@ -269,14 +269,21 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
 
 ## C — Deliverables
 
-- [ ] **C1** `README.md` documents deploy → control → measure → observe →
+- [x] **C1** `README.md` documents deploy → control → measure → observe →
       analyse → infer → manage with reproducibility steps.
-- [ ] **C2** `docs/report.md` technical report: design, results, evaluation,
+- [x] **C2** `docs/report.md` technical report: design, results, evaluation,
       limitations, deviations from the reference implementation.
-- [ ] **C3** `docs/verification.md` complete evidence index (every phase).
-- [ ] **C4** Defence material (script, demo plan, captures) kept **outside** the
-      repository and gitignored.
+- [x] **C3** `docs/verification.md` complete evidence index (every phase).
+- [x] **C4** Defence material (script, demo plan, captures) kept **outside** the
+      repository and gitignored (`../5G-3-SDN-ORAN-defensa/GUION-DEFENSA.md`).
 - [ ] **C5** Final acceptance run from a clean checkout on the lab host.
+      *Partial:* clean clone at `cca191b` built xApps from the pinned source,
+      brought up the core and RAN from scratch, and passed **B1–B10**
+      (`results/c5-acceptance.txt`,
+      `results/c5-acceptance-b10-integrated.txt`,
+      `results/c5-acceptance-b10-summary.json`). Scenario A privileged
+      Mininet/OVS gates need interactive `sudo` and remain for the user; A4 in
+      the clone did not bind 6633 in that attempt (controller removed).
 
 ---
 
