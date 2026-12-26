@@ -1,5 +1,5 @@
 # B5 — srsUE end-to-end over ZeroMQ with the OCUDU gNB
-# generated: 2026-12-25T20:20:55+02:00
+# generated: 2026-12-26T15:09:06+02:00
 # host: t14g2
 
 ### container and process
@@ -62,14 +62,14 @@
 [ok]   DN 10.20.6.20 -> UE 10.45.0.4 ICMP echo, 0% loss
 # cap: tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
 # cap: listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
-# cap: 18:21:03.372243 IP 10.45.0.4 > 10.20.6.20: ICMP echo request, id 177, seq 1, length 64
-# cap: 18:21:03.372264 IP 10.20.6.20 > 10.45.0.4: ICMP echo reply, id 177, seq 1, length 64
-# cap: 18:21:04.348533 IP 10.45.0.4 > 10.20.6.20: ICMP echo request, id 177, seq 2, length 64
-# cap: 18:21:04.348553 IP 10.20.6.20 > 10.45.0.4: ICMP echo reply, id 177, seq 2, length 64
-# cap: 18:21:04.725639 IP 10.20.6.20 > 10.45.0.4: ICMP echo request, id 29214, seq 1, length 64
-# cap: 18:21:04.770827 IP 10.45.0.4 > 10.20.6.20: ICMP echo reply, id 29214, seq 1, length 64
-# cap: 18:21:05.725574 IP 10.20.6.20 > 10.45.0.4: ICMP echo request, id 29214, seq 2, length 64
-# cap: 18:21:05.783083 IP 10.45.0.4 > 10.20.6.20: ICMP echo reply, id 29214, seq 2, length 64
+# cap: 13:09:10.380884 IP 10.45.0.4 > 10.20.6.20: ICMP echo request, id 182, seq 1, length 64
+# cap: 13:09:10.380903 IP 10.20.6.20 > 10.45.0.4: ICMP echo reply, id 182, seq 1, length 64
+# cap: 13:09:11.382371 IP 10.45.0.4 > 10.20.6.20: ICMP echo request, id 182, seq 2, length 64
+# cap: 13:09:11.382388 IP 10.20.6.20 > 10.45.0.4: ICMP echo reply, id 182, seq 2, length 64
+# cap: 13:09:11.450679 IP 10.20.6.20 > 10.45.0.4: ICMP echo request, id 24232, seq 1, length 64
+# cap: 13:09:11.489534 IP 10.45.0.4 > 10.20.6.20: ICMP echo reply, id 24232, seq 1, length 64
+# cap: 13:09:12.452439 IP 10.20.6.20 > 10.45.0.4: ICMP echo request, id 24232, seq 2, length 64
+# cap: 13:09:12.490920 IP 10.45.0.4 > 10.20.6.20: ICMP echo reply, id 24232, seq 2, length 64
 # cap: 8 packets captured
 # cap: 8 packets received by filter
 # cap: 0 packets dropped by kernel

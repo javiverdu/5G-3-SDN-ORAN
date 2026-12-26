@@ -1,0 +1,56 @@
+# Scenario B xApps
+
+The pinned FlexRIC commit (`1f04cc558ebc8da9de6a620762bc02f5db4ecb4a`) ships the
+monitor examples `xapp_kpm_moni` (Style 4 / Format 3) and
+`xapp_gtp_mac_rlc_pdcp_moni`, but not the `xapp_oran_moni` name used in the
+brief. The KPM monitoring xApp is therefore implemented here as
+`xapp_kpm_p3.c`, compiled against the same pinned FlexRIC xApp API and
+deployed on the frozen RAN addressing (`10.20.11.31` for the initial KPM xApp;
+`10.20.11.32` reserved for the extended custom KPM xApp; `.33` Edge-AI,
+`.34` Resource-Management).
+
+## Build
+
+```bash
+./scenario-b-oran/xapps/build-xapps.sh
+```
+
+The script fetches the pinned FlexRIC tarball into a temporary directory under
+`/tmp` (tmpfs), builds `xapp_kpm_p3` in a throwaway Ubuntu 24.04 container with
+clang (KPM v3.00, E2AP v3.01, `-DUNIT_TEST=FALSE`), and copies the binary to
+`xapps/build/` (git-ignored). It needs no FlexRIC source tree pre-installed.
+
+## KPM xApp (`xapp_kpm_p3`)
+
+- E42 endpoint: `NEAR_RIC_IP = 10.20.11.30`, port 36422 (from
+  `../configs/flexric.conf`; the pinned FlexRIC binds E42 with SCTP).
+- Subscription: RAN function id 2, **E2SM-KPM v3**, Report Style 1 (E2 node
+  measurement), **Action Definition Format 1**, **Event Trigger Format 1**,
+  period `XAPP_PERIOD_MS` (1000 ms in B6/B7), `ngran_gNB_DU` (`ngran_node_t`
+  7), metrics in the exact order of `XAPP_METRICS`, label `NO_LABEL`.
+- Indication: expects **Indication Message Format 1**. If the indication
+  carries a populated `meas_info_lst`, names come from it
+  (`name_source=indication`, observed with the pinned OCUDU build); if it were
+  empty, names follow the verified subscription order
+  (`name_source=subscription_order`), never guessed.
+- Units printed are the OCUDU metric-definition units
+  (`e2sm_kpm_metric_defs.h`): `DRB.UEThpDl`/`DRB.UEThpUl` in `kbps`,
+  `RRU.PrbTotDl`/`RRU.PrbTotUl` in `%`, `DRB.RlcSduDelayDl` in `0.1 ms`.
+- Environment: `XAPP_METRICS` (comma list), `XAPP_PERIOD_MS`, `XAPP_RUN_ID`,
+  `XAPP_CSV` (optional consolidated CSV, one row per indication),
+  `XAPP_DURATION_S` (0 = run until stopped).
+- Output: structured `KPM_IND` lines on stdout (one per measurement record)
+  and, when `XAPP_CSV` is set, a CSV with columns
+  `run_id,timestamp_unix_ms,seq,granularity_ms,names_source,<metric>[<unit>]...`.
+
+## OCUDU configuration notes
+
+- `metrics.layers.enable_sched` and `metrics.layers.enable_rlc` with
+  `metrics.periodicity.du_report_period: 1000` keep the scheduler and RLC
+  measurement layers active; without `enable_rlc` the DU reports no RLC
+  metrics and throughput measurements stay at zero.
+- `cu_cp.inactivity_timer: 7200` keeps the UE RRC-connected during experiment
+  series: the default 120 s releases the UE to idle, and this pinned srsUE
+  build does not resume from idle via Service Request.
+- Docker logging for the Scenario B services is capped
+  (`json-file`, 20 MB × 2) because FlexRIC can log repeated timeout lines.

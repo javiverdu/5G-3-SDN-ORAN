@@ -33,6 +33,11 @@ for image in telecom-lab-flexric:1.0 telecom-lab-ocudu:1.0 telecom-lab-srsue:1.0
     fi
 done
 
+if [[ ! -x "$HERE/xapps/build/xapp_kpm_p3" ]]; then
+    echo "[b2] missing xApp binary $HERE/xapps/build/xapp_kpm_p3; run $HERE/xapps/build-xapps.sh first" >&2
+    exit 2
+fi
+
 echo "[b2] starting RAN containers (ran-net 10.20.11.0/24)"
 "${COMPOSE[@]}" up -d --no-build
 

@@ -1,0 +1,69 @@
+# B6 — KPM monitoring xApp (E2SM-KPM v3, Style 1 / Format 1)
+# generated: 2026-12-26T15:09:13+02:00
+# host: t14g2
+
+### container, process and E42 target
+[ok]   p3-xapp-kpm running
+[ok]   xApp container address 10.20.11.31 on ran-net
+[ok]   xapp_kpm_p3 process running
+# 1 /opt/xapps/xapp_kpm_p3 -c /etc/flexric/flexric.conf -p /usr/local/lib/flexric/
+[ok]   xApp config points at the Near-RT RIC 10.20.11.30 (E42 36422)
+
+### live xApp subscription log
+# XAPP_KPM_P3 start run=b6 period_ms=1000 nmetrics=2 csv=-
+# XAPP_KPM_P3 metric_order[0]=DRB.UEThpDl unit=kbps
+# XAPP_KPM_P3 metric_order[1]=DRB.UEThpUl unit=kbps
+# XAPP_KPM_P3 no E2 node connected
+# XAPP_KPM_P3 connected_e2_nodes=0
+# XAPP_KPM_P3 start run=b6 period_ms=1000 nmetrics=2 csv=-
+# XAPP_KPM_P3 metric_order[0]=DRB.UEThpDl unit=kbps
+# XAPP_KPM_P3 metric_order[1]=DRB.UEThpUl unit=kbps
+# XAPP_KPM_P3 no E2 node connected
+# XAPP_KPM_P3 connected_e2_nodes=0
+# XAPP_KPM_P3 start run=b6 period_ms=1000 nmetrics=2 csv=-
+# XAPP_KPM_P3 metric_order[0]=DRB.UEThpDl unit=kbps
+# XAPP_KPM_P3 metric_order[1]=DRB.UEThpUl unit=kbps
+# XAPP_KPM_P3 connected_e2_nodes=1
+# XAPP_KPM_P3 node[0] type=7 len_rf=2
+[ok]   UE address inside netns ue1 is 10.45.0.4
+
+### subscription (E42, KPM v3, Style 1 / Format 1, ngran_gNB_DU)
+[ok]   metric 0 is DRB.UEThpDl (kbps)
+[ok]   metric 1 is DRB.UEThpUl (kbps)
+[ok]   xApp connects to the Near-RT RIC and discovers 1 E2 node
+[ok]   E2 node type is ngran_gNB_DU (FlexRIC ngran_node_t 7)
+[ok]   E2 node advertises KPM RAN function id 2
+[ok]   KPM subscription: Style 1, Action Format 1, Event Trigger Format 1, 1000 ms
+[ok]   KPM subscription accepted
+
+### traffic bursts (control on the UE radio path)
+[note] uplink burst (ue1 -> 10.20.6.20, ping -s 1400 -i 0.002 -c 1000): 8595 ms
+[note] downlink burst (10.20.6.20 -> 10.45.0.4, ping -s 1400 -i 0.002 -c 1000): 8618 ms
+[note] xApp log lines captured for the indication window: 58
+
+### indication cadence and traffic response (parsed from KPM_IND records)
+# parsed indications: 29
+# report interval ms: n=28 min=1064 median=1066.0 max=1068
+# intervals_ms: [1065, 1065, 1066, 1067, 1067, 1067, 1067, 1066, 1067, 1067, 1067, 1065, 1066, 1064, 1065, 1066, 1066, 1066, 1067, 1068, 1068, 1067, 1067, 1066, 1065, 1065, 1064, 1065]
+# name_source values observed: ['indication']
+# units observed: {'DRB.UEThpDl': 'kbps', 'DRB.UEThpUl': 'kbps'}
+# baseline indications: 4 DL=[0.0, 0.0, 0.0, 0.0] UL=[0.0, 0.0, 0.0, 0.0]
+# uplink-window indications: 9 DL=[0.0, 563.208, 1448.232, 1459.704, 1436.72, 1425.248, 1448.232, 1425.248, 1436.76] UL=[0.0, 572.128, 1440.376, 1460.496, 1437.472, 1434.624, 1440.376, 1434.624, 1437.472]
+# downlink-window indications: 9 DL=[0.0, 850.448, 1436.48, 1436.4, 1436.48, 1436.44, 1436.48, 1436.48, 1436.4] UL=[0.0, 828.024, 1437.488, 1437.432, 1437.568, 1437.432, 1437.608, 1437.432, 1437.568]
+# post-burst tail indications: 2 DL=[0.0, 0.0] UL=[0.0, 0.0]
+# peaks: UL baseline=0.0 kbps -> burst=1460.5 kbps; DL baseline=0.0 kbps -> burst=1436.5 kbps
+RESULT: cadence and traffic reaction OK
+[ok]   indications arrive at ~1000 ms and DRB.UEThpDl/Ul react to UE traffic
+
+### excerpt of indication lines
+# KPM_IND run=b6 seq=130 z=0 ts_unix_ms=1798290581335 gran_ms=1000 metric=DRB.UEThpDl value=586.032 unit=kbps name_source=indication hdr_collect_start=6190144537312770837
+# KPM_IND run=b6 seq=130 z=1 ts_unix_ms=1798290581335 gran_ms=1000 metric=DRB.UEThpUl value=609.464 unit=kbps name_source=indication hdr_collect_start=6190144537312770837
+# KPM_IND run=b6 seq=131 z=0 ts_unix_ms=1798290582400 gran_ms=1000 metric=DRB.UEThpDl value=0.000 unit=kbps name_source=indication hdr_collect_start=7385132128437680918
+# KPM_IND run=b6 seq=131 z=1 ts_unix_ms=1798290582400 gran_ms=1000 metric=DRB.UEThpUl value=0.000 unit=kbps name_source=indication hdr_collect_start=7385132128437680918
+# KPM_IND run=b6 seq=132 z=0 ts_unix_ms=1798290583464 gran_ms=1000 metric=DRB.UEThpDl value=0.000 unit=kbps name_source=indication hdr_collect_start=8563595159308745495
+# KPM_IND run=b6 seq=132 z=1 ts_unix_ms=1798290583464 gran_ms=1000 metric=DRB.UEThpUl value=0.000 unit=kbps name_source=indication hdr_collect_start=8563595159308745495
+# KPM_IND run=b6 seq=133 z=0 ts_unix_ms=1798290584529 gran_ms=1000 metric=DRB.UEThpDl value=0.000 unit=kbps name_source=indication hdr_collect_start=9754802019572005656
+# KPM_IND run=b6 seq=133 z=1 ts_unix_ms=1798290584529 gran_ms=1000 metric=DRB.UEThpUl value=0.000 unit=kbps name_source=indication hdr_collect_start=9754802019572005656
+
+### verdict
+B6 PASS

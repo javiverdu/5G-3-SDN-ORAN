@@ -55,7 +55,7 @@ check_contains "$cfg" "netns = ue1" "TUN device requested in netns ue1"
 check_contains "$cfg" "ip_devname = tun_srsue" "TUN device name tun_srsue"
 
 hdr "radio init, RA, RRC and 5G registration (srsUE log)"
-uelog=$(docker logs p3-srsue 2>&1 || true)
+uelog=$(docker logs p3-srsue 2>&1 | grep -E 'Read Home PLMN Id=|Cell search found ARFCN=|RA completed\.|SRB0 - Rx rrcSetup|SRB1 - Tx rrcSetupComplete|Finished Connection Setup successfully|Sending Registration Request|Handling Registration Accept|Sending PDU Session Establishment Request|PDU Session Establishment successful' | tail -80 || true)
 check_contains "$uelog" "Read Home PLMN Id=00101" "USIM reads home PLMN 00101"
 check_contains "$uelog" "Cell search found ARFCN=0 PCI=1" "cell search finds PCI 1"
 check_contains "$uelog" "RA completed." "random access completed"
@@ -68,7 +68,7 @@ check_contains "$uelog" "Sending PDU Session Establishment Request" "PDU session
 check_contains "$uelog" "PDU Session Establishment successful" "PDU session establishment successful"
 
 hdr "gNB view of the UE"
-gnblog=$(docker logs p3-gnb 2>&1 || true)
+gnblog=$(docker logs p3-gnb 2>&1 | grep -E 'PRACH: rsi=|RRC Setup Procedure|PDU Session Resource Setup Procedure' | tail -40 || true)
 check_contains "$gnblog" "PRACH: rsi=1" "gNB detects PRACH preamble"
 check_contains "$gnblog" "RRC Setup Procedure\" finished successfully" "gNB completes RRC Setup"
 check_contains "$gnblog" "\"PDU Session Resource Setup Procedure\" finished successfully" "gNB completes PDU Session Resource Setup"

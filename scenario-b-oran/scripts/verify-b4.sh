@@ -55,7 +55,7 @@ check_contains "$cfg" "10.20.11.30" "RIC address 10.20.11.30"
 check_contains "$cfg" "10.20.11.10" "E2 bind address 10.20.11.10"
 
 hdr "cell bring-up"
-log=$(docker logs p3-gnb 2>&1 || true)
+log=$(docker logs p3-gnb 2>&1 | grep -E 'Cell pci=|nof_crbs|Cell scheduling was activated|Cell was activated|DU-High started successfully|F1 Setup: Procedure completed successfully|N2: Connection to AMF|NGSetupRequest|NGSetupResponse|NG Setup Procedure|E2: Connection to Near-RT-RIC|E2 Setup procedure successful|Added supported RAN function with id' | tail -60 || true)
 check_contains "$log" "Cell pci=1, bw=10 MHz, 1T1R, dl_arfcn=368500 (n3)" "cell configured: PCI 1, 10 MHz, 1T1R, ARFCN 368500, n3"
 check_contains "$log" "nof_crbs: 52 scs:15kHz, ssb_scs:15kHz" "52 CRBs, SCS 15 kHz, SSB SCS 15 kHz"
 check_contains "$log" "cell=0: Cell scheduling was activated." "cell scheduling activated"
@@ -79,11 +79,13 @@ check_contains "$log" "Added supported RAN function with id 2" "RAN function id 
 check_contains "$log" "Added supported RAN function with id 3" "RAN function id 3 (RC) registered"
 
 hdr "sockets and SCTP associations"
-sctp=$(docker exec p3-gnb ss -Sn 2>/dev/null || true)
-if grep -q 'ESTAB' <<<"$sctp" && grep -q '10.20.2.12:38412' <<<"$sctp" && grep -q '10.20.11.30:36421' <<<"$sctp"; then
-    ok "gNB SCTP associations ESTAB to AMF (10.20.2.12:38412) and FlexRIC (10.20.11.30:36421)"
+# sctp_diag is not loaded on a freshly booted host, so ss -S cannot list SCTP
+# sockets; /proc/net/sctp/assocs is the kernel's own association table.
+sctp=$(docker exec p3-gnb cat /proc/net/sctp/assocs 2>/dev/null || true)
+if grep -qE '38412.*10\.20\.2\.11.*10\.20\.2\.12' <<<"$sctp" && grep -qE '36421.*10\.20\.11\.10.*10\.20\.11\.30' <<<"$sctp"; then
+    ok "gNB SCTP associations to AMF (10.20.2.12:38412) and FlexRIC (10.20.11.30:36421)"
 else
-    fail "gNB SCTP associations missing (ss -Sn: $sctp)"
+    fail "gNB SCTP associations missing (/proc/net/sctp/assocs: $sctp)"
 fi
 printf '%s\n' "$sctp" | sed 's/^/# /'
 udp=$(docker exec p3-gnb ss -lun 2>/dev/null || true)

@@ -1,29 +1,40 @@
 # Scenario B — O-RAN intelligent RAN monitoring and resource management
 
-Status: **B1–B5 verified** (core in `../core/`, RAN network, FlexRIC Near-RT
-RIC, OCUDU gNB and srsUE end-to-end). B6–B10 pending; see `../TODO.md`.
+Status: **B1–B6 verified** (core in `../core/`, RAN network, FlexRIC Near-RT
+RIC, OCUDU gNB, srsUE end-to-end and initial KPM xApp). B7–B10 pending; see
+`../TODO.md`.
 
 ## What exists now
 
 ```text
 scenario-b-oran/
 ├── compose/
-│   └── docker-compose.oran.yaml   # project3-ric-lab: ran-net + gNB + sUE + RIC
+│   └── docker-compose.oran.yaml   # project3-ric-lab: RIC + gNB + srsUE + KPM xApp
+├── configs/
+│   ├── flexric.conf               # NEAR_RIC_IP 10.20.11.30, E2 36421 / E42 36422
+│   ├── gnb_zmq.yaml               # OCUDU gNB ZMQ/n3/E2 + RLC/sched metrics
+│   └── ue_zmq.conf                # srsUE ZMQ/00101/tun_srsue in netns ue1
 ├── images/
 │   ├── ocudu/Dockerfile           # pinned ocudu/ocudu, gnb target, ZMQ/E2
 │   ├── srsue/Dockerfile           # pinned srsRAN_4G release_26_10, ZMQ
 │   └── flexric/Dockerfile         # E2AP_V3 + KPM_V3_00, clang build
+├── xapps/
+│   ├── build-xapps.sh             # compiles pinned-FlexRIC xApps (tmpfs build)
+│   ├── kpm/xapp_kpm_p3.c          # KPM v3 Style 1 / Format 1 xApp (E42 36422)
+│   └── README.md                  # build, env, units, OCUDU notes
 └── scripts/
-    ├── up.sh                      # core must be up; starts RIC, gNB, sUE
+    ├── up.sh                      # core must be up; starts RIC, gNB, sUE, xApp
     ├── down.sh
     ├── verify-b2.sh               # B2 gate (network + containers)
     ├── verify-b3.sh               # B3 gate (FlexRIC / E2 setup)
-    └── verify-b4.sh               # B4 gate (OCUDU gNB)
+    ├── verify-b4.sh               # B4 gate (OCUDU gNB)
+    ├── verify-b5.sh               # B5 gate (srsUE end-to-end)
+    └── verify-b6.sh               # B6 gate (KPM xApp cadence + traffic reaction)
 ```
 
-Containers (compose project `project3-ric-lab`): `p3-gnb` (OCUDU gNB with
-`configs/gnb_zmq.yaml`), `p3-flexric` (nearRT-RIC with `configs/flexric.conf`),
-`p3-srsue` (still idle until B5).
+Containers (compose project `project3-ric-lab`): `p3-flexric` (nearRT-RIC),
+`p3-gnb` (OCUDU gNB), `p3-srsue` (srsUE + netns `ue1`), `p3-xapp-kpm` (KPM
+xApp at `10.20.11.31`, currently forwarding `DRB.UEThpDl` and `DRB.UEThpUl`).
 
 ## Network and addressing (frozen)
 
@@ -50,9 +61,15 @@ Containers (compose project `project3-ric-lab`): `p3-gnb` (OCUDU gNB with
 
 ## Next phases
 
-- B5 srsUE (`ue_zmq.conf`): RRC, registration, PDU session, `10.45.0.5` on
-  `tun_srsue` inside the `ue1` namespace, DN reachability.
-- B6–B9 xApps (KPM, extended KPM + export, Edge-AI, Resource-Mgmt).
+- B7 extended KPM xApp (`.32`): add `RRU.PrbTotDl`, `RRU.PrbTotUl`,
+  `DRB.RlcSduDelayDl`, consolidated per-run CSV with units and interval.
+- B8 Edge-AI xApp (`.33`): rule-based baseline over the documented CSV/JSON
+  exchange, optional model; B9 Resource-Management (`.34`): `DRY_RUN` policy
+  with stability window/cooldown.
 - B3/B4 done: nearRT-RIC with KPM v3.00 (id 2) + RC v1.03 (id 3), E2 Setup
   with the OCUDU gNB (node 411, `ngran_gNB_DU`), cell up and NG Setup with the
   AMF (`results/b3-flexric.txt`, `results/b4-gnb.txt`).
+- B6 done: `xapp_kpm_p3` subscribes Style 1 / Action Format 1, 1000 ms,
+  `DRB.UEThpDl` + `DRB.UEThpUl` (`ngran_gNB_DU`) and receives Format 1
+  indications at ~1.08 s median with `name_source=indication`; values react
+  to UE↔DN traffic (`results/b6-kpm.txt`).

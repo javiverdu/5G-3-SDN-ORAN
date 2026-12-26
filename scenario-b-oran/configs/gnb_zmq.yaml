@@ -12,7 +12,20 @@ log:
   filename: stdout
   all_level: info
 
+# Brief Phase 4: retain the RLC + scheduler measurement layers and the DU
+# report period of 1000 ms so E2SM-KPM has RLC/scheduler metrics to report.
+metrics:
+  periodicity:
+    du_report_period: 1000
+  layers:
+    enable_sched: true
+    enable_sched_ue: true
+    enable_rlc: true
+
 cu_cp:
+  # OCUDU default is 120 s; the pinned srsUE build does not resume from RRC
+  # idle via Service Request, so keep the UE connected across experiment runs.
+  inactivity_timer: 7200
   amf:
     addrs: 10.20.2.12
     port: 38412

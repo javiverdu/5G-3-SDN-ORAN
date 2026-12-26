@@ -65,5 +65,6 @@ presentation/
 *.vdi
 *.vmdk
 
-# ---------- Scenario B build logs ----------
+# ---------- Scenario B build logs and locally built xApps ----------
 scenario-b-oran/logs-build/
+scenario-b-oran/xapps/build/

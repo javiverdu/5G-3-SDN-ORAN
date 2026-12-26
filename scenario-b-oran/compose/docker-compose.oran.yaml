@@ -1,15 +1,22 @@
 # Project 3 — Scenario B RAN (dedicated 10.20.11.0/24 networks for srsUE and FlexRIC/RIC)
 # Compose project: project3-ric-lab (same as the core profile).
 # The core compose file owns n2-net/n3-net; this file attaches the gNB to them
-# as external networks. Phase B2 runs the three containers idle (sleep); B3–B5
-# switch each service to its real command.
+# as external networks. Services: nearRT-RIC (E2 36421 / E42 36422), OCUDU gNB
+# (ZMQ + N2/N3 + E2), srsUE (ZMQ, tun_srsue in netns ue1) and the KPM xApp.
 name: project3-ric-lab
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "20m"
+    max-file: "2"
 
 services:
   flexric:
     image: telecom-lab-flexric:1.0
     container_name: p3-flexric
     restart: unless-stopped
+    logging: *default-logging
     command: ["stdbuf", "-oL", "-eL", "nearRT-RIC", "-c", "/etc/flexric/flexric.conf", "-p", "/usr/local/lib/flexric/"]
     volumes:
       - ../configs/flexric.conf:/etc/flexric/flexric.conf:ro
@@ -21,6 +28,7 @@ services:
     image: telecom-lab-ocudu:1.0
     container_name: p3-gnb
     restart: unless-stopped
+    logging: *default-logging
     command:
       - sh
       - -c
@@ -41,6 +49,7 @@ services:
     image: telecom-lab-srsue:1.0
     container_name: p3-srsue
     restart: unless-stopped
+    logging: *default-logging
     command:
       - sh
       - -c
@@ -50,9 +59,9 @@ services:
         rm -f /run/netns/ue1
         ip netns add ue1
         stdbuf -oL -eL srsue /config/ue_zmq.conf &
-        UE_PID=$!
+        UE_PID=$$!
         (
-          for _ in $(seq 1 120); do
+          for _ in $$(seq 1 120); do
             if ip netns exec ue1 ip link show tun_srsue >/dev/null 2>&1; then
               ip netns exec ue1 ip route replace default via 10.45.0.1 dev tun_srsue 2>/dev/null || true
               break
@@ -60,7 +69,7 @@ services:
             sleep 0.5
           done
         ) &
-        wait $UE_PID
+        wait $$UE_PID
     volumes:
       - ../configs/ue_zmq.conf:/config/ue_zmq.conf:ro
     cap_add:
@@ -71,6 +80,28 @@ services:
     networks:
       ran-net:
         ipv4_address: 10.20.11.20
+
+  xapp-kpm:
+    image: telecom-lab-flexric:1.0
+    container_name: p3-xapp-kpm
+    restart: unless-stopped
+    logging: *default-logging
+    depends_on:
+      - flexric
+      - gnb
+    command: ["/opt/xapps/xapp_kpm_p3", "-c", "/etc/flexric/flexric.conf", "-p", "/usr/local/lib/flexric/"]
+    environment:
+      XAPP_METRICS: "DRB.UEThpDl,DRB.UEThpUl"
+      XAPP_PERIOD_MS: "1000"
+      XAPP_RUN_ID: "${XAPP_RUN_ID:-b6}"
+      XAPP_CSV: ""
+      XAPP_DURATION_S: "0"
+    volumes:
+      - ../configs/flexric.conf:/etc/flexric/flexric.conf:ro
+      - ../xapps/build:/opt/xapps:ro
+    networks:
+      ran-net:
+        ipv4_address: 10.20.11.31
 
 networks:
   ran-net:

@@ -176,10 +176,19 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
       Also fixed the core template alias bug that left the SMF/UPF session
       subnet empty (`UE_IPV4_INTERNET_APN_SUBNET`/`UE_IPV4_IMS_SUBNET` added to
       `core.env`; B1 gate now checks the rendered session subnets).
-- [ ] **B6** KPM xApp initial (`xapp_oran_moni`): E42 `10.20.11.30:36422`,
+- [x] **B6** KPM xApp initial (`xapp_oran_moni`): E42 `10.20.11.30:36422`,
       E2SM-KPM v3, 1000 ms, Format 1, `ngran_gNB_DU`, `DRB.UEThpDl` +
       `DRB.UEThpUl`. *Gate:* indications arrive every second and react to UE
       traffic.
+      *Done:* `results/b6-kpm.txt` (B6 PASS): custom `xapp_kpm_p3` (the pinned
+      FlexRIC commit lacks `xapp_oran_moni`) at `10.20.11.31`, E42 36422,
+      KPM Style 1 / Action Format 1 / Indication Format 1, 1000 ms, E2 node
+      `ngran_gNB_DU`, metrics `DRB.UEThpDl` + `DRB.UEThpUl` (kbps);
+      `name_source=indication` (populated measurement list); 24 indications in
+      the window, intervals 1039–1130 ms (median 1078 ms); baseline 0 kbps and
+      burst peaks 1561 kbps UL / 1494 kbps DL during ping bursts (UE↔DN).
+      gNB config: `enable_rlc` + `enable_sched`, `du_report_period: 1000`;
+      `inactivity_timer: 7200` for the pinned srsUE idle-resume limitation.
 - [ ] **B7** Extended KPM + export: add `RRU.PrbTotDl`, `RRU.PrbTotUl`,
       `DRB.RlcSduDelayDl`; one consolidated CSV/JSON per run with run id,
       timestamp, interval, values, units, cell/UE ids; document the
