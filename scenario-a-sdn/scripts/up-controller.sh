@@ -59,10 +59,20 @@ else
         --ofp-tcp-listen-port 6633 --verbose "/app/$APP" >/dev/null
 fi
 
+port_listening() {
+    local port="$1" hex out
+    hex=$(printf '%04X' "$port")
+    out=$(ss -ltn 2>/dev/null || true)
+    grep -qE ":${port}\\b" <<<"$out" && return 0
+    # Fallback when the running kernel does not provide sock_diag for ss:
+    # /proc/net/tcp{,6} lists LISTEN sockets (state 0A) with the port in hex.
+    awk -v hex="$hex" 'FNR>1 && $4=="0A" { n=split($2,a,":"); if (toupper(a[n])==hex) found=1 } END { exit !found }' \
+        /proc/net/tcp /proc/net/tcp6 2>/dev/null
+}
+
 echo "[a4] waiting for the controller to listen on 6633"
 for _ in $(seq 1 30); do
-    LISTEN=$(ss -ltn 2>/dev/null || true)
-    if grep -qE ':(6633)\b' <<<"$LISTEN"; then
+    if port_listening 6633; then
         echo "[a4] listening on 6633"
         exit 0
     fi

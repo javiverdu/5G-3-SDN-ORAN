@@ -89,7 +89,13 @@ else
 fi
 printf '%s\n' "$sctp" | sed 's/^/# /'
 udp=$(docker exec p3-gnb ss -lun 2>/dev/null || true)
-check_contains "$udp" "10.20.3.11:2152" "N3 GTP-U socket bound on 10.20.3.11:2152"
+udp_proc=$(docker exec p3-gnb cat /proc/net/udp 2>/dev/null || true)
+# 10.20.3.11:2152 in /proc/net/udp hex form (little-endian address, port 0x0868)
+if grep -qF '10.20.3.11:2152' <<<"$udp" || grep -qiE '^[[:space:]]*[0-9]+:[[:space:]]*0B03140A:0868[[:space:]]+[0-9A-F]+:[0-9A-F]+[[:space:]]+07[[:space:]]' <<<"$udp_proc"; then
+    ok "N3 GTP-U socket bound on 10.20.3.11:2152"
+else
+    fail "N3 GTP-U socket bound on 10.20.3.11:2152 -> missing in ss and /proc/net/udp"
+fi
 
 hdr "verdict"
 if [[ $FAILS -eq 0 ]]; then

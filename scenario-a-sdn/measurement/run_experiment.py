@@ -217,8 +217,11 @@ def ping_loss_percent(text):
 def wait_for_listener(host, port, timeout=10.0):
     deadline = time.time() + timeout
     pattern = re.compile(r':%d\b' % port)
+    hex_port = '%04X' % port
+    proc_pattern = re.compile(r':%s\s+[0-9A-F]+:[0-9A-F]+\s+0A\b' % hex_port, re.I)
     while time.time() < deadline:
-        if pattern.search(host.cmd('ss -ltn')):
+        out = host.cmd('ss -ltn 2>/dev/null; cat /proc/net/tcp /proc/net/tcp6 2>/dev/null')
+        if pattern.search(out) or proc_pattern.search(out):
             return True
         time.sleep(0.2)
     return False

@@ -23,6 +23,15 @@ ok()   { printf '[ok]   %s\n' "$*"; }
 fail() { printf '[FAIL] %s\n' "$*"; FAILS=$((FAILS + 1)); }
 hdr()  { printf '\n### %s\n' "$*"; }
 
+port_listening() {
+    local port="$1" hex out
+    hex=$(printf '%04X' "$port")
+    out=$(ss -ltn 2>/dev/null || true)
+    grep -qE ":${port}\\b" <<<"$out" && return 0
+    awk -v hex="$hex" 'FNR>1 && $4=="0A" { n=split($2,a,":"); if (toupper(a[n])==hex) found=1 } END { exit !found }' \
+        /proc/net/tcp /proc/net/tcp6 2>/dev/null
+}
+
 printf '# A4 — Dockerized OS-Ken controller\n# generated: %s\n# host: %s\n' \
     "$(date -Is)" "$(hostname)"
 
@@ -47,10 +56,14 @@ NETMODE=$(docker inspect -f '{{.HostConfig.NetworkMode}}' "$NAME" 2>/dev/null)
 [[ "$NETMODE" == "host" ]] && ok "network mode: host" || fail "network mode: ${NETMODE:-unknown}"
 
 hdr "listener"
-LISTEN=$(ss -ltn 2>/dev/null || true)
-if grep -qE ':6633\b' <<<"$LISTEN"; then
+if port_listening 6633; then
     ok "TCP 6633 is listening"
-    grep -E ':6633\b' <<<"$LISTEN" | sed 's/^/    /'
+    LISTEN=$(ss -ltn 2>/dev/null || true)
+    if grep -qE ':6633\b' <<<"$LISTEN"; then
+        grep -E ':6633\b' <<<"$LISTEN" | sed 's/^/    /'
+    else
+        echo "    0.0.0.0:6633 LISTEN (verified via /proc/net/tcp; ss sock_diag unavailable)"
+    fi
 else
     fail "nothing listening on TCP 6633"
 fi

@@ -79,6 +79,21 @@ count=$(docker exec p3-mongo mongosh --quiet open5gs \
 printf '# subscriber documents with that IMSI: %s\n' "${count:-unknown}"
 
 hdr "core sockets and interfaces"
+# ss needs kernel sock_diag; when unavailable, parse /proc/net/tcp{,6}/udp.
+proc_tcp_has() {
+    local ip="$1" port="$2" data="$3" IFS=. o hx hp
+    read -ra o <<<"$ip"
+    hx=$(printf '%02X%02X%02X%02X' "${o[3]}" "${o[2]}" "${o[1]}" "${o[0]}")
+    hp=$(printf '%04X' "$port")
+    grep -qiE "^[[:space:]]*[0-9]+:[[:space:]]*${hx}:${hp}[[:space:]]+[0-9A-F]+:[0-9A-F]+[[:space:]]+0A[[:space:]]" <<<"$data"
+}
+proc_udp_has() {
+    local ip="$1" port="$2" data="$3" IFS=. o hx hp
+    read -ra o <<<"$ip"
+    hx=$(printf '%02X%02X%02X%02X' "${o[3]}" "${o[2]}" "${o[1]}" "${o[0]}")
+    hp=$(printf '%04X' "$port")
+    grep -qiE "^[[:space:]]*[0-9]+:[[:space:]]*${hx}:${hp}[[:space:]]+[0-9A-F]+:[0-9A-F]+[[:space:]]+07[[:space:]]" <<<"$data"
+}
 amf_sctp=$(docker exec p3-amf ss -lSn 2>/dev/null || true)
 amf_sctp_eps=$(docker exec p3-amf cat /proc/net/sctp/eps 2>/dev/null || true)
 if grep -qF '10.20.2.12:38412' <<<"$amf_sctp" || grep -qE '38412.*10\.20\.2\.12' <<<"$amf_sctp_eps"; then
@@ -87,14 +102,38 @@ else
     fail "AMF NGAP listener on 10.20.2.12:38412 (SCTP) -> missing in ss and /proc/net/sctp/eps"
 fi
 amf_sbi=$(docker exec p3-amf ss -ltn 2>/dev/null || true)
-check_contains "$amf_sbi" "10.20.4.18:7777" "AMF SBI listener on 10.20.4.18:7777"
+amf_sbi_proc=$(docker exec p3-amf cat /proc/net/tcp 2>/dev/null || true)
+if grep -qF '10.20.4.18:7777' <<<"$amf_sbi" || proc_tcp_has 10.20.4.18 7777 "$amf_sbi_proc"; then
+    ok "AMF SBI listener on 10.20.4.18:7777"
+else
+    fail "AMF SBI listener on 10.20.4.18:7777 -> missing in ss and /proc/net/tcp"
+fi
 smf_sbi=$(docker exec p3-smf ss -ltn 2>/dev/null || true)
-check_contains "$smf_sbi" "10.20.4.19:7777" "SMF SBI listener on 10.20.4.19:7777"
+smf_sbi_proc=$(docker exec p3-smf cat /proc/net/tcp 2>/dev/null || true)
+if grep -qF '10.20.4.19:7777' <<<"$smf_sbi" || proc_tcp_has 10.20.4.19 7777 "$smf_sbi_proc"; then
+    ok "SMF SBI listener on 10.20.4.19:7777"
+else
+    fail "SMF SBI listener on 10.20.4.19:7777 -> missing in ss and /proc/net/tcp"
+fi
 smf_pfcp=$(docker exec p3-smf ss -lun 2>/dev/null || true)
-check_contains "$smf_pfcp" "10.20.5.13:8805" "SMF PFCP listener on 10.20.5.13:8805"
+smf_pfcp_proc=$(docker exec p3-smf cat /proc/net/udp 2>/dev/null || true)
+if grep -qF '10.20.5.13:8805' <<<"$smf_pfcp" || proc_udp_has 10.20.5.13 8805 "$smf_pfcp_proc"; then
+    ok "SMF PFCP listener on 10.20.5.13:8805"
+else
+    fail "SMF PFCP listener on 10.20.5.13:8805 -> missing in ss and /proc/net/udp"
+fi
 upf_pfcp=$(docker exec p3-upf ss -lun 2>/dev/null || true)
-check_contains "$upf_pfcp" "10.20.5.14:8805" "UPF PFCP listener on 10.20.5.14:8805"
-check_contains "$upf_pfcp" "10.20.3.14:2152" "UPF GTP-U listener on 10.20.3.14:2152"
+upf_pfcp_proc=$(docker exec p3-upf cat /proc/net/udp 2>/dev/null || true)
+if grep -qF '10.20.5.14:8805' <<<"$upf_pfcp" || proc_udp_has 10.20.5.14 8805 "$upf_pfcp_proc"; then
+    ok "UPF PFCP listener on 10.20.5.14:8805"
+else
+    fail "UPF PFCP listener on 10.20.5.14:8805 -> missing in ss and /proc/net/udp"
+fi
+if grep -qF '10.20.3.14:2152' <<<"$upf_pfcp" || proc_udp_has 10.20.3.14 2152 "$upf_pfcp_proc"; then
+    ok "UPF GTP-U listener on 10.20.3.14:2152"
+else
+    fail "UPF GTP-U listener on 10.20.3.14:2152 -> missing in ss and /proc/net/udp"
+fi
 ogstun=$(docker exec p3-upf ip -4 addr show ogstun 2>/dev/null || true)
 check_contains "$ogstun" "10.45.0.1/16" "UPF ogstun carries 10.45.0.1/16"
 smf_cfg=$(docker exec p3-smf cat /open5gs/install/etc/open5gs/smf.yaml 2>/dev/null || true)

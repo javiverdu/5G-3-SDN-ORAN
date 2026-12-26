@@ -66,3 +66,19 @@ B10 PASS
 #
 # The acceptance clone was stopped and removed after the run; no p3-* or
 # scenario-a-osken containers were left running.
+#
+# Update after the user's Scenario A rerun attempt (2026-12-26 20:30-20:35):
+#   - Running kernel is 7.3.8-1-cachyos, but /lib/modules only contains
+#     6.18.68-1-cachyos-lts, 7.3.11-arch1-2 and 7.3.9-1-cachyos: the module tree
+#     for the running kernel was removed by a kernel upgrade. sch_tbf/sch_netem
+#     and inet_diag cannot be loaded.
+#   - Consequences observed by the user's run: ss cannot dump sockets
+#     ("kernel lacks sock_diag support"), so up-controller timed out and A10
+#     failed with "controller start failed"; A3/A6/A7/A8 failed the kernel
+#     module preflight; A5 and A9 passed; A4 passed after the ss fallback fix.
+#   - Scripts now fall back to /proc/net/{tcp,tcp6,udp,sctp} when ss is
+#     unavailable: A2/A4/up-controller, run_experiment.py wait_for_listener,
+#     B1 (SBI/PFCP/GTP-U), B4 (N3 GTP-U), B8/B9/B10 (iperf3 readiness).
+#   - Action required: reboot into the installed kernel (7.3.9-1-cachyos) so
+#     /lib/modules matches the running kernel, then rerun the Scenario A sudo
+#     acceptance gates (A3, A5-A8, A10) and A9.

@@ -36,9 +36,17 @@ mn -c >/dev/null 2>&1 || true
 
 hdr "controller check before the run"
 # Capture first: a `| grep -q` pipeline would die with SIGPIPE (141) under
-# pipefail as soon as grep matches.
-LISTEN=$(ss -ltn 2>/dev/null || true)
-if grep -qE ':(6633|6653)\b' <<<"$LISTEN"; then
+# pipefail as soon as grep matches. Fall back to /proc/net/tcp when sock_diag
+# is unavailable.
+port_listening() {
+    local port="$1" hex out
+    hex=$(printf '%04X' "$port")
+    out=$(ss -ltn 2>/dev/null || true)
+    grep -qE ":${port}\\b" <<<"$out" && return 0
+    awk -v hex="$hex" 'FNR>1 && $4=="0A" { n=split($2,a,":"); if (toupper(a[n])==hex) found=1 } END { exit !found }' \
+        /proc/net/tcp /proc/net/tcp6 2>/dev/null
+}
+if port_listening 6633 || port_listening 6653; then
     fail "something is already listening on 6633/6653"
 else
     ok "no controller listening on 6633/6653"

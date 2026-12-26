@@ -99,6 +99,14 @@ check_contains "$ailog" "EDGE_AI input header OK" "Edge-AI validated the documen
 printf '%s\n' "$ailog" | head -4 | sed 's/^/# /'
 
 hdr "controlled traffic ramp (iperf3 UDP; direction verified by command endpoint)"
+ue_iperf_listening() {
+    if docker exec p3-srsue sh -c 'ip netns exec ue1 grep -qiE "^[[:space:]]*[0-9]+:[[:space:]]*[0-9A-F]+:1451[[:space:]]+[0-9A-F]+:[0-9A-F]+[[:space:]]+0A[[:space:]]" /proc/net/tcp /proc/net/tcp6 2>/dev/null'; then return 0; fi
+    docker exec p3-srsue sh -c 'ip netns exec ue1 ss -lntu 2>/dev/null | grep -q ":5201 "'
+}
+dn_iperf_listening() {
+    if docker exec p3-dn sh -c 'grep -qiE "^[[:space:]]*[0-9]+:[[:space:]]*[0-9A-F]+:1452[[:space:]]+[0-9A-F]+:[0-9A-F]+[[:space:]]+0A[[:space:]]" /proc/net/tcp /proc/net/tcp6 2>/dev/null'; then return 0; fi
+    docker exec p3-dn sh -c 'ss -lntu 2>/dev/null | grep -q ":5202 "'
+}
 # Ensure iperf3 servers are listening; reuse them if already started.
 if ! docker exec p3-srsue pgrep -f 'iperf3 -s -p 5201' >/dev/null 2>&1; then
     docker exec -d p3-srsue ip netns exec ue1 iperf3 -s -p 5201 >/dev/null 2>&1
@@ -107,19 +115,17 @@ if ! docker exec p3-dn pgrep -f 'iperf3 -s -p 5202' >/dev/null 2>&1; then
     docker exec -d p3-dn iperf3 -s -p 5202 >/dev/null 2>&1
 fi
 for _ in $(seq 1 40); do
-    if docker exec p3-srsue sh -c 'ip netns exec ue1 ss -lntu 2>/dev/null | grep -q ":5201 "'; then
-        if docker exec p3-dn sh -c 'ss -lntu 2>/dev/null | grep -q ":5202 "'; then
-            break
-        fi
+    if ue_iperf_listening && dn_iperf_listening; then
+        break
     fi
     sleep 0.25
 done
-if docker exec p3-srsue sh -c 'ip netns exec ue1 ss -lntu 2>/dev/null | grep -q ":5201 "'; then
+if ue_iperf_listening; then
     ok "UE-side iperf3 server listening in netns ue1 on :5201"
 else
     fail "UE-side iperf3 server not listening on :5201"
 fi
-if docker exec p3-dn sh -c 'ss -lntu 2>/dev/null | grep -q ":5202 "'; then
+if dn_iperf_listening; then
     ok "DN-side iperf3 server listening on :5202"
 else
     fail "DN-side iperf3 server not listening on :5202"
@@ -131,7 +137,7 @@ restart_ue_iperf() {
     sleep 0.5
     docker exec -d p3-srsue ip netns exec ue1 iperf3 -s -p 5201 >/dev/null 2>&1
     for _ in $(seq 1 40); do
-        docker exec p3-srsue sh -c 'ip netns exec ue1 ss -lntu 2>/dev/null | grep -q ":5201 "' && return 0
+        ue_iperf_listening && return 0
         sleep 0.25
     done
     return 1
@@ -141,7 +147,7 @@ restart_dn_iperf() {
     sleep 0.5
     docker exec -d p3-dn iperf3 -s -p 5202 >/dev/null 2>&1
     for _ in $(seq 1 40); do
-        docker exec p3-dn sh -c 'ss -lntu 2>/dev/null | grep -q ":5202 "' && return 0
+        dn_iperf_listening && return 0
         sleep 0.25
     done
     return 1
