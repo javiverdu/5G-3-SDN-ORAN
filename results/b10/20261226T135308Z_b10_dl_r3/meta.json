@@ -1,0 +1,62 @@
+{
+  "run_id": "20261226T135308Z_b10_dl_r3",
+  "phase": "B10",
+  "direction": "DL",
+  "repetition": 3,
+  "edge_model_version": "rules-v1",
+  "policy_version": "rm-rules-v1",
+  "mode": "DRY_RUN",
+  "ue_context": {
+    "ue_ip": "10.45.0.6"
+  },
+  "traffic_phases": [
+    {
+      "name": "low",
+      "direction": "DL",
+      "offered_mbps": 5.0,
+      "duration_s": 8.0,
+      "start_unix_ms": 1798293341975,
+      "end_unix_ms": 1798293350299,
+      "achieved_mbps": 5.0
+    },
+    {
+      "name": "normal",
+      "direction": "DL",
+      "offered_mbps": 12.0,
+      "duration_s": 8.0,
+      "start_unix_ms": 1798293351322,
+      "end_unix_ms": 1798293359854,
+      "achieved_mbps": 12.0
+    },
+    {
+      "name": "high",
+      "direction": "DL",
+      "offered_mbps": 18.0,
+      "duration_s": 8.0,
+      "start_unix_ms": 1798293360879,
+      "end_unix_ms": 1798293371194,
+      "achieved_mbps": 18.0
+    },
+    {
+      "name": "decrease",
+      "direction": "DL",
+      "offered_mbps": 5.0,
+      "duration_s": 8.0,
+      "start_unix_ms": 1798293372223,
+      "end_unix_ms": 1798293380566,
+      "achieved_mbps": 5.0
+    }
+  ],
+  "thresholds_edge": {
+    "idle_thp_kbps": 150.0,
+    "elevated_prb_pct": 20.0,
+    "high_prb_pct": 40.0,
+    "elevated_delay_01ms": 200.0,
+    "high_delay_01ms": 500.0,
+    "window": 5
+  },
+  "thresholds_rm": {
+    "stability_samples": 3,
+    "cooldown_ms": 8000
+  }
+}

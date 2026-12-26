@@ -239,10 +239,30 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
       action catalog entry explicitly unvalidated and never selected.
       CSV `results/b9-rm-decisions.csv`, supporting `results/b9-kpm.csv`,
       `results/b9-edge-ai.csv`, `results/b9-run-meta.json`.
-- [ ] **B10** Integrated experiments: baseline / low / normal / high, ramp-up
+- [x] **B10** Integrated experiments: baseline / low / normal / high, ramp-up
       and ramp-down, repetitions; align KPM, AI and RM records by timestamp;
       evaluate classification and decision consistency separately from radio
       performance; document single-UE limitations.
+      *Done:* `results/b10-integrated.txt` (B10 PASS): 6 runs (3 DL + 3 UL
+      repetitions, base id `20261226T135308Z_b10`) of 48–50 aligned rows each
+      over baseline idle → low 5 → normal 12 → high 18 → decrease 5 Mbps →
+      idle; every phase has KPM rows and ≥50 % offered traffic achieved.
+      Classification (steady windows): baseline IDLE 42/42; low+decrease
+      NORMAL 36/36; normal 12 Mbps elevated-or-high 19/19; high HIGH_LOAD
+      26/26; recovery non-high 24/24; graded within-one-level 123/123.
+      RM: 6/6 runs selected actions in DRY_RUN (`NOTIFY_OPERATOR` 6,
+      `APP_RATE_REDUCTION` 9), cooldown 8 s and stability 3 respected;
+      rejections stability 12 / cooldown 89; every record
+      `control_request_sent=false`. Radio (mean across 3 reps, KPM): DL low
+      4448.5 kbps/17 % PRB → high 11312.4 kbps/40 % PRB/max delay 16021.2
+      (0.1 ms); UL low 4508.5 kbps/15 % PRB → high 17534.3 kbps/51 % PRB;
+      no radio improvement is claimed because RM is DRY_RUN observe-only.
+      Per-run CSVs under `results/b10/<run_id>/`, aggregates
+      `results/b10-classification.csv`, `results/b10-radio.csv`,
+      `results/b10-summary.json` (limitations documented: single UE, node-level
+      KPM without UE id, DL-only RLC delay, rule-only Edge-AI, DRY_RUN only,
+      unvalidated E2SM-RC action, 12 Mbps DL boundary near capacity, ~1.06–1.08 s
+      KPM jitter).
 - [ ] **B11** *(optional)* E2SM-RC control action, Control Service Style 2,
       validated against the deployed versions, with before/after measurement
       evidence.

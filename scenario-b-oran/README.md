@@ -1,9 +1,9 @@
 # Scenario B — O-RAN intelligent RAN monitoring and resource management
 
-Status: **B1–B9 verified** (core in `../core/`, RAN network, FlexRIC Near-RT
+Status: **B1–B10 verified** (core in `../core/`, RAN network, FlexRIC Near-RT
 RIC, OCUDU gNB, srsUE end-to-end, initial KPM xApp, extended KPM CSV export,
-Edge-AI rule baseline, Resource-Management DRY_RUN). B10 pending; see
-`../TODO.md`.
+Edge-AI rule baseline, Resource-Management DRY_RUN, integrated experiments).
+Next: C deliverables; see `../TODO.md`.
 
 ## What exists now
 
@@ -36,7 +36,8 @@ scenario-b-oran/
     ├── verify-b6.sh               # B6 gate (KPM xApp cadence + traffic reaction)
     ├── verify-b7.sh               # B7 gate (5-metric KPM CSV export)
     ├── verify-b8.sh               # B8 gate (Edge-AI over KPM CSV exchange)
-    └── verify-b9.sh               # B9 gate (RM DRY_RUN over Edge-AI chain)
+    ├── verify-b9.sh               # B9 gate (RM DRY_RUN over Edge-AI chain)
+    └── verify-b10.sh              # B10 gate (6-run integrated evaluation)
 ```
 
 Containers (compose project `project3-ric-lab`): `p3-flexric` (nearRT-RIC),
@@ -73,10 +74,12 @@ persistent subscription with per-run CSV switching via `/runs/run_control`),
 
 ## Next phases
 
-- B10 integrated experiments: baseline/low/normal/high, increase and
-  decrease, repetitions; align KPM, Edge-AI and RM records; evaluate
-  classification and decision consistency separately from radio performance;
-  document single-UE limitations.
+- C deliverables: technical report `docs/report.md`, verification index,
+  defence material outside the repository, final acceptance run.
+- B10 done: 6 integrated runs (3 DL + 3 UL repetitions) over
+  idle/5/12/18/5/idle; classification and decision consistency evaluated
+  separately from radio metrics; `results/b10-integrated.txt` PASS,
+  `results/b10-summary.json`, per-run records `results/b10/<run_id>/`.
 - B9 done: Resource-Management (`p3-resource-mgmt`, `.34`) follows
   `/runs/<run>/edge_ai.csv` and writes `rm_decisions.csv` in DRY_RUN;
   results `results/b9-resource-mgmt.txt`, `results/b9-rm-decisions.csv`.
