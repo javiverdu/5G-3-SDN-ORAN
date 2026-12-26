@@ -103,6 +103,30 @@ services:
       ran-net:
         ipv4_address: 10.20.11.31
 
+  xapp-kpm-custom:
+    image: telecom-lab-flexric:1.0
+    container_name: p3-xapp-kpm-custom
+    restart: "no"
+    logging: *default-logging
+    profiles: ["xapps"]
+    depends_on:
+      - flexric
+      - gnb
+    command: ["/opt/xapps/xapp_kpm_p3", "-c", "/etc/flexric/flexric.conf", "-p", "/usr/local/lib/flexric/"]
+    environment:
+      XAPP_METRICS: "DRB.UEThpDl,DRB.UEThpUl,RRU.PrbTotDl,RRU.PrbTotUl,DRB.RlcSduDelayDl"
+      XAPP_PERIOD_MS: "1000"
+      XAPP_RUN_ID: "${XAPP_RUN_ID:-b7}"
+      XAPP_CSV: "/runs/${XAPP_RUN_ID:-b7}/kpm.csv"
+      XAPP_DURATION_S: "0"
+    volumes:
+      - ../configs/flexric.conf:/etc/flexric/flexric.conf:ro
+      - ../xapps/build:/opt/xapps:ro
+      - ../runs:/runs
+    networks:
+      ran-net:
+        ipv4_address: 10.20.11.32
+
 networks:
   ran-net:
     name: project3-ric-lab_ran-net

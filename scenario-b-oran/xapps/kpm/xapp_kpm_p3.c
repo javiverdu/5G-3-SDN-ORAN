@@ -144,7 +144,7 @@ static void kpm_ind_cb(sm_ag_if_rd_t const* rd)
   for (size_t d = 0; d < msg->meas_data_lst_len; d++) {
     meas_data_lst_t const* md = &msg->meas_data_lst[d];
     char vals[MAX_METRICS][32];
-    for (size_t k = 0; k < MAX_METRICS; k++) snprintf(vals[k], sizeof(vals[k]), "NA");
+    for (size_t k = 0; k < MAX_METRICS; k++) snprintf(vals[k], sizeof(vals[k]), "unavailable");
 
     pthread_mutex_lock(&g_mtx);
     g_seq++;
@@ -177,7 +177,7 @@ static void kpm_ind_cb(sm_ag_if_rd_t const* rd)
           break;
         case NO_VALUE_MEAS_VALUE:
         default:
-          snprintf(vstr, sizeof(vstr), "no_value");
+          snprintf(vstr, sizeof(vstr), "unavailable");
           break;
       }
 

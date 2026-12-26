@@ -189,10 +189,21 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
       burst peaks 1561 kbps UL / 1494 kbps DL during ping bursts (UE↔DN).
       gNB config: `enable_rlc` + `enable_sched`, `du_report_period: 1000`;
       `inactivity_timer: 7200` for the pinned srsUE idle-resume limitation.
-- [ ] **B7** Extended KPM + export: add `RRU.PrbTotDl`, `RRU.PrbTotUl`,
+- [x] **B7** Extended KPM + export: add `RRU.PrbTotDl`, `RRU.PrbTotUl`,
       `DRB.RlcSduDelayDl`; one consolidated CSV/JSON per run with run id,
       timestamp, interval, values, units, cell/UE ids; document the
       subscription-order mapping and any unavailable field.
+      *Done:* `results/b7-kpm-extended.txt` (B7 PASS): custom KPM xApp at
+      `10.20.11.32`, same KPM Style 1 / Action Format 1 / Indication Format 1
+      at 1000 ms; gNB admitted all five metrics in subscription order
+      `DRB.UEThpDl, DRB.UEThpUl, RRU.PrbTotDl, RRU.PrbTotUl, DRB.RlcSduDelayDl`;
+      consolidated CSV `results/b7-kpm.csv` (43 rows, header with units,
+      `names_source=indication`, intervals 1063–1069 ms, median 1065.5 ms);
+      values during UE bursts: DL/UL throughput up to 1839 kbps, PRB DL/UL up
+      to 5 %, RLC SDU delay 8.4–13.9 in 0.1 ms units (populated only when
+      traffic exists; `unavailable` when idle); metadata `results/b7-run-meta.json`
+      records run id, traffic windows, gNB/cell context (source: gNB config) and
+      notes that Style 1 E2-node reports carry no UE identifier.
 - [ ] **B8** Edge-AI xApp: documented data exchange (file/REST/queue), cleaning
       and alignment, moving averages/trends, transparent rule-based baseline
       with justified thresholds, optional lightweight model with a

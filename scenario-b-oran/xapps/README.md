@@ -42,6 +42,10 @@ clang (KPM v3.00, E2AP v3.01, `-DUNIT_TEST=FALSE`), and copies the binary to
 - Output: structured `KPM_IND` lines on stdout (one per measurement record)
   and, when `XAPP_CSV` is set, a CSV with columns
   `run_id,timestamp_unix_ms,seq,granularity_ms,names_source,<metric>[<unit>]...`.
+  Values not provided by the indication are written as `unavailable` (never
+  guessed). The CSV has no UE column because Style 1 / Format 1 is an E2-node
+  measurement; run metadata (gNB node id, cell context, traffic conditions)
+  is recorded alongside it by the experiment gate, not inferred by the xApp.
 
 ## OCUDU configuration notes
 

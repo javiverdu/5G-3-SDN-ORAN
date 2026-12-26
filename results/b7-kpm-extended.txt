@@ -1,0 +1,65 @@
+# B7 — extended KPM xApp and consolidated CSV export
+# generated: 2026-12-26T15:14:42+02:00
+# host: t14g2
+# run_id: 20261226T131442Z_b7
+
+### preconditions (core, RAN, UE)
+[ok]   p3-flexric running
+[ok]   p3-gnb running
+[ok]   p3-srsue running
+[ok]   UE address inside netns ue1 is 10.45.0.4
+[ok]   UE -> DN 10.20.6.20 reachable before B7 run
+
+### start custom KPM xApp at 10.20.11.32
+[ok]   custom xApp container started (run_id=20261226T131442Z_b7, CSV=/runs/20261226T131442Z_b7/kpm.csv)
+[ok]   custom xApp address 10.20.11.32 on ran-net
+[ok]   metric order 0: DRB.UEThpDl (kbps)
+[ok]   metric order 1: DRB.UEThpUl (kbps)
+[ok]   metric order 2: RRU.PrbTotDl (%)
+[ok]   metric order 3: RRU.PrbTotUl (%)
+[ok]   metric order 4: DRB.RlcSduDelayDl (0.1 ms)
+[ok]   KPM v3 Style 1 / Action Format 1 / Event Trigger Format 1, 1000 ms
+[ok]   subscription accepted by the RIC
+
+### gNB admission of the five metrics (support check)
+# 2026-12-26T13:14:45.806794 [E2-DU   ] [I] Admitting action 0 (type 0)
+# 2026-12-26T13:14:45.806804 [E2-DU   ] [D] E2 Agent admitted actions [with labels]: DRB.UEThpDl [NO_LABEL], DRB.UEThpUl [NO_LABEL], 
+# 2026-12-26T13:15:08.911136 [E2-DU   ] [I] Admitting action 0 (type 0)
+# 2026-12-26T13:15:08.911148 [E2-DU   ] [D] E2 Agent admitted actions [with labels]: DRB.RlcSduDelayDl [NO_LABEL], DRB.UEThpDl [NO_LABEL], DRB.UEThpUl [NO_LABEL], RRU.PrbTotDl [NO_LABEL], RRU.PrbTotUl [NO_LABEL], 
+[ok]   gNB admitted metric DRB.UEThpDl
+[ok]   gNB admitted metric DRB.UEThpUl
+[ok]   gNB admitted metric RRU.PrbTotDl
+[ok]   gNB admitted metric RRU.PrbTotUl
+[ok]   gNB admitted metric DRB.RlcSduDelayDl
+
+### traffic bursts (UL then DL)
+[note] uplink burst (ue1 -> 10.20.6.20, 1500 pings): 10671 ms
+[note] downlink burst (10.20.6.20 -> 10.45.0.4, 1500 pings): 12869 ms
+[note] custom xApp stopped; capturing CSV
+[note] run metadata written to scenario-b-oran/runs/20261226T131442Z_b7/meta.json and results/b7-run-meta.json
+
+### CSV validation (order, units, timestamps, interval, values)
+# CSV rows: 43; header OK (units embedded in column names)
+# names_source: ['indication']
+# report interval ms: n=42 min=1063 median=1065.5 max=1069
+# baseline rows: 6
+# ul rows: 11
+# dl rows: 13
+# DRB.UEThpDl: numeric_rows=43 min=0.000 max=1839.360 mean=801.939 idle_max=0.000 ul_max=1839.360 dl_max=1448.112
+# DRB.UEThpUl: numeric_rows=43 min=0.000 max=1839.712 mean=802.351 idle_max=0.000 ul_max=1839.712 dl_max=1446.176
+# RRU.PrbTotDl: numeric_rows=43 min=0.000 max=5.000 mean=1.907 idle_max=0.000 ul_max=5.000 dl_max=3.000
+# RRU.PrbTotUl: numeric_rows=43 min=0.000 max=5.000 mean=1.860 idle_max=0.000 ul_max=5.000 dl_max=3.000
+# DRB.RlcSduDelayDl: numeric_rows=24 min=8.400 max=13.900 mean=11.333 idle_max=0.000 ul_max=13.900 dl_max=11.500
+RESULT: CSV structure, order, units, cadence and all five metrics validated
+[ok]   B7 CSV validated: five metrics populated with documented units/order
+
+### CSV excerpt
+# run_id,timestamp_unix_ms,seq,granularity_ms,names_source,DRB.UEThpDl[kbps],DRB.UEThpUl[kbps],RRU.PrbTotDl[%],RRU.PrbTotUl[%],DRB.RlcSduDelayDl[0.1ms]
+# 20261226T131442Z_b7,1798290909976,1,1000,indication,0.000,0.000,0,0,unavailable
+# 20261226T131442Z_b7,1798290911041,2,1000,indication,0.000,0.000,0,0,unavailable
+# 20261226T131442Z_b7,1798290952601,41,1000,indication,0.000,0.000,0,0,unavailable
+# 20261226T131442Z_b7,1798290953666,42,1000,indication,0.000,0.000,0,0,unavailable
+# 20261226T131442Z_b7,1798290954732,43,1000,indication,0.000,0.000,0,0,unavailable
+
+### verdict
+B7 PASS

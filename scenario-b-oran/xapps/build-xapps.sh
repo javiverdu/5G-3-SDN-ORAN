@@ -66,7 +66,8 @@ docker run --rm --name p3-xapp-build \
       -DE2AP_VERSION=E2AP_V3 -DKPM_VERSION=KPM_V3_00 \
       -DNEAR_RIC_INSTALL=ON -DEMU_AGENT_INSTALL=ON -DUNIT_TEST=FALSE >/dev/null
     cmake --build /build --target xapp_kpm_p3 -j"$(nproc)"
-    cp /build/examples/xApp/c/monitor/xapp_kpm_p3 /out/xapp_kpm_p3
+    cp /build/examples/xApp/c/monitor/xapp_kpm_p3 /out/xapp_kpm_p3.new
+    mv -f /out/xapp_kpm_p3.new /out/xapp_kpm_p3
   '
 
 ls -l "$OUT/xapp_kpm_p3"

@@ -1,0 +1,12 @@
+{
+  "run_id": "20261226T131442Z_b7",
+  "phase": "B7",
+  "e2sm_kpm": {"version": "v3", "style": 1, "action_format": 1, "indication_format": 1, "period_ms": 1000, "ran_type": "ngran_gNB_DU", "ran_func_id": 2},
+  "metrics_order": ["DRB.UEThpDl", "DRB.UEThpUl", "RRU.PrbTotDl", "RRU.PrbTotUl", "DRB.RlcSduDelayDl"],
+  "units": {"DRB.UEThpDl": "kbps", "DRB.UEThpUl": "kbps", "RRU.PrbTotDl": "%", "RRU.PrbTotUl": "%", "DRB.RlcSduDelayDl": "0.1ms"},
+  "units_source": "OCUDU e2sm_kpm_metric_defs.h (3GPP TS 28.552)",
+  "cell_context": {"source": "gNB gnb_zmq.yaml, not E2SM-KPM", "gnb_id": 411, "pci": 1, "plmn": "00101", "tac": 1, "dl_arfcn": 368500, "bandwidth_mhz": 10, "scs_khz": 15},
+  "ue_context": {"source": "ue1 netns / SMF-UPF session record, not E2SM-KPM", "ue_ip": "10.45.0.4", "ue_id_in_kpm": "unavailable (Style 1 E2-node report has no UE identifier)"},
+  "traffic": {"ul": "ue1 -> 10.20.6.20 ping -s 1400 -i 0.001 -c 1500", "dl": "10.20.6.20 -> 10.45.0.4 ping -s 1400 -i 0.001 -c 1500", "ul_start_unix_ms": 1798290915802, "ul_end_unix_ms": 1798290926473, "dl_start_unix_ms": 1798290930474, "dl_end_unix_ms": 1798290943343},
+  "kpm_csv": "results/b7-kpm.csv"
+}

@@ -1,8 +1,8 @@
 # Scenario B — O-RAN intelligent RAN monitoring and resource management
 
-Status: **B1–B6 verified** (core in `../core/`, RAN network, FlexRIC Near-RT
-RIC, OCUDU gNB, srsUE end-to-end and initial KPM xApp). B7–B10 pending; see
-`../TODO.md`.
+Status: **B1–B7 verified** (core in `../core/`, RAN network, FlexRIC Near-RT
+RIC, OCUDU gNB, srsUE end-to-end, initial KPM xApp and extended KPM CSV
+export). B8–B10 pending; see `../TODO.md`.
 
 ## What exists now
 
@@ -22,6 +22,7 @@ scenario-b-oran/
 │   ├── build-xapps.sh             # compiles pinned-FlexRIC xApps (tmpfs build)
 │   ├── kpm/xapp_kpm_p3.c          # KPM v3 Style 1 / Format 1 xApp (E42 36422)
 │   └── README.md                  # build, env, units, OCUDU notes
+├── runs/                          # git-ignored per-run CSVs/JSON (B7–B10)
 └── scripts/
     ├── up.sh                      # core must be up; starts RIC, gNB, sUE, xApp
     ├── down.sh
@@ -29,12 +30,15 @@ scenario-b-oran/
     ├── verify-b3.sh               # B3 gate (FlexRIC / E2 setup)
     ├── verify-b4.sh               # B4 gate (OCUDU gNB)
     ├── verify-b5.sh               # B5 gate (srsUE end-to-end)
-    └── verify-b6.sh               # B6 gate (KPM xApp cadence + traffic reaction)
+    ├── verify-b6.sh               # B6 gate (KPM xApp cadence + traffic reaction)
+    └── verify-b7.sh               # B7 gate (5-metric KPM CSV export)
 ```
 
 Containers (compose project `project3-ric-lab`): `p3-flexric` (nearRT-RIC),
 `p3-gnb` (OCUDU gNB), `p3-srsue` (srsUE + netns `ue1`), `p3-xapp-kpm` (KPM
-xApp at `10.20.11.31`, currently forwarding `DRB.UEThpDl` and `DRB.UEThpUl`).
+xApp at `10.20.11.31`, forwarding `DRB.UEThpDl` and `DRB.UEThpUl`), plus the
+`xapps`-profile `p3-xapp-kpm-custom` at `10.20.11.32` (five-metric KPM CSV,
+started by `verify-b7.sh`).
 
 ## Network and addressing (frozen)
 
@@ -61,11 +65,12 @@ xApp at `10.20.11.31`, currently forwarding `DRB.UEThpDl` and `DRB.UEThpUl`).
 
 ## Next phases
 
-- B7 extended KPM xApp (`.32`): add `RRU.PrbTotDl`, `RRU.PrbTotUl`,
-  `DRB.RlcSduDelayDl`, consolidated per-run CSV with units and interval.
 - B8 Edge-AI xApp (`.33`): rule-based baseline over the documented CSV/JSON
   exchange, optional model; B9 Resource-Management (`.34`): `DRY_RUN` policy
-  with stability window/cooldown.
+  with stability window/cooldown; B10 integrated experiments.
+- B7 done: `xapp_kpm_p3` with the five metrics at `10.20.11.32`, consolidated
+  CSV `results/b7-kpm.csv` and metadata `results/b7-run-meta.json`
+  (`results/b7-kpm-extended.txt`).
 - B3/B4 done: nearRT-RIC with KPM v3.00 (id 2) + RC v1.03 (id 3), E2 Setup
   with the OCUDU gNB (node 411, `ngran_gNB_DU`), cell up and NG Setup with the
   AMF (`results/b3-flexric.txt`, `results/b4-gnb.txt`).
