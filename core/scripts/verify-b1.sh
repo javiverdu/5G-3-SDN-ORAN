@@ -80,7 +80,12 @@ printf '# subscriber documents with that IMSI: %s\n' "${count:-unknown}"
 
 hdr "core sockets and interfaces"
 amf_sctp=$(docker exec p3-amf ss -lSn 2>/dev/null || true)
-check_contains "$amf_sctp" "10.20.2.12:38412" "AMF NGAP listener on 10.20.2.12:38412 (SCTP)"
+amf_sctp_eps=$(docker exec p3-amf cat /proc/net/sctp/eps 2>/dev/null || true)
+if grep -qF '10.20.2.12:38412' <<<"$amf_sctp" || grep -qE '38412.*10\.20\.2\.12' <<<"$amf_sctp_eps"; then
+    ok "AMF NGAP listener on 10.20.2.12:38412 (SCTP)"
+else
+    fail "AMF NGAP listener on 10.20.2.12:38412 (SCTP) -> missing in ss and /proc/net/sctp/eps"
+fi
 amf_sbi=$(docker exec p3-amf ss -ltn 2>/dev/null || true)
 check_contains "$amf_sbi" "10.20.4.18:7777" "AMF SBI listener on 10.20.4.18:7777"
 smf_sbi=$(docker exec p3-smf ss -ltn 2>/dev/null || true)
