@@ -48,6 +48,8 @@ static size_t g_nmetrics = 0;
 static int g_period_ms = 1000;
 static char g_run_id[64] = "run";
 static char g_csv_path[256] = "";
+static char g_csv_template[256] = "";
+static char g_run_control[256] = "";
 static FILE *g_csv = NULL;
 static size_t g_seq = 0;
 static volatile sig_atomic_t g_stop = 0;
@@ -65,6 +67,61 @@ static const char* metric_unit(const char* name)
   if (strcmp(name, "RRU.PrbTotDl") == 0 || strcmp(name, "RRU.PrbTotUl") == 0) return "%";
   if (strcmp(name, "DRB.RlcSduDelayDl") == 0) return "0.1ms";
   return "unknown";
+}
+
+static void write_csv_header(FILE* f)
+{
+  fprintf(f, "run_id,timestamp_unix_ms,seq,granularity_ms,names_source");
+  for (size_t k = 0; k < g_nmetrics; k++) {
+    fprintf(f, ",%s[%s]", g_metrics[k], metric_unit(g_metrics[k]));
+  }
+  fprintf(f, "\n");
+  fflush(f);
+}
+
+static void open_csv_for_run_locked(void)
+{
+  if (g_csv_template[0] == '\0') return;
+  snprintf(g_csv_path, sizeof(g_csv_path), g_csv_template, g_run_id);
+  g_csv = fopen(g_csv_path, "a+");
+  if (g_csv == NULL) {
+    fprintf(stderr, "xapp_kpm_p3: cannot open CSV %s: %s\n", g_csv_path, strerror(errno));
+    return;
+  }
+  fseek(g_csv, 0, SEEK_END);
+  if (ftell(g_csv) == 0) write_csv_header(g_csv);
+}
+
+/* Dynamic per-run CSV selection: a control file (XAPP_RUN_CONTROL) holds the
+ * current run id. When it changes, the xApp closes the previous CSV, resets
+ * its sequence counter and opens XAPP_CSV_TEMPLATE with the new run id. This
+ * keeps one xApp subscription alive across repeated experiments. */
+static void maybe_switch_run(void)
+{
+  if (g_run_control[0] == '\0') return;
+  FILE* cf = fopen(g_run_control, "r");
+  if (cf == NULL) return;
+  char buf[64] = {0};
+  if (fgets(buf, sizeof(buf), cf) == NULL) { fclose(cf); return; }
+  fclose(cf);
+  /* trim whitespace/newlines */
+  char* s = buf;
+  while (*s == ' ' || *s == '\t' || *s == '\r' || *s == '\n') s++;
+  size_t len = strlen(s);
+  while (len > 0 && (s[len - 1] == ' ' || s[len - 1] == '\t' || s[len - 1] == '\r' || s[len - 1] == '\n')) s[--len] = '\0';
+  if (len == 0 || strcmp(s, g_run_id) == 0) return;
+
+  pthread_mutex_lock(&g_mtx);
+  if (g_csv != NULL) { fclose(g_csv); g_csv = NULL; }
+  snprintf(g_run_id, sizeof(g_run_id), "%s", s);
+  g_seq = 0;
+  g_csv_path[0] = '\0';
+  if (strcmp(s, "idle") != 0 && strcmp(s, "none") != 0) {
+    open_csv_for_run_locked();
+  }
+  printf("XAPP_KPM_P3 switched_run=%s csv=%s\n", g_run_id, g_csv_path[0] ? g_csv_path : "-");
+  fflush(stdout);
+  pthread_mutex_unlock(&g_mtx);
 }
 
 static void load_config(void)
@@ -98,6 +155,16 @@ static void load_config(void)
   const char* run = getenv("XAPP_RUN_ID");
   if (run != NULL && *run != '\0') snprintf(g_run_id, sizeof(g_run_id), "%s", run);
 
+  const char* tmpl = getenv("XAPP_CSV_TEMPLATE");
+  if (tmpl != NULL && *tmpl != '\0') snprintf(g_csv_template, sizeof(g_csv_template), "%s", tmpl);
+  const char* ctl = getenv("XAPP_RUN_CONTROL");
+  if (ctl != NULL && *ctl != '\0') snprintf(g_run_control, sizeof(g_run_control), "%s", ctl);
+
+  if (g_csv_template[0] != '\0') {
+    /* CSV files are opened dynamically from the run control file. */
+    return;
+  }
+
   const char* csv = getenv("XAPP_CSV");
   if (csv != NULL && *csv != '\0') {
     snprintf(g_csv_path, sizeof(g_csv_path), "%s", csv);
@@ -107,15 +174,7 @@ static void load_config(void)
       exit(1);
     }
     fseek(g_csv, 0, SEEK_END);
-    long sz = ftell(g_csv);
-    if (sz == 0) {
-      fprintf(g_csv, "run_id,timestamp_unix_ms,seq,granularity_ms,names_source");
-      for (size_t k = 0; k < g_nmetrics; k++) {
-        fprintf(g_csv, ",%s[%s]", g_metrics[k], metric_unit(g_metrics[k]));
-      }
-      fprintf(g_csv, "\n");
-      fflush(g_csv);
-    }
+    if (ftell(g_csv) == 0) write_csv_header(g_csv);
   }
 }
 
@@ -126,6 +185,7 @@ static void kpm_ind_cb(sm_ag_if_rd_t const* rd)
 
   kpm_ind_data_t const* ind = &rd->ind.kpm.ind;
   int64_t now_us = time_now_us();
+  maybe_switch_run();
 
   if (ind->msg.type != FORMAT_1_INDICATION_MESSAGE) {
     pthread_mutex_lock(&g_mtx);
@@ -216,8 +276,10 @@ int main(int argc, char** argv)
   signal(SIGTERM, on_sig);
 
   load_config();
-  printf("XAPP_KPM_P3 start run=%s period_ms=%d nmetrics=%zu csv=%s\n",
-         g_run_id, g_period_ms, g_nmetrics, g_csv_path[0] ? g_csv_path : "-");
+  maybe_switch_run();
+  printf("XAPP_KPM_P3 start run=%s period_ms=%d nmetrics=%zu csv=%s template=%s control=%s\n",
+         g_run_id, g_period_ms, g_nmetrics, g_csv_path[0] ? g_csv_path : "-",
+         g_csv_template[0] ? g_csv_template : "-", g_run_control[0] ? g_run_control : "-");
   for (size_t k = 0; k < g_nmetrics; k++) {
     printf("XAPP_KPM_P3 metric_order[%zu]=%s unit=%s\n", k, g_metrics[k], metric_unit(g_metrics[k]));
   }

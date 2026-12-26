@@ -116,8 +116,10 @@ services:
     environment:
       XAPP_METRICS: "DRB.UEThpDl,DRB.UEThpUl,RRU.PrbTotDl,RRU.PrbTotUl,DRB.RlcSduDelayDl"
       XAPP_PERIOD_MS: "1000"
-      XAPP_RUN_ID: "${XAPP_RUN_ID:-b7}"
-      XAPP_CSV: "/runs/${XAPP_RUN_ID:-b7}/kpm.csv"
+      XAPP_RUN_ID: "idle"
+      XAPP_CSV: ""
+      XAPP_CSV_TEMPLATE: "/runs/%s/kpm.csv"
+      XAPP_RUN_CONTROL: "/runs/run_control"
       XAPP_DURATION_S: "0"
     volumes:
       - ../configs/flexric.conf:/etc/flexric/flexric.conf:ro
@@ -126,6 +128,29 @@ services:
     networks:
       ran-net:
         ipv4_address: 10.20.11.32
+
+  edge-ai:
+    image: python:3.11-slim
+    container_name: p3-edge-ai
+    restart: "no"
+    logging: *default-logging
+    profiles: ["xapps"]
+    command:
+      - python3
+      - /opt/xapps/edge_ai/edge_ai.py
+      - --input
+      - /runs/${XAPP_RUN_ID:-b8}/kpm.csv
+      - --output
+      - /runs/${XAPP_RUN_ID:-b8}/edge_ai.csv
+      - --run-id
+      - ${XAPP_RUN_ID:-b8}
+      - --follow
+    volumes:
+      - ../xapps:/opt/xapps:ro
+      - ../runs:/runs
+    networks:
+      ran-net:
+        ipv4_address: 10.20.11.33
 
 networks:
   ran-net:

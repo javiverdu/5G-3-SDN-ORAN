@@ -20,7 +20,7 @@ Deploy → Control → Measure → Observe → Analyze → Infer → Manage
 |---|---|
 | **F — foundations** | Complete: repository, host baseline, upstream pins frozen |
 | **A — SDN (BASIC)** | Complete: A1–A10 verified (A11 multi-path optional, not started) |
-| **B — O-RAN (ADVANCED)** | In progress: B1–B7 verified (core, RAN, FlexRIC, gNB, srsUE end-to-end, KPM xApp, extended KPM CSV export); B8–B10 pending |
+| **B — O-RAN (ADVANCED)** | In progress: B1–B8 verified (core, RAN, FlexRIC, gNB, srsUE end-to-end, KPM xApp, extended KPM CSV export, Edge-AI rule baseline); B9–B10 pending |
 | **C — deliverables** | Report and final acceptance pending |
 
 Live checklist: [`TODO.md`](TODO.md) · Gates and evidence:
@@ -56,7 +56,7 @@ scenario-a-sdn/measurement/analyze_experiment.py \
 Each gate writes its evidence to `results/`; per-run records live in
 `scenario-a-sdn/experiments/` (raw pcaps are gitignored).
 
-### Scenario B (B1–B7 verified)
+### Scenario B (B1–B8 verified)
 
 ```bash
 # Project 3 core profile (14 containers, project3-ric-lab, split 10.20.x nets)
@@ -74,6 +74,7 @@ Each gate writes its evidence to `results/`; per-run records live in
 ./scenario-b-oran/scripts/verify-b5.sh
 ./scenario-b-oran/scripts/verify-b6.sh
 ./scenario-b-oran/scripts/verify-b7.sh
+./scenario-b-oran/scripts/verify-b8.sh
 ./scenario-b-oran/scripts/down.sh
 
 ./core/scripts/down.sh

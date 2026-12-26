@@ -204,10 +204,26 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
       traffic exists; `unavailable` when idle); metadata `results/b7-run-meta.json`
       records run id, traffic windows, gNB/cell context (source: gNB config) and
       notes that Style 1 E2-node reports carry no UE identifier.
-- [ ] **B8** Edge-AI xApp: documented data exchange (file/REST/queue), cleaning
+- [x] **B8** Edge-AI xApp: documented data exchange (file/REST/queue), cleaning
       and alignment, moving averages/trends, transparent rule-based baseline
       with justified thresholds, optional lightweight model with a
       time-based split, structured output with state, score, model version.
+      *Done:* `results/b8-edge-ai.txt` (B8 PASS): `p3-edge-ai` at
+      `10.20.11.33` consumes `/runs/<run_id>/kpm.csv` as an append-only file
+      exchange and writes `/runs/<run_id>/edge_ai.csv`; `edge_ai.py` validates
+      header, deduplicates seq, skips incomplete lines and missing
+      throughput/PRB rows, computes W=5 moving averages and linear trends, and
+      applies `rules-v1` (IDLE <150 kbps & PRB 0; NORMAL <20 % PRB and
+      <20 ms; ELEVATED >=20 % PRB or >=20 ms; HIGH_LOAD >=40 % PRB or
+      >=50 ms; throughput alone never classifies load). Controlled ramp with
+      iperf3 UDP: baseline IDLE 8 rows; DL 5 Mbps NORMAL 8; DL 12 Mbps
+      ELEVATED/HIGH 7; DL 18 Mbps HIGH 11; UL 12 Mbps ELEVATED 5; UL 18 Mbps
+      HIGH 5; tail returns to IDLE. 85 KPM rows aligned 1:1 (seq 1–85,
+      intervals 1063–1076 ms, analysis latency 3–686 ms). CSV
+      `results/b8-edge-ai.csv`, KPM copy `results/b8-kpm.csv`, metadata
+      `results/b8-run-meta.json`. Optional ML model not added (rule baseline
+      only; documented). `telecom-lab-srsue:1.0` rebuilt with the `iperf3`
+      runtime package (same pinned srsRAN revision) for controlled traffic.
 - [ ] **B9** Resource-Management xApp: `DRY_RUN`, observe-only, policy over
       load + PRB + delay, stability window/cooldown, structured decision
       records with policy version and explicit "no control request sent".

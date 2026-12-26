@@ -10,6 +10,7 @@ results/raw/
 scenario-a-sdn/experiments/*/
 !scenario-a-sdn/experiments/.gitkeep
 scenario-b-oran/runs/*/
+scenario-b-oran/runs/run_control
 !scenario-b-oran/runs/.gitkeep
 
 # ---------- Inherited / fetched sources (pinned by script) ----------

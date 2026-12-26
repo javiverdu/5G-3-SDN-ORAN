@@ -46,24 +46,39 @@ else
     fail "UE cannot reach 10.20.6.20 before B7 run"
 fi
 
-hdr "start custom KPM xApp at 10.20.11.32"
-since=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-if XAPP_RUN_ID="$RUN_ID" docker compose -f "$HERE/compose/docker-compose.oran.yaml" --profile xapps \
-        up -d --no-build --force-recreate xapp-kpm-custom >/dev/null 2>&1; then
-    ok "custom xApp container started (run_id=$RUN_ID, CSV=/runs/$RUN_ID/kpm.csv)"
+hdr "custom KPM xApp at 10.20.11.32 (persistent subscription, per-run CSV)"
+if [[ "$(docker inspect -f '{{.State.Running}}' p3-xapp-kpm-custom 2>/dev/null)" != "true" ]]; then
+    if docker compose -f "$HERE/compose/docker-compose.oran.yaml" --profile xapps up -d --no-build xapp-kpm-custom >/dev/null 2>&1; then
+        ok "custom KPM xApp container started"
+    else
+        fail "custom KPM xApp container did not start"
+    fi
 else
-    fail "custom xApp container did not start"
+    ok "custom KPM xApp container already running (persistent subscription)"
 fi
-for _ in $(seq 1 120); do
+for _ in $(seq 1 60); do
+    if docker logs p3-xapp-kpm-custom 2>&1 | grep -q 'XAPP_KPM_P3 subscription_success=1'; then break; fi
+    sleep 0.5
+done
+printf '%s\n' "$RUN_ID" > "$HERE/runs/run_control.tmp"
+mv -f "$HERE/runs/run_control.tmp" "$HERE/runs/run_control"
+for _ in $(seq 1 60); do
     rows=$(wc -l < "$RUN_DIR/kpm.csv" 2>/dev/null || echo 0)
     if [[ "${rows:-0}" -ge 3 ]]; then break; fi
     sleep 0.5
 done
+rows=$(wc -l < "$RUN_DIR/kpm.csv" 2>/dev/null || echo 0)
+if [[ "${rows:-0}" -ge 3 ]]; then
+    ok "run $RUN_ID active: CSV=/runs/$RUN_ID/kpm.csv has $((rows - 1)) data rows"
+else
+    fail "custom KPM xApp did not write run $RUN_ID to /runs/$RUN_ID/kpm.csv"
+fi
+since=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 sleep 4
 
 ip=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}' p3-xapp-kpm-custom 2>/dev/null | tr ' ' '\n' | grep -E '^10\.20\.11\.' || true)
 if [[ "$ip" == "10.20.11.32" ]]; then ok "custom xApp address 10.20.11.32 on ran-net"; else fail "custom xApp address expected 10.20.11.32, got '${ip:-none}'"; fi
-xlog=$(docker logs p3-xapp-kpm-custom 2>&1 || true)
+xlog=$(docker logs p3-xapp-kpm-custom 2>&1 | grep -E '^XAPP_KPM_P3' || true)
 check_contains "$xlog" "XAPP_KPM_P3 metric_order[0]=DRB.UEThpDl unit=kbps" "metric order 0: DRB.UEThpDl (kbps)"
 check_contains "$xlog" "XAPP_KPM_P3 metric_order[1]=DRB.UEThpUl unit=kbps" "metric order 1: DRB.UEThpUl (kbps)"
 check_contains "$xlog" "XAPP_KPM_P3 metric_order[2]=RRU.PrbTotDl unit=%" "metric order 2: RRU.PrbTotDl (%)"
@@ -71,9 +86,10 @@ check_contains "$xlog" "XAPP_KPM_P3 metric_order[3]=RRU.PrbTotUl unit=%" "metric
 check_contains "$xlog" "XAPP_KPM_P3 metric_order[4]=DRB.RlcSduDelayDl unit=0.1ms" "metric order 4: DRB.RlcSduDelayDl (0.1 ms)"
 check_contains "$xlog" "subscribe ran_func=2 style=1 action_format=1 ev_trigger_format=1 period_ms=1000" "KPM v3 Style 1 / Action Format 1 / Event Trigger Format 1, 1000 ms"
 check_contains "$xlog" "XAPP_KPM_P3 subscription_success=1" "subscription accepted by the RIC"
+check_contains "$xlog" "XAPP_KPM_P3 switched_run=$RUN_ID" "xApp switched CSV to run $RUN_ID"
 
 hdr "gNB admission of the five metrics (support check)"
-glog=$(docker logs --since "$since" p3-gnb 2>&1 | grep -E 'Admitting action|admitted actions' | tail -10 || true)
+glog=$(docker logs p3-gnb 2>&1 | grep -E 'Admitting action|admitted actions' | tail -6 || true)
 printf '%s\n' "$glog" | sed 's/^/# /'
 for m in DRB.UEThpDl DRB.UEThpUl RRU.PrbTotDl RRU.PrbTotUl DRB.RlcSduDelayDl; do
     if grep -qF "$m" <<<"$glog"; then ok "gNB admitted metric $m"; else fail "gNB did not admit metric $m"; fi
@@ -90,9 +106,11 @@ docker exec p3-dn ping -s 1400 -i 0.001 -c 1500 -W 1 "$ue_ip" >/tmp/b7_dl.txt 2>
 dl_end=$(date +%s%3N)
 note "downlink burst (10.20.6.20 -> $ue_ip, 1500 pings): $((dl_end - dl_start)) ms"
 sleep 6
-
-docker compose -f "$HERE/compose/docker-compose.oran.yaml" --profile xapps rm -sf xapp-kpm-custom >/dev/null 2>&1 || true
-note "custom xApp stopped; capturing CSV"
+# Close the KPM CSV for this run; the custom xApp keeps its E42 subscription.
+printf 'idle\n' > "$HERE/runs/run_control.tmp"
+mv -f "$HERE/runs/run_control.tmp" "$HERE/runs/run_control"
+sleep 2
+note "run closed (control=idle); custom xApp stays subscribed"
 
 cp "$RUN_DIR/kpm.csv" "$ROOT/results/b7-kpm.csv"
 

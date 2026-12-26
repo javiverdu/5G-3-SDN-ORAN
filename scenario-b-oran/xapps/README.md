@@ -38,7 +38,13 @@ clang (KPM v3.00, E2AP v3.01, `-DUNIT_TEST=FALSE`), and copies the binary to
   `RRU.PrbTotDl`/`RRU.PrbTotUl` in `%`, `DRB.RlcSduDelayDl` in `0.1 ms`.
 - Environment: `XAPP_METRICS` (comma list), `XAPP_PERIOD_MS`, `XAPP_RUN_ID`,
   `XAPP_CSV` (optional consolidated CSV, one row per indication),
-  `XAPP_DURATION_S` (0 = run until stopped).
+  `XAPP_CSV_TEMPLATE` (e.g. `/runs/%s/kpm.csv`), `XAPP_RUN_CONTROL` (path of a
+  file holding the current run id), `XAPP_DURATION_S` (0 = run until stopped).
+  When the template/control pair is set the xApp stays subscribed and switches
+  CSV file (and resets its seq counter) whenever the control file changes; this
+  keeps one E42 subscription alive across repeated experiments. The custom KPM
+  xApp (`p3-xapp-kpm-custom`, `10.20.11.32`) runs continuously and the
+  experiment gates write the run id to `/runs/run_control`.
 - Output: structured `KPM_IND` lines on stdout (one per measurement record)
   and, when `XAPP_CSV` is set, a CSV with columns
   `run_id,timestamp_unix_ms,seq,granularity_ms,names_source,<metric>[<unit>]...`.
@@ -46,6 +52,30 @@ clang (KPM v3.00, E2AP v3.01, `-DUNIT_TEST=FALSE`), and copies the binary to
   guessed). The CSV has no UE column because Style 1 / Format 1 is an E2-node
   measurement; run metadata (gNB node id, cell context, traffic conditions)
   is recorded alongside it by the experiment gate, not inferred by the xApp.
+
+## Edge-AI xApp (B8)
+
+`edge_ai/edge_ai.py` (stdlib only, `python:3.11-slim` container `p3-edge-ai`
+at `10.20.11.33`) consumes the KPM CSV as an append-only application-level
+exchange:
+
+- Attributes (CSV): `run_id,analysis_timestamp_unix_ms,source_timestamp_unix_ms,source_seq,model_version,state,load_score,condition_persistence,dl_thp_kbps,ul_thp_kbps,dl_prb_pct,ul_prb_pct,rlc_delay_01ms,ma5_dl_thp_kbps,ma5_ul_thp_kbps,ma5_dl_prb_pct,ma5_ul_prb_pct,ma5_rlc_delay_01ms,trend_dl_thp_kbps_per_s,trend_ul_thp_kbps_per_s,trend_dl_prb_pct_per_s,trend_rlc_delay_01ms_per_s,rule_reason`.
+- Preprocessing: validates the KPM header, skips duplicates (seq), waits for
+  complete lines, requires numeric throughput/PRB (skips invalid rows),
+  treats `DRB.RlcSduDelayDl=unavailable` as missing (never as a value); aligns
+  by `timestamp_unix_ms`.
+- Features: W=5 moving averages and per-second linear trends; `load_score` is
+  the moving-average PRB maximum normalised to 50 % (index, not a
+  probability); `condition_persistence` is the fraction of window rows whose
+  instantaneous rule matches the current state.
+- States (`rules-v1`): IDLE if DL/UL moving throughput < 150 kbps and PRB 0;
+  HIGH_LOAD if PRB >= 40 % or DL RLC delay >= 50 ms; ELEVATED if PRB >= 20 %
+  or delay >= 20 ms; otherwise NORMAL. Throughput alone never classifies load.
+  Thresholds were calibrated from controlled iperf3 runs (5/12/18 Mbps DL/UL);
+  the observations are in `edge_ai.py` and `results/b8-edge-ai.txt`.
+- Output: one analysis row per valid KPM record (~1 s) at
+  `/runs/<run_id>/edge_ai.csv`; `model_version=rules-v1`. No optional ML model
+  is implemented; no confidence is claimed.
 
 ## OCUDU configuration notes
 

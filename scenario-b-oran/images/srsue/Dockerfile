@@ -28,7 +28,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates libfftw3-single3 libmbedtls14t64 libmbedcrypto7t64 \
         libmbedx509-1t64 libboost-program-options1.83.0 libconfig++9v5 \
-        libsctp1 libzmq5 iproute2 iputils-ping tcpdump netcat-openbsd procps \
+        libsctp1 libzmq5 iproute2 iputils-ping tcpdump netcat-openbsd procps iperf3 \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=build /usr/local/bin /usr/local/bin
 COPY --from=build /usr/local/lib /usr/local/lib
