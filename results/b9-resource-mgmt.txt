@@ -1,0 +1,70 @@
+# B9 — Resource-Management xApp (DRY_RUN observe-only) over live KPM/Edge-AI chain
+# generated: 2026-12-26T15:42:21+02:00
+# host: t14g2
+# run_id: 20261226T134221Z_b9
+
+### policy self-tests (selection logic, stability, cooldown, bounds, modes, RC catalog)
+# SELFTEST PASS: 26 assertions; policy=rm-rules-v1 mode=DRY_RUN rc_action=unvalidated
+[ok]   policy self-tests passed
+
+### preconditions
+[ok]   p3-flexric running
+[ok]   p3-gnb running
+[ok]   p3-srsue running
+[ok]   UE address inside netns ue1 is 10.45.0.6
+[ok]   UE -> DN reachable
+
+### start chain: persistent KPM xApp -> Edge-AI -> Resource-Management
+[ok]   custom KPM xApp running at 10.20.11.32
+./scenario-b-oran/scripts/verify-b9.sh: línea 65: /home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN/scenario-b-oran/runs/20261226T134221Z_b9/kpm.csv: No existe el fichero o el directorio
+[ok]   KPM CSV active for run 20261226T134221Z_b9 (1 data rows so far)
+[ok]   Edge-AI xApp started at 10.20.11.33
+./scenario-b-oran/scripts/verify-b9.sh: línea 92: /home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN/scenario-b-oran/runs/20261226T134221Z_b9/edge_ai.csv: No existe el fichero o el directorio
+[ok]   Resource-Management xApp started at 10.20.11.34
+[ok]   p3-edge-ai address 10.20.11.33 on ran-net
+[ok]   p3-edge-ai running
+[ok]   p3-resource-mgmt address 10.20.11.34 on ran-net
+[ok]   p3-resource-mgmt running
+[ok]   RM decisions CSV created (3 rows so far)
+[ok]   RM started in validated DRY_RUN mode
+[ok]   RM validated the Edge-AI CSV header
+# RM start run=20261226T134221Z_b9 policy=rm-rules-v1 mode=DRY_RUN mode_valid=True:valid:DRY_RUN_observe_only stability=3 cooldown_ms=8000 rc_action_catalog=unvalidated input=/runs/20261226T134221Z_b9/edge_ai.csv output=/runs/20261226T134221Z_b9/rm_decisions.csv resume_seq=0
+# RM input header OK (23 columns)
+
+### controlled traffic ramp (iperf3 UDP)
+[note] dl_5: direction=DL offered=5 Mbps duration=8s achieved=5.00 Mbps wall=8334 ms
+[note] dl_12: direction=DL offered=12 Mbps duration=8s achieved=12.00 Mbps wall=8539 ms
+[note] dl_18: direction=DL offered=18 Mbps duration=8s achieved=18.00 Mbps wall=10268 ms
+[note] ul_12: direction=UL offered=12 Mbps duration=8s achieved=11.94 Mbps wall=8296 ms
+[note] ul_18: direction=UL offered=18 Mbps duration=8s achieved=17.88 Mbps wall=8320 ms
+
+### close run and collect records
+# EDGE_AI start run=20261226T134221Z_b9 model=rules-v1 window=5 input=/runs/20261226T134221Z_b9/kpm.csv output=/runs/20261226T134221Z_b9/edge_ai.csv resume_seq=0 follow=True
+# EDGE_AI input header OK (10 columns)
+# EDGE_AI stop run=20261226T134221Z_b9 written=76 duplicates=0 invalid=0 states={'IDLE': 15, 'NORMAL': 21, 'ELEVATED': 13, 'HIGH_LOAD': 27}
+# RM start run=20261226T134221Z_b9 policy=rm-rules-v1 mode=DRY_RUN mode_valid=True:valid:DRY_RUN_observe_only stability=3 cooldown_ms=8000 rc_action_catalog=unvalidated input=/runs/20261226T134221Z_b9/edge_ai.csv output=/runs/20261226T134221Z_b9/rm_decisions.csv resume_seq=0
+# RM input header OK (23 columns)
+# RM stop run=20261226T134221Z_b9 written=76 selected=5 rejected=35 invalid=0 actions=5 control_request_sent=false
+
+### Resource-Management decision validation
+# rows: KPM=76 Edge-AI=76 RM=76
+# decisions: {'NO_ACTION': 36, 'ACTION_REJECTED': 35, 'ACTION_SELECTED': 5}
+# selected actions: {'NOTIFY_OPERATOR': 2, 'APP_RATE_REDUCTION': 3}
+# rejected candidates: {'NOTIFY_OPERATOR': 11, 'APP_RATE_REDUCTION': 24}
+# reasons (prefix): {'normal_or_idle_load': 36, 'stability_not_met': 6, 'sustained_elevated_load': 2, 'cooldown_active': 29, 'sustained_high_load': 3}
+# selected actions (seq, source_ts, action): (25, 1798292598209, 'NOTIFY_OPERATOR'), (33, 1798292606734, 'APP_RATE_REDUCTION'), (41, 1798292615273, 'APP_RATE_REDUCTION'), (52, 1798292627034, 'NOTIFY_OPERATOR'), (62, 1798292637724, 'APP_RATE_REDUCTION')
+# phases achieved: dl_5=5.00/5Mbps, dl_12=12.00/12Mbps, dl_18=18.00/18Mbps, ul_12=11.94/12Mbps, ul_18=17.88/18Mbps
+RESULT: RM decisions, stability, cooldown, bounds, two actions and DRY_RUN semantics validated
+[ok]   B9 Resource-Management validation passed
+
+### decision sample
+# run_id,decision_timestamp_unix_ms,analysis_timestamp_unix_ms,source_seq,edge_state,policy_version,mode,decision,selected_action,rejected_action,target,trigger_measurement,parameters,validation_result,intended_effect,execution_result,control_request_sent,stability_count,cooldown_remaining_ms,reason
+# 20261226T134221Z_b9,1798292573917,1798292573120,1,IDLE,rm-rules-v1,DRY_RUN,NO_ACTION,NO_ACTION,,,edge_state=IDLE;load_score=0.000;ma5_dl_thp_kbps=0.000;ma5_ul_thp_kbps=0.000;ma5_dl_prb_pct=0.0;ma5_ul_prb_pct=0.0;ma5_rlc_delay_01ms=unavailable,,not_applicable,none,dry_run: no control request sent; observe only,false,0,0,normal_or_idle_load
+# 20261226T134221Z_b9,1798292573917,1798292573870,2,IDLE,rm-rules-v1,DRY_RUN,NO_ACTION,NO_ACTION,,,edge_state=IDLE;load_score=0.000;ma5_dl_thp_kbps=0.000;ma5_ul_thp_kbps=0.000;ma5_dl_prb_pct=0.0;ma5_ul_prb_pct=0.0;ma5_rlc_delay_01ms=unavailable,,not_applicable,none,dry_run: no control request sent; observe only,false,0,0,normal_or_idle_load
+# 20261226T134221Z_b9,1798292598430,1798292598384,25,ELEVATED,rm-rules-v1,DRY_RUN,ACTION_SELECTED,NOTIFY_OPERATOR,,operator:edge-console,edge_state=ELEVATED;load_score=0.624;ma5_dl_thp_kbps=9643.667;ma5_ul_thp_kbps=1.744;ma5_dl_prb_pct=31.2;ma5_ul_prb_pct=0.0;ma5_rlc_delay_01ms=436.625,message=sustained_elevated_ran_load,"valid:mode=DRY_RUN,action=NOTIFY_OPERATOR,target=valid,params=in_range","notify operator console of sustained elevated RAN load (advisory, no control-plane change)",dry_run: recommendation logged; no control request sent; no relay executed,false,3,0,sustained_elevated_load
+# 20261226T134221Z_b9,1798292606935,1798292606889,33,HIGH_LOAD,rm-rules-v1,DRY_RUN,ACTION_SELECTED,APP_RATE_REDUCTION,,application:ue-data-flow@10.45.0.6,edge_state=HIGH_LOAD;load_score=0.140;ma5_dl_thp_kbps=2371.229;ma5_ul_thp_kbps=1.928;ma5_dl_prb_pct=7.0;ma5_ul_prb_pct=0.0;ma5_rlc_delay_01ms=594.533,cap_mbps=1.2;observed_thp_kbps=2371.2;basis=50pct_of_recent_moving_average,"valid:mode=DRY_RUN,action=APP_RATE_REDUCTION,target=valid,params=in_range",advisory to reduce offered application traffic to cap_mbps=1.2 to lower PRB utilisation and RLC delay (no control-plane change),dry_run: recommendation logged; no control request sent; no relay executed,false,11,0,sustained_high_load
+# 20261226T134221Z_b9,1798292615439,1798292615395,41,HIGH_LOAD,rm-rules-v1,DRY_RUN,ACTION_SELECTED,APP_RATE_REDUCTION,,application:ue-data-flow@10.45.0.6,edge_state=HIGH_LOAD;load_score=0.800;ma5_dl_thp_kbps=12858.462;ma5_ul_thp_kbps=1.200;ma5_dl_prb_pct=40.0;ma5_ul_prb_pct=0.0;ma5_rlc_delay_01ms=15337.820,cap_mbps=6.4;observed_thp_kbps=12858.5;basis=50pct_of_recent_moving_average,"valid:mode=DRY_RUN,action=APP_RATE_REDUCTION,target=valid,params=in_range",advisory to reduce offered application traffic to cap_mbps=6.4 to lower PRB utilisation and RLC delay (no control-plane change),dry_run: recommendation logged; no control request sent; no relay executed,false,19,0,sustained_high_load
+# 20261226T134221Z_b9,1798292627202,1798292627152,52,ELEVATED,rm-rules-v1,DRY_RUN,ACTION_SELECTED,NOTIFY_OPERATOR,,operator:edge-console,edge_state=ELEVATED;load_score=0.680;ma5_dl_thp_kbps=0.000;ma5_ul_thp_kbps=13165.549;ma5_dl_prb_pct=0.0;ma5_ul_prb_pct=34.0;ma5_rlc_delay_01ms=unavailable,message=sustained_elevated_ran_load,"valid:mode=DRY_RUN,action=NOTIFY_OPERATOR,target=valid,params=in_range","notify operator console of sustained elevated RAN load (advisory, no control-plane change)",dry_run: recommendation logged; no control request sent; no relay executed,false,3,0,sustained_elevated_load
+
+### verdict
+B9 PASS

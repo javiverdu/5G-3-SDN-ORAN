@@ -77,6 +77,31 @@ exchange:
   `/runs/<run_id>/edge_ai.csv`; `model_version=rules-v1`. No optional ML model
   is implemented; no confidence is claimed.
 
+## Resource-Management xApp (B9)
+
+`resource_mgmt/resource_mgmt.py` (stdlib only, `python:3.11-slim` container
+`p3-resource-mgmt` at `10.20.11.34`) consumes `/runs/<run_id>/edge_ai.csv`
+and writes `/runs/<run_id>/rm_decisions.csv` (one record per Edge-AI row):
+
+- Policy `rm-rules-v1`, mode `DRY_RUN` only (observe-only). Every record has
+  `control_request_sent=false` and execution text `dry_run: ... no control
+  request sent; no relay executed`.
+- Stability window 3 samples (~3 s) and cooldown 8 s: candidates are recorded
+  as `ACTION_REJECTED` with `rejected_action` and reason
+  `stability_not_met`/`cooldown_active` instead of being selected early.
+- Actions: `NO_ACTION` for IDLE/NORMAL; sustained `ELEVATED` selects
+  `NOTIFY_OPERATOR` (application advisory); sustained `HIGH_LOAD` selects
+  `APP_RATE_REDUCTION` with a bounded `cap_mbps` in [1, 10] Mbps
+  (50 % of the recent moving-average throughput), target
+  `application:ue-data-flow@<ue_ip>` validated against an IPv4 address from
+  `meta.json`. No control-plane action is sent.
+- `E2SM_RC_STYLE2_QOS` is present in the action catalog but marked
+  `validated=false` (no exact E2SM-RC Control Style 2 action was validated
+  against OCUDU); the policy never selects it and `ACTIVE_RC` mode is
+  rejected. Making it selectable is the optional B11 extension.
+- Self-tests: `resource_mgmt/test_rm_rules.py` (26 assertions covering
+  stability, cooldown, bounds, target/mode/RC validation).
+
 ## OCUDU configuration notes
 
 - `metrics.layers.enable_sched` and `metrics.layers.enable_rlc` with

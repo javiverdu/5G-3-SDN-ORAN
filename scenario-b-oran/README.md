@@ -1,8 +1,9 @@
 # Scenario B — O-RAN intelligent RAN monitoring and resource management
 
-Status: **B1–B8 verified** (core in `../core/`, RAN network, FlexRIC Near-RT
+Status: **B1–B9 verified** (core in `../core/`, RAN network, FlexRIC Near-RT
 RIC, OCUDU gNB, srsUE end-to-end, initial KPM xApp, extended KPM CSV export,
-Edge-AI rule baseline). B9–B10 pending; see `../TODO.md`.
+Edge-AI rule baseline, Resource-Management DRY_RUN). B10 pending; see
+`../TODO.md`.
 
 ## What exists now
 
@@ -22,6 +23,7 @@ scenario-b-oran/
 │   ├── build-xapps.sh             # compiles pinned-FlexRIC xApps (tmpfs build)
 │   ├── kpm/xapp_kpm_p3.c          # KPM v3 Style 1 / Format 1 xApp (E42 36422)
 │   ├── edge_ai/edge_ai.py         # Edge-AI CSV consumer, rules-v1
+│   ├── resource_mgmt/             # rm-rules-v1 DRY_RUN policy + self-tests
 │   └── README.md                  # build, env, units, OCUDU notes
 ├── runs/                          # git-ignored per-run CSVs/JSON (B7–B10)
 └── scripts/
@@ -33,15 +35,18 @@ scenario-b-oran/
     ├── verify-b5.sh               # B5 gate (srsUE end-to-end)
     ├── verify-b6.sh               # B6 gate (KPM xApp cadence + traffic reaction)
     ├── verify-b7.sh               # B7 gate (5-metric KPM CSV export)
-    └── verify-b8.sh               # B8 gate (Edge-AI over KPM CSV exchange)
+    ├── verify-b8.sh               # B8 gate (Edge-AI over KPM CSV exchange)
+    └── verify-b9.sh               # B9 gate (RM DRY_RUN over Edge-AI chain)
 ```
 
 Containers (compose project `project3-ric-lab`): `p3-flexric` (nearRT-RIC),
 `p3-gnb` (OCUDU gNB), `p3-srsue` (srsUE + netns `ue1`), `p3-xapp-kpm` (KPM
 xApp at `10.20.11.31`, forwarding `DRB.UEThpDl` and `DRB.UEThpUl`), plus the
 `xapps`-profile `p3-xapp-kpm-custom` at `10.20.11.32` (five-metric KPM CSV,
-persistent subscription with per-run CSV switching via `/runs/run_control`)
-and `p3-edge-ai` at `10.20.11.33` (rules-v1 over `/runs/<run>/kpm.csv`).
+persistent subscription with per-run CSV switching via `/runs/run_control`),
+`p3-edge-ai` at `10.20.11.33` (rules-v1 over `/runs/<run>/kpm.csv`) and
+`p3-resource-mgmt` at `10.20.11.34` (`rm-rules-v1`, DRY_RUN over
+`/runs/<run>/edge_ai.csv`).
 
 ## Network and addressing (frozen)
 
@@ -68,9 +73,13 @@ and `p3-edge-ai` at `10.20.11.33` (rules-v1 over `/runs/<run>/kpm.csv`).
 
 ## Next phases
 
-- B9 Resource-Management (`.34`): `DRY_RUN` observe-only policy with
-  stability window/cooldown and structured decision records.
-- B10 integrated experiments.
+- B10 integrated experiments: baseline/low/normal/high, increase and
+  decrease, repetitions; align KPM, Edge-AI and RM records; evaluate
+  classification and decision consistency separately from radio performance;
+  document single-UE limitations.
+- B9 done: Resource-Management (`p3-resource-mgmt`, `.34`) follows
+  `/runs/<run>/edge_ai.csv` and writes `rm_decisions.csv` in DRY_RUN;
+  results `results/b9-resource-mgmt.txt`, `results/b9-rm-decisions.csv`.
 - B8 done: Edge-AI (`p3-edge-ai`, `.33`) follows `/runs/<run>/kpm.csv` and
   writes `/runs/<run>/edge_ai.csv`; results `results/b8-edge-ai.txt`,
   `results/b8-edge-ai.csv`, `results/b8-kpm.csv`, `results/b8-run-meta.json`.

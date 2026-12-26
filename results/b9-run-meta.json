@@ -1,0 +1,75 @@
+{
+  "run_id": "20261226T134221Z_b9",
+  "phase": "B9",
+  "edge_model_version": "rules-v1",
+  "policy_version": "rm-rules-v1",
+  "mode": "DRY_RUN",
+  "policy": {
+    "stability_samples": 3,
+    "cooldown_ms": 8000,
+    "cap_mbps_range": [
+      1.0,
+      10.0
+    ],
+    "rc_action_catalog": "unvalidated (E2SM_RC_STYLE2_QOS never selected)",
+    "actions": {
+      "ELEVATED": "NOTIFY_OPERATOR",
+      "HIGH_LOAD": "APP_RATE_REDUCTION"
+    }
+  },
+  "ue_context": {
+    "ue_ip": "10.45.0.6"
+  },
+  "traffic_phases": [
+    {
+      "name": "dl_5",
+      "direction": "DL",
+      "offered_mbps": 5.0,
+      "duration_s": 8.0,
+      "start_unix_ms": 1798292581140,
+      "end_unix_ms": 1798292589474,
+      "achieved_mbps": 5.0
+    },
+    {
+      "name": "dl_12",
+      "direction": "DL",
+      "offered_mbps": 12.0,
+      "duration_s": 8.0,
+      "start_unix_ms": 1798292593496,
+      "end_unix_ms": 1798292602035,
+      "achieved_mbps": 12.0
+    },
+    {
+      "name": "dl_18",
+      "direction": "DL",
+      "offered_mbps": 18.0,
+      "duration_s": 8.0,
+      "start_unix_ms": 1798292606058,
+      "end_unix_ms": 1798292616326,
+      "achieved_mbps": 18.0
+    },
+    {
+      "name": "ul_12",
+      "direction": "UL",
+      "offered_mbps": 12.0,
+      "duration_s": 8.0,
+      "start_unix_ms": 1798292620350,
+      "end_unix_ms": 1798292628646,
+      "achieved_mbps": 11.94
+    },
+    {
+      "name": "ul_18",
+      "direction": "UL",
+      "offered_mbps": 18.0,
+      "duration_s": 8.0,
+      "start_unix_ms": 1798292632668,
+      "end_unix_ms": 1798292640988,
+      "achieved_mbps": 17.88
+    }
+  ],
+  "files": {
+    "kpm": "results/b9-kpm.csv",
+    "edge_ai": "results/b9-edge-ai.csv",
+    "rm": "results/b9-rm-decisions.csv"
+  }
+}

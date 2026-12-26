@@ -152,6 +152,27 @@ services:
       ran-net:
         ipv4_address: 10.20.11.33
 
+  resource-mgmt:
+    image: python:3.11-slim
+    container_name: p3-resource-mgmt
+    restart: "no"
+    logging: *default-logging
+    profiles: ["xapps"]
+    command:
+      - python3
+      - /opt/xapps/resource_mgmt/resource_mgmt.py
+      - --runs-dir
+      - /runs
+      - --run-id
+      - ${XAPP_RUN_ID:-b9}
+      - --follow
+    volumes:
+      - ../xapps:/opt/xapps:ro
+      - ../runs:/runs
+    networks:
+      ran-net:
+        ipv4_address: 10.20.11.34
+
 networks:
   ran-net:
     name: project3-ric-lab_ran-net

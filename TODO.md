@@ -224,9 +224,21 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
       `results/b8-run-meta.json`. Optional ML model not added (rule baseline
       only; documented). `telecom-lab-srsue:1.0` rebuilt with the `iperf3`
       runtime package (same pinned srsRAN revision) for controlled traffic.
-- [ ] **B9** Resource-Management xApp: `DRY_RUN`, observe-only, policy over
+- [x] **B9** Resource-Management xApp: `DRY_RUN`, observe-only, policy over
       load + PRB + delay, stability window/cooldown, structured decision
       records with policy version and explicit "no control request sent".
+      *Done:* `results/b9-resource-mgmt.txt` (B9 PASS): `p3-resource-mgmt` at
+      `10.20.11.34` consumes `/runs/<run_id>/edge_ai.csv` and writes
+      `/runs/<run_id>/rm_decisions.csv`; policy `rm-rules-v1`, stability 3
+      samples, cooldown 8 s; self-tests 26 assertions; live ramp 76 KPM /
+      76 Edge-AI / 76 RM rows: `NO_ACTION` 36, `ACTION_REJECTED` 35
+      (stability 6, cooldown 29), `ACTION_SELECTED` 5 (`NOTIFY_OPERATOR` 2,
+      `APP_RATE_REDUCTION` 3); every record `mode=DRY_RUN`,
+      `control_request_sent=false`, execution `no control request sent`;
+      bounded `cap_mbps` in [1, 10]; target validated with UE IP; E2SM-RC
+      action catalog entry explicitly unvalidated and never selected.
+      CSV `results/b9-rm-decisions.csv`, supporting `results/b9-kpm.csv`,
+      `results/b9-edge-ai.csv`, `results/b9-run-meta.json`.
 - [ ] **B10** Integrated experiments: baseline / low / normal / high, ramp-up
       and ramp-down, repetitions; align KPM, AI and RM records by timestamp;
       evaluate classification and decision consistency separately from radio
