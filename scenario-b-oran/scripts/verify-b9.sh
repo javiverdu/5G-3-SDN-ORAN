@@ -132,24 +132,61 @@ for _ in $(seq 1 40); do
 done
 sleep 5
 
+restart_ue_iperf() {
+    docker exec p3-srsue pkill -f '^iperf3 -s -p 5201$' >/dev/null 2>&1 || true
+    sleep 0.5
+    docker exec -d p3-srsue ip netns exec ue1 iperf3 -s -p 5201 >/dev/null 2>&1
+    for _ in $(seq 1 40); do
+        docker exec p3-srsue sh -c 'ip netns exec ue1 ss -lntu 2>/dev/null | grep -q ":5201 "' && return 0
+        sleep 0.25
+    done
+    return 1
+}
+restart_dn_iperf() {
+    docker exec p3-dn pkill -f '^iperf3 -s -p 5202$' >/dev/null 2>&1 || true
+    sleep 0.5
+    docker exec -d p3-dn iperf3 -s -p 5202 >/dev/null 2>&1
+    for _ in $(seq 1 40); do
+        docker exec p3-dn sh -c 'ss -lntu 2>/dev/null | grep -q ":5202 "' && return 0
+        sleep 0.25
+    done
+    return 1
+}
+
 run_phase() {
     local name="$1" dir="$2" rate="$3" dur="$4"
-    local start end out ach
-    start=$(date +%s%3N)
-    if [[ "$dir" == "DL" ]]; then
-        out=$(docker exec p3-dn iperf3 -c "$ue_ip" -p 5201 -u -b "${rate}M" -t "$dur" -J 2>/dev/null || true)
-    else
-        out=$(docker exec p3-srsue ip netns exec ue1 iperf3 -c 10.20.6.20 -p 5202 -u -b "${rate}M" -t "$dur" -J 2>/dev/null || true)
-    fi
-    end=$(date +%s%3N)
-    ach=$(printf '%s' "$out" | /usr/bin/python3 -c 'import json,sys
+    local start end out ach attempt=1
+    while true; do
+        start=$(date +%s%3N)
+        if [[ "$dir" == "DL" ]]; then
+            out=$(docker exec p3-dn iperf3 -c "$ue_ip" -p 5201 -u -b "${rate}M" -t "$dur" -J 2>/dev/null || true)
+        else
+            out=$(docker exec p3-srsue ip netns exec ue1 iperf3 -c 10.20.6.20 -p 5202 -u -b "${rate}M" -t "$dur" -J 2>/dev/null || true)
+        fi
+        end=$(date +%s%3N)
+        ach=$(printf '%s' "$out" | /usr/bin/python3 -c 'import json,sys
 try:
     d=json.load(sys.stdin); e=d.get("end",{}); s=e.get("sum_received") or e.get("sum") or {}
     print("%.2f" % (s.get("bits_per_second",0)/1e6))
 except Exception:
     print("0.00")')
+        if awk -v a="$ach" -v r="$rate" 'BEGIN{exit !(a >= 0.5*r)}'; then
+            break
+        fi
+        if [[ $attempt -ge 2 ]]; then
+            break
+        fi
+        note "$name attempt $attempt low (achieved=$ach Mbps); restarting iperf3 endpoint and retrying"
+        if [[ "$dir" == "DL" ]]; then
+            restart_ue_iperf || fail "UE iperf3 server failed to restart"
+        else
+            restart_dn_iperf || fail "DN iperf3 server failed to restart"
+        fi
+        sleep 1
+        attempt=$((attempt + 1))
+    done
     printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$name" "$dir" "$rate" "$dur" "$start" "$end" "$ach" >> "$PHASES"
-    note "$name: direction=$dir offered=${rate} Mbps duration=${dur}s achieved=${ach} Mbps wall=$((end-start)) ms"
+    note "$name: direction=$dir offered=${rate} Mbps duration=${dur}s achieved=${ach} Mbps wall=$((end-start)) ms (attempts=$attempt)"
     sleep 4
 }
 
