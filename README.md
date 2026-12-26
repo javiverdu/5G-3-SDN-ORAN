@@ -85,9 +85,10 @@ Each gate writes its evidence to `results/`; per-run records live in
 The core profile is mutually exclusive with the Project 2 lab stack on this
 host (overlapping subnets such as `10.20.6.0/24`). Stop Project 2 before
 starting it; `core/scripts/up.sh` refuses otherwise. B2 adds the RAN network
-and the three containers (currently idle); FlexRIC, OCUDU gNB config, srsUE and
-the xApps are phases B3–B10, see
-[`scenario-b-oran/README.md`](scenario-b-oran/README.md).
+and the base containers; B3–B10 bring up FlexRIC, the OCUDU gNB, srsUE and the
+three xApps (KPM `.31`/`.32`, Edge-AI `.33`, Resource-Management `.34`). See
+[`scenario-b-oran/README.md`](scenario-b-oran/README.md) and the technical
+report [`docs/report.md`](docs/report.md).
 
 ## Repository layout
 
@@ -102,7 +103,11 @@ the xApps are phases B3–B10, see
 │   ├── measurement/          # experiment runner, parsers, analyser, classifier run
 │   ├── scripts/              # gates verify-a1..a10, controller launcher
 │   └── experiments/          # per-run records (gitignored raw data)
-├── scenario-b-oran/          # planned RAN compose, configs, images, xApps
+├── scenario-b-oran/          # RAN compose, configs, images, xApps, gates
+│   ├── compose/ configs/     # p3-flexric, p3-gnb, p3-srsue, p3-xapps, ...
+│   ├── images/ xapps/        # pinned image builds; KPM/Edge-AI/RM sources
+│   ├── scripts/              # up/down, verify-b2..verify-b10
+│   └── runs/                 # gitignored per-run KPM/Edge-AI/RM CSVs
 ├── core/                     # Project 3 Open5GS core profile (B1)
 │   ├── docker-compose.yaml
 │   ├── config/               # per-NF templates + core.env
