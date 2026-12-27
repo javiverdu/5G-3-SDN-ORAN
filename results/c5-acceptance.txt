@@ -82,3 +82,13 @@ B10 PASS
 #   - Action required: reboot into the installed kernel (7.3.9-1-cachyos) so
 #     /lib/modules matches the running kernel, then rerun the Scenario A sudo
 #     acceptance gates (A3, A5-A8, A10) and A9.
+#
+# After reboot (2026-12-26 20:5x):
+#   - Running kernel is now 7.3.9-1-cachyos with matching /lib/modules;
+#     sch_tbf/sch_netem/iproute2 diag are available and ss works again.
+#   - Re-ran A4: PASS (controller l2_learning listening on 6633).
+#   - Started core + RAN from this checkout and re-ran B1-B9: all PASS on the
+#     new kernel (B10 not re-run; its iperf3 readiness helper is the same code
+#     exercised by B8/B9, and clean-checkout B10 PASS was recorded earlier).
+#   - sudo still requires an interactive password here, so the Scenario A
+#     privileged gates (A3, A5-A8, A10) remain for the user.

@@ -1,13 +1,13 @@
 # B8 — Edge-AI xApp (rules-v1) over KPM CSV exchange
-# generated: 2026-12-26T15:37:38+02:00
+# generated: 2026-12-27T02:36:33+02:00
 # host: t14g2
-# run_id: 20261226T133738Z_b8
+# run_id: 20261227T003633Z_b8
 
 ### preconditions
 [ok]   p3-flexric running
 [ok]   p3-gnb running
 [ok]   p3-srsue running
-[ok]   UE address inside netns ue1 is 10.45.0.6
+[ok]   UE address inside netns ue1 is 10.45.0.2
 [ok]   iperf3 present in srsUE container
 [ok]   iperf3 present in DN container
 [ok]   UE -> DN reachable
@@ -15,53 +15,55 @@
 ### start xApps (KPM CSV at .32, Edge-AI at .33)
 [ok]   custom KPM xApp already running (persistent subscription)
 [ok]   p3-xapp-kpm-custom running
-./scenario-b-oran/scripts/verify-b8.sh: línea 68: /home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN/scenario-b-oran/runs/20261226T133738Z_b8/kpm.csv: No existe el fichero o el directorio
-[ok]   run 20261226T133738Z_b8 active: KPM CSV /runs/20261226T133738Z_b8/kpm.csv has 1 data rows
-[ok]   Edge-AI xApp started (input /runs/20261226T133738Z_b8/kpm.csv, output /runs/20261226T133738Z_b8/edge_ai.csv)
+./scenario-b-oran/scripts/verify-b8.sh: línea 68: /home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN/scenario-b-oran/runs/20261227T003633Z_b8/kpm.csv: No existe el fichero o el directorio
+./scenario-b-oran/scripts/verify-b8.sh: línea 68: /home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN/scenario-b-oran/runs/20261227T003633Z_b8/kpm.csv: No existe el fichero o el directorio
+[ok]   run 20261227T003633Z_b8 active: KPM CSV /runs/20261227T003633Z_b8/kpm.csv has 1 data rows
+[ok]   Edge-AI xApp started (input /runs/20261227T003633Z_b8/kpm.csv, output /runs/20261227T003633Z_b8/edge_ai.csv)
 [ok]   Edge-AI address 10.20.11.33 on ran-net
 [ok]   p3-edge-ai running
 [ok]   Edge-AI started with model_version=rules-v1
 [ok]   Edge-AI validated the documented KPM CSV header
-# EDGE_AI start run=20261226T133738Z_b8 model=rules-v1 window=5 input=/runs/20261226T133738Z_b8/kpm.csv output=/runs/20261226T133738Z_b8/edge_ai.csv resume_seq=0 follow=True
+# EDGE_AI start run=20261227T003633Z_b8 model=rules-v1 window=5 input=/runs/20261227T003633Z_b8/kpm.csv output=/runs/20261227T003633Z_b8/edge_ai.csv resume_seq=0 follow=True
 # EDGE_AI input header OK (10 columns)
 
 ### controlled traffic ramp (iperf3 UDP; direction verified by command endpoint)
 [ok]   UE-side iperf3 server listening in netns ue1 on :5201
 [ok]   DN-side iperf3 server listening on :5202
-[note] dl_5: direction=DL offered=5 Mbps duration=8s achieved=5.00 Mbps wall=8347 ms
-[note] dl_12: direction=DL offered=12 Mbps duration=8s achieved=12.00 Mbps wall=8536 ms
-[note] dl_18: direction=DL offered=18 Mbps duration=8s achieved=18.00 Mbps wall=10315 ms
-[note] ul_5: direction=UL offered=5 Mbps duration=8s achieved=4.96 Mbps wall=8310 ms
-[note] ul_12: direction=UL offered=12 Mbps duration=8s achieved=11.91 Mbps wall=8306 ms
-[note] ul_18: direction=UL offered=18 Mbps duration=8s achieved=17.86 Mbps wall=8305 ms
+[note] dl_5 attempt 1 low (achieved=0.00 Mbps); restarting iperf3 endpoint and retrying
+[note] dl_5: direction=DL offered=5 Mbps duration=8s achieved=5.00 Mbps wall=8341 ms (attempts=2)
+[note] dl_12: direction=DL offered=12 Mbps duration=8s achieved=12.00 Mbps wall=8498 ms (attempts=1)
+[note] dl_18: direction=DL offered=18 Mbps duration=8s achieved=18.00 Mbps wall=10305 ms (attempts=1)
+[note] ul_5: direction=UL offered=5 Mbps duration=8s achieved=4.97 Mbps wall=8294 ms (attempts=1)
+[note] ul_12: direction=UL offered=12 Mbps duration=8s achieved=11.92 Mbps wall=8306 ms (attempts=1)
+[note] ul_18: direction=UL offered=18 Mbps duration=8s achieved=17.87 Mbps wall=8295 ms (attempts=1)
 
 ### stop xApps and capture outputs
-# EDGE_AI start run=20261226T133738Z_b8 model=rules-v1 window=5 input=/runs/20261226T133738Z_b8/kpm.csv output=/runs/20261226T133738Z_b8/edge_ai.csv resume_seq=0 follow=True
+# EDGE_AI start run=20261227T003633Z_b8 model=rules-v1 window=5 input=/runs/20261227T003633Z_b8/kpm.csv output=/runs/20261227T003633Z_b8/edge_ai.csv resume_seq=0 follow=True
 # EDGE_AI input header OK (10 columns)
-# EDGE_AI stop run=20261226T133738Z_b8 written=85 duplicates=0 invalid=0 states={'IDLE': 13, 'NORMAL': 33, 'ELEVATED': 13, 'HIGH_LOAD': 26}
+# EDGE_AI stop run=20261227T003633Z_b8 written=87 duplicates=0 invalid=0 states={'IDLE': 15, 'NORMAL': 33, 'ELEVATED': 13, 'HIGH_LOAD': 26}
 
 ### Edge-AI CSV validation (alignment, features, states, thresholds)
-# Edge-AI rows: 85; KPM rows: 85
-# source cadence ms: min=1063 median=1066.0 max=1076; analysis latency ms: min=3 max=686
-# state counts: {'IDLE': 13, 'NORMAL': 33, 'ELEVATED': 13, 'HIGH_LOAD': 26}
-# phases: dl_5 offered=5 achieved=5.00, dl_12 offered=12 achieved=12.00, dl_18 offered=18 achieved=18.00, ul_5 offered=5 achieved=4.96, ul_12 offered=12 achieved=11.91, ul_18 offered=18 achieved=17.86
-# baseline-before-first-phase: {'IDLE': 8, 'NORMAL': 0, 'ELEVATED': 0, 'HIGH_LOAD': 0}
-# phase dl_5 (DL 5 Mbps): {'IDLE': 1, 'NORMAL': 8, 'ELEVATED': 0, 'HIGH_LOAD': 0}
-# phase dl_12 (DL 12 Mbps): {'IDLE': 0, 'NORMAL': 2, 'ELEVATED': 3, 'HIGH_LOAD': 4}
+# Edge-AI rows: 87; KPM rows: 87
+# source cadence ms: min=1063 median=1064.0 max=1073; analysis latency ms: min=10 max=433
+# state counts: {'IDLE': 15, 'NORMAL': 33, 'ELEVATED': 13, 'HIGH_LOAD': 26}
+# phases: dl_5 offered=5 achieved=5.00, dl_12 offered=12 achieved=12.00, dl_18 offered=18 achieved=18.00, ul_5 offered=5 achieved=4.97, ul_12 offered=12 achieved=11.92, ul_18 offered=18 achieved=17.87
+# baseline-before-first-phase: {'IDLE': 10, 'NORMAL': 0, 'ELEVATED': 0, 'HIGH_LOAD': 0}
+# phase dl_5 (DL 5 Mbps): {'IDLE': 1, 'NORMAL': 7, 'ELEVATED': 0, 'HIGH_LOAD': 0}
+# phase dl_12 (DL 12 Mbps): {'IDLE': 0, 'NORMAL': 4, 'ELEVATED': 2, 'HIGH_LOAD': 3}
 # phase dl_18 (DL 18 Mbps): {'IDLE': 0, 'NORMAL': 0, 'ELEVATED': 0, 'HIGH_LOAD': 11}
-# phase ul_5 (UL 5 Mbps): {'IDLE': 0, 'NORMAL': 8, 'ELEVATED': 0, 'HIGH_LOAD': 1}
+# phase ul_5 (UL 5 Mbps): {'IDLE': 0, 'NORMAL': 7, 'ELEVATED': 0, 'HIGH_LOAD': 1}
 # phase ul_12 (UL 12 Mbps): {'IDLE': 0, 'NORMAL': 4, 'ELEVATED': 5, 'HIGH_LOAD': 0}
-# phase ul_18 (UL 18 Mbps): {'IDLE': 0, 'NORMAL': 2, 'ELEVATED': 2, 'HIGH_LOAD': 5}
-# idle tail after last phase: {'IDLE': 4, 'NORMAL': 2, 'ELEVATED': 0, 'HIGH_LOAD': 0}
+# phase ul_18 (UL 18 Mbps): {'IDLE': 0, 'NORMAL': 2, 'ELEVATED': 2, 'HIGH_LOAD': 4}
+# idle tail after last phase: {'IDLE': 4, 'NORMAL': 2, 'ELEVATED': 1, 'HIGH_LOAD': 0}
 RESULT: Edge-AI alignment, features, rule states and transitions validated
 [ok]   B8 Edge-AI validation passed
 
 ### output excerpt
 # run_id,analysis_timestamp_unix_ms,source_timestamp_unix_ms,source_seq,model_version,state,load_score,condition_persistence,dl_thp_kbps,ul_thp_kbps,dl_prb_pct,ul_prb_pct,rlc_delay_01ms,ma5_dl_thp_kbps,ma5_ul_thp_kbps,ma5_dl_prb_pct,ma5_ul_prb_pct,ma5_rlc_delay_01ms,trend_dl_thp_kbps_per_s,trend_ul_thp_kbps_per_s,trend_dl_prb_pct_per_s,trend_rlc_delay_01ms_per_s,rule_reason
-# 20261226T133738Z_b8,1798292290969,1798292290283,1,rules-v1,IDLE,0.000,1.000,0.000,0.000,0,0,unavailable,0.000,0.000,0.0,0.0,unavailable,unavailable,unavailable,unavailable,unavailable,idle:thp_dl_ma=0.0<150;thp_ul_ma=0.0<150;prb_ma=0.0<=0
-# 20261226T133738Z_b8,1798292291469,1798292291355,2,rules-v1,IDLE,0.000,1.000,0.000,0.000,0,0,unavailable,0.000,0.000,0.0,0.0,unavailable,0.000,0.000,0.000,unavailable,idle:thp_dl_ma=0.0<150;thp_ul_ma=0.0<150;prb_ma=0.0<=0
-# 20261226T133738Z_b8,1798292379021,1798292378836,84,rules-v1,IDLE,0.000,1.000,0.000,0.000,0,0,unavailable,0.000,0.000,0.0,0.0,unavailable,0.000,0.000,0.000,unavailable,idle:thp_dl_ma=0.0<150;thp_ul_ma=0.0<150;prb_ma=0.0<=0
-# 20261226T133738Z_b8,1798292380022,1798292379901,85,rules-v1,IDLE,0.000,1.000,0.000,0.000,0,0,unavailable,0.000,0.000,0.0,0.0,unavailable,0.000,0.000,0.000,unavailable,idle:thp_dl_ma=0.0<150;thp_ul_ma=0.0<150;prb_ma=0.0<=0
+# 20261227T003633Z_b8,1798331826497,1798331826064,1,rules-v1,IDLE,0.000,1.000,0.000,0.000,0,0,unavailable,0.000,0.000,0.0,0.0,unavailable,unavailable,unavailable,unavailable,unavailable,idle:thp_dl_ma=0.0<150;thp_ul_ma=0.0<150;prb_ma=0.0<=0
+# 20261227T003633Z_b8,1798331827247,1798331827136,2,rules-v1,IDLE,0.000,1.000,0.000,0.000,0,0,unavailable,0.000,0.000,0.0,0.0,unavailable,0.000,0.000,0.000,unavailable,idle:thp_dl_ma=0.0<150;thp_ul_ma=0.0<150;prb_ma=0.0<=0
+# 20261227T003633Z_b8,1798331916799,1798331916632,86,rules-v1,IDLE,0.000,1.000,0.000,0.000,0,0,unavailable,0.000,0.000,0.0,0.0,unavailable,0.000,0.000,0.000,unavailable,idle:thp_dl_ma=0.0<150;thp_ul_ma=0.0<150;prb_ma=0.0<=0
+# 20261227T003633Z_b8,1798331917800,1798331917696,87,rules-v1,IDLE,0.000,1.000,0.000,0.000,0,0,unavailable,0.000,0.000,0.0,0.0,unavailable,0.000,0.000,0.000,unavailable,idle:thp_dl_ma=0.0<150;thp_ul_ma=0.0<150;prb_ma=0.0<=0
 
 ### verdict
 B8 PASS

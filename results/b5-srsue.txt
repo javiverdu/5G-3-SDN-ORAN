@@ -1,5 +1,5 @@
 # B5 — srsUE end-to-end over ZeroMQ with the OCUDU gNB
-# generated: 2026-12-26T15:09:06+02:00
+# generated: 2026-12-27T02:35:09+02:00
 # host: t14g2
 
 ### container and process
@@ -44,36 +44,36 @@
 ### netns ue1 and tun_srsue
 [ok]   ue1 network namespace exists inside p3-srsue
 [ok]   tun_srsue present inside netns ue1
-# 2: tun_srsue    inet 10.45.0.4/16 scope global tun_srsue\       valid_lft forever preferred_lft forever
-[ok]   tun_srsue has 10.45.0.4/16 (from pool 10.45.0.0/16)
-[ok]   UE address 10.45.0.4 is a valid host address in the pool
+# 2: tun_srsue    inet 10.45.0.2/16 scope global tun_srsue\       valid_lft forever preferred_lft forever
+[ok]   tun_srsue has 10.45.0.2/16 (from pool 10.45.0.0/16)
+[ok]   UE address 10.45.0.2 is a valid host address in the pool
 # route: default via 10.45.0.1 dev tun_srsue 
-# route: 10.45.0.0/16 dev tun_srsue proto kernel scope link src 10.45.0.4 
+# route: 10.45.0.0/16 dev tun_srsue proto kernel scope link src 10.45.0.2 
 [ok]   default route via PDU gateway 10.45.0.1
 [ok]   connected route 10.45.0.0/16 on tun_srsue
 
 ### core session record
-[ok]   SMF records the UE session with IPv4 10.45.0.4
-[ok]   UPF records the UE F-SEID with IPv4 10.45.0.4
+[ok]   SMF records the UE session with IPv4 10.45.0.2
+[ok]   UPF records the UE F-SEID with IPv4 10.45.0.2
 
 ### DN reachability both directions (bounded ICMP capture on p3-dn)
 [ok]   UE reaches PDU gateway 10.45.0.1
 [ok]   UE -> DN 10.20.6.20 ICMP echo, 0% loss
-[ok]   DN 10.20.6.20 -> UE 10.45.0.4 ICMP echo, 0% loss
+[ok]   DN 10.20.6.20 -> UE 10.45.0.2 ICMP echo, 0% loss
 # cap: tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
 # cap: listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
-# cap: 13:09:10.380884 IP 10.45.0.4 > 10.20.6.20: ICMP echo request, id 182, seq 1, length 64
-# cap: 13:09:10.380903 IP 10.20.6.20 > 10.45.0.4: ICMP echo reply, id 182, seq 1, length 64
-# cap: 13:09:11.382371 IP 10.45.0.4 > 10.20.6.20: ICMP echo request, id 182, seq 2, length 64
-# cap: 13:09:11.382388 IP 10.20.6.20 > 10.45.0.4: ICMP echo reply, id 182, seq 2, length 64
-# cap: 13:09:11.450679 IP 10.20.6.20 > 10.45.0.4: ICMP echo request, id 24232, seq 1, length 64
-# cap: 13:09:11.489534 IP 10.45.0.4 > 10.20.6.20: ICMP echo reply, id 24232, seq 1, length 64
-# cap: 13:09:12.452439 IP 10.20.6.20 > 10.45.0.4: ICMP echo request, id 24232, seq 2, length 64
-# cap: 13:09:12.490920 IP 10.45.0.4 > 10.20.6.20: ICMP echo reply, id 24232, seq 2, length 64
+# cap: 00:35:12.161440 IP 10.45.0.2 > 10.20.6.20: ICMP echo request, id 108, seq 1, length 64
+# cap: 00:35:12.161456 IP 10.20.6.20 > 10.45.0.2: ICMP echo reply, id 108, seq 1, length 64
+# cap: 00:35:13.162230 IP 10.45.0.2 > 10.20.6.20: ICMP echo request, id 108, seq 2, length 64
+# cap: 00:35:13.162247 IP 10.20.6.20 > 10.45.0.2: ICMP echo reply, id 108, seq 2, length 64
+# cap: 00:35:13.229404 IP 10.20.6.20 > 10.45.0.2: ICMP echo request, id 4999, seq 1, length 64
+# cap: 00:35:13.269314 IP 10.45.0.2 > 10.20.6.20: ICMP echo reply, id 4999, seq 1, length 64
+# cap: 00:35:14.230890 IP 10.20.6.20 > 10.45.0.2: ICMP echo request, id 4999, seq 2, length 64
+# cap: 00:35:14.270889 IP 10.45.0.2 > 10.20.6.20: ICMP echo reply, id 4999, seq 2, length 64
 # cap: 8 packets captured
 # cap: 8 packets received by filter
 # cap: 0 packets dropped by kernel
-[ok]   capture: UE 10.45.0.4 -> DN echo request
+[ok]   capture: UE 10.45.0.2 -> DN echo request
 [ok]   capture: DN -> UE echo reply
 [ok]   capture: DN -> UE echo request
 [ok]   capture: UE -> DN echo reply
