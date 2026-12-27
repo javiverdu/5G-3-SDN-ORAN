@@ -1,0 +1,14 @@
+name: static-checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Static project checks (no Docker/root)
+        run: ./scripts/check-project.sh

@@ -85,10 +85,24 @@ Each gate writes its evidence to `results/`; per-run records live in
 The core profile is mutually exclusive with the Project 2 lab stack on this
 host (overlapping subnets such as `10.20.6.0/24`). Stop Project 2 before
 starting it; `core/scripts/up.sh` refuses otherwise. B2 adds the RAN network
-and the base containers; B3–B10 bring up FlexRIC, the OCUDU gNB, srsUE and the
-three xApps (KPM `.31`/`.32`, Edge-AI `.33`, Resource-Management `.34`). See
+and the base containers; B3–B10 bring up FlexRIC, the OCUDU gNB, srsUE and the three xApps (KPM `.31`/`.32`, Edge-AI `.33`, Resource-Management `.34`).
+`scenario-b-oran/scripts/down.sh` includes the `xapps` compose profile so those
+gate-started containers and the RAN network are removed cleanly. See
 [`scenario-b-oran/README.md`](scenario-b-oran/README.md) and the technical
 report [`docs/report.md`](docs/report.md).
+
+## Static checks (no lab required)
+
+```bash
+./scripts/check-project.sh
+```
+
+Runs shell/Python syntax checks, the Resource-Management (26 assertions) and
+Edge-AI rules-v1 (23 assertions) self-tests, verifies every gate result ends in
+PASS, resolves the evidence paths in `docs/verification.md`, validates JSON/CSV
+files, checks TODO state, and cross-checks B7–B10 row alignment plus B10
+summary/CSV agreement. The same script runs in GitHub Actions
+(`.github/workflows/static-checks.yml`).
 
 ## Repository layout
 
