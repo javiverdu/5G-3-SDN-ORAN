@@ -2,69 +2,69 @@ section,scope,metric,value,unit,note
 iperf3,run,protocol,udp,,result.json parameters
 iperf3,run,target_mbit,50,Mbit/s,offered rate requested from iperf3
 iperf3,run,duration_target_s,10,s,iperf3 -t value
-iperf3,run,offered_mbit,50.0,Mbit/s,sender-side bits_per_second
-iperf3,run,received_mbit,49.959,Mbit/s,receiver-side bits_per_second
+iperf3,run,offered_mbit,49.999,Mbit/s,sender-side bits_per_second
+iperf3,run,received_mbit,49.958,Mbit/s,receiver-side bits_per_second
 iperf3,run,duration_s,10.009,s,receiver-measured test window
-iperf3,run,jitter_ms,0.01,ms,receiver-side UDP jitter
+iperf3,run,jitter_ms,0.0247,ms,receiver-side UDP jitter
 iperf3,run,lost_packets,0,packets,receiver-side UDP loss
 iperf3,run,lost_percent,0.0,%,receiver-side UDP loss
 iperf3,run,packets,42522,packets,receiver-side UDP datagrams
-timing,run,observation_interval_s,10.963,s,midpoints of the before/after flow+port snapshot sets; used for normalisation
-timing,run,traffic_interval_s,10.068,s,iperf3 client start/end; NOT used for counter normalisation
-timing,run,observation_started_utc,2026-12-25T16:40:34.453+00:00,,first before snapshot
-timing,run,traffic_started_utc,2026-12-25T16:40:34.689+00:00,,iperf3 client start
-timing,run,traffic_finished_utc,2026-12-25T16:40:44.756+00:00,,iperf3 client end
-timing,run,observation_finished_utc,2026-12-25T16:40:45.444+00:00,,last after snapshot
+timing,run,observation_interval_s,10.951,s,midpoints of the before/after flow+port snapshot sets; used for normalisation
+timing,run,traffic_interval_s,10.062,s,iperf3 client start/end; NOT used for counter normalisation
+timing,run,observation_started_utc,2026-12-27T11:50:17.964+00:00,,first before snapshot
+timing,run,traffic_started_utc,2026-12-27T11:50:18.309+00:00,,iperf3 client start
+timing,run,traffic_finished_utc,2026-12-27T11:50:28.371+00:00,,iperf3 client end
+timing,run,observation_finished_utc,2026-12-27T11:50:28.966+00:00,,last after snapshot
 timing,run,flow_settle_stable,true,,flow counters equal and stable on s1/s2/s3 before after snapshot
-timing,run,flow_settle_waited_s,0.664,s,5 poll(s)
+timing,run,flow_settle_waited_s,0.531,s,4 poll(s)
 flow,s1,before_packets,2,packets,learned rule in_port=1 -> output:3
 flow,s1,after_packets,42539,packets,learned rule in_port=1 -> output:3
 flow,s1,delta_packets,42537,packets,learned rule in_port=1 -> output:3
 flow,s1,before_bytes,196,bytes,learned rule in_port=1 -> output:3
-flow,s1,after_bytes,64295007,bytes,learned rule in_port=1 -> output:3
-flow,s1,delta_bytes,64294811,bytes,learned rule in_port=1 -> output:3
-flow,s1,normalized_mbit,46.917,Mbit/s,delta_bytes*8/observation_interval_s
+flow,s1,after_bytes,64295005,bytes,learned rule in_port=1 -> output:3
+flow,s1,delta_bytes,64294809,bytes,learned rule in_port=1 -> output:3
+flow,s1,normalized_mbit,46.971,Mbit/s,delta_bytes*8/observation_interval_s
 flow,s2,before_packets,2,packets,learned rule in_port=1 -> output:2
 flow,s2,after_packets,42539,packets,learned rule in_port=1 -> output:2
 flow,s2,delta_packets,42537,packets,learned rule in_port=1 -> output:2
 flow,s2,before_bytes,196,bytes,learned rule in_port=1 -> output:2
-flow,s2,after_bytes,64295007,bytes,learned rule in_port=1 -> output:2
-flow,s2,delta_bytes,64294811,bytes,learned rule in_port=1 -> output:2
-flow,s2,normalized_mbit,46.917,Mbit/s,delta_bytes*8/observation_interval_s
+flow,s2,after_bytes,64295005,bytes,learned rule in_port=1 -> output:2
+flow,s2,delta_bytes,64294809,bytes,learned rule in_port=1 -> output:2
+flow,s2,normalized_mbit,46.971,Mbit/s,delta_bytes*8/observation_interval_s
 flow,s3,before_packets,2,packets,learned rule in_port=3 -> output:2
 flow,s3,after_packets,42539,packets,learned rule in_port=3 -> output:2
 flow,s3,delta_packets,42537,packets,learned rule in_port=3 -> output:2
 flow,s3,before_bytes,196,bytes,learned rule in_port=3 -> output:2
-flow,s3,after_bytes,64295007,bytes,learned rule in_port=3 -> output:2
-flow,s3,delta_bytes,64294811,bytes,learned rule in_port=3 -> output:2
-flow,s3,normalized_mbit,46.917,Mbit/s,delta_bytes*8/observation_interval_s
+flow,s3,after_bytes,64295005,bytes,learned rule in_port=3 -> output:2
+flow,s3,delta_bytes,64294809,bytes,learned rule in_port=3 -> output:2
+flow,s3,normalized_mbit,46.971,Mbit/s,delta_bytes*8/observation_interval_s
 flow,all,identical_packet_delta,true,,s1/s2/s3 describe the same forwarding path
 flow,all,identical_byte_delta,true,,s1/s2/s3 describe the same forwarding path
-port_link,s1-p3 <-> s2-p1,tx_packets,42542,packets,left TX delta
-port_link,s1-p3 <-> s2-p1,rx_packets,42542,packets,right RX delta
+port_link,s1-p3 <-> s2-p1,tx_packets,42545,packets,left TX delta
+port_link,s1-p3 <-> s2-p1,rx_packets,42545,packets,right RX delta
 port_link,s1-p3 <-> s2-p1,packet_diff,0,packets,left TX - right RX
-port_link,s1-p3 <-> s2-p1,tx_bytes,64295351,bytes,left TX delta
-port_link,s1-p3 <-> s2-p1,rx_bytes,64295351,bytes,right RX delta
+port_link,s1-p3 <-> s2-p1,tx_bytes,64296081,bytes,left TX delta
+port_link,s1-p3 <-> s2-p1,rx_bytes,64296081,bytes,right RX delta
 port_link,s1-p3 <-> s2-p1,byte_diff,0,bytes,left TX - right RX
 port_link,s1-p3 <-> s2-p1,consistent,true,,"tolerance max(5 pkts, 0.5 %) / max(1000 B, 0.5 %)"
-port_link,s2-p2 <-> s3-p3,tx_packets,42545,packets,left TX delta
-port_link,s2-p2 <-> s3-p3,rx_packets,42545,packets,right RX delta
+port_link,s2-p2 <-> s3-p3,tx_packets,42551,packets,left TX delta
+port_link,s2-p2 <-> s3-p3,rx_packets,42551,packets,right RX delta
 port_link,s2-p2 <-> s3-p3,packet_diff,0,packets,left TX - right RX
-port_link,s2-p2 <-> s3-p3,tx_bytes,64295751,bytes,left TX delta
-port_link,s2-p2 <-> s3-p3,rx_bytes,64295751,bytes,right RX delta
+port_link,s2-p2 <-> s3-p3,tx_bytes,64297213,bytes,left TX delta
+port_link,s2-p2 <-> s3-p3,rx_bytes,64297213,bytes,right RX delta
 port_link,s2-p2 <-> s3-p3,byte_diff,0,bytes,left TX - right RX
 port_link,s2-p2 <-> s3-p3,consistent,true,,"tolerance max(5 pkts, 0.5 %) / max(1000 B, 0.5 %)"
 pcap,h1,captured_packets,25000,packets,bounded capture on h1-eth0
 pcap,h1,packets_limit,25000,packets,tcpdump -c limit from result.json
 pcap,h1,file_size_bytes,38198558,bytes,
-pcap,h1,span_s,5.887806,s,first to last captured packet
+pcap,h1,span_s,5.887766,s,first to last captured packet
 pcap,h1,data_payload_packets,24999,packets,UDP payload 1470 bytes
 pcap,h1,control_datagrams,1,packets,small non-data UDP datagrams: {'4': 1}
 pcap,h1,filter_matches,25000,packets,filter: udp and src host 10.0.0.1 and dst host 10.0.0.4 and dst port 5201
-pcap,h1,first_ts_utc,2026-12-25T16:40:34.722+00:00,,
-pcap,h1,last_ts_utc,2026-12-25T16:40:40.610+00:00,,
+pcap,h1,first_ts_utc,2026-12-27T11:50:18.336+00:00,,
+pcap,h1,last_ts_utc,2026-12-27T11:50:24.224+00:00,,
 cross_layer,run,aggregate_flow_packets,42537,packets,MAC-level learned rule on s1 (all h1->h4 frames)
-cross_layer,run,aggregate_flow_bytes,64294811,bytes,MAC-level learned rule on s1
+cross_layer,run,aggregate_flow_bytes,64294809,bytes,MAC-level learned rule on s1
 cross_layer,run,protocol_udp_packets,42522,packets,receiver-side UDP datagrams from iperf3 JSON
 cross_layer,run,flow_minus_udp_packets,15,packets,aggregate rule also counts iperf3 TCP control frames
 cross_layer,run,pcap_data_packets,24999,packets,protocol-specific UDP data packets in the bounded pcap

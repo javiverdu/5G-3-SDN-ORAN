@@ -92,3 +92,8 @@ B10 PASS
 #     exercised by B8/B9, and clean-checkout B10 PASS was recorded earlier).
 #   - sudo still requires an interactive password here, so the Scenario A
 #     privileged gates (A3, A5-A8, A10) remain for the user.
+#
+# Final Scenario A rerun by the user (2026-12-27 13:48-13:50, kernel 7.3.9):
+#   A3 PASS, A5 PASS, A6 PASS, A7 PASS, A8 PASS, A9 PASS, A10 PASS.
+#   With the earlier B1-B10 clean-checkout PASS, C5 acceptance is complete.
+

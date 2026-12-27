@@ -1,52 +1,52 @@
 # A9 — automated analysis of an Experiment record
-# generated: 2026-12-25T18:43:35+02:00
+# generated: 2026-12-27T13:50:29+02:00
 # host: t14g2
-# run: /home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN/scenario-a-sdn/experiments/20261225T184026_udp_50mbit
+# run: /home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN/scenario-a-sdn/experiments/20261227T135014_udp_50mbit
 
 Scenario A experiment analysis
-run_id: 20261225T184026_udp_50mbit
-record: /home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN/scenario-a-sdn/experiments/20261225T184026_udp_50mbit
+run_id: 20261227T135014_udp_50mbit
+record: /home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN/scenario-a-sdn/experiments/20261227T135014_udp_50mbit
 protocol: udp | target: 50 Mbit/s | duration: 10 s | port: 5201 | udp payload: 1470 B
-iperf3: iperf 3.22.1 (cJSON 1.7.15)
+iperf3: iperf 3.22.2 (cJSON 1.7.15)
 
 1. iperf3 receiver results
-   offered:  50.000 Mbit/s (sender)
-   received: 49.959 Mbit/s (receiver)
-   jitter:   0.0100 ms
+   offered:  49.999 Mbit/s (sender)
+   received: 49.958 Mbit/s (receiver)
+   jitter:   0.0247 ms
    lost:     0 / 42522 datagrams (0.0000 %)
    duration: 10.009 s (receiver window)
 
 2. Snapshot timing and normalisation
-   before snapshots: 2026-12-25T16:40:34.453+00:00 -> 2026-12-25T16:40:34.485+00:00
-   traffic window:   2026-12-25T16:40:34.689+00:00 -> 2026-12-25T16:40:44.756+00:00 (duration 10.068 s)
-   after snapshots:  2026-12-25T16:40:45.420+00:00 -> 2026-12-25T16:40:45.444+00:00
-   observation interval: 10.963 s (midpoints of snapshot sets)
-   flow-stats settle: stable=True, waited 0.664 s over 5 poll(s)
+   before snapshots: 2026-12-27T11:50:17.964+00:00 -> 2026-12-27T11:50:18.003+00:00
+   traffic window:   2026-12-27T11:50:18.309+00:00 -> 2026-12-27T11:50:28.371+00:00 (duration 10.062 s)
+   after snapshots:  2026-12-27T11:50:28.902+00:00 -> 2026-12-27T11:50:28.966+00:00
+   observation interval: 10.951 s (midpoints of snapshot sets)
+   flow-stats settle: stable=True, waited 0.531 s over 4 poll(s)
    NOTE: OpenFlow byte deltas are normalised by the observation
    interval, never by the iperf3 application duration.
 
 3. OpenFlow flow counters - aggregate destination-MAC rule (h1 -> h4)
    switch path  before_pkts  after_pkts  delta_pkts  before_bytes  after_bytes  delta_bytes  norm_Mbit/s
-   s1     1->3            2       42539       42537           196     64295007     64294811       46.917
-   s2     1->2            2       42539       42537           196     64295007     64294811       46.917
-   s3     3->2            2       42539       42537           196     64295007     64294811       46.917
+   s1     1->3            2       42539       42537           196     64295005     64294809       46.971
+   s2     1->2            2       42539       42537           196     64295005     64294809       46.971
+   s3     3->2            2       42539       42537           196     64295005     64294809       46.971
    identical packet delta on s1/s2/s3: True
-   (naive bytes*8/iperf3-traffic-window would give 51.091 Mbit/s - deliberately not used)
+   (naive bytes*8/iperf3-traffic-window would give 51.119 Mbit/s - deliberately not used)
 
 4. Inter-switch port counters
    link                        tx_pkts  rx_pkts  diff  tx_bytes    rx_bytes    diff  consistent
-   s1-p3 <-> s2-p1              42542    42542    +0    64295351    64295351      +0  True
-   s2-p2 <-> s3-p3              42545    42545    +0    64295751    64295751      +0  True
+   s1-p3 <-> s2-p1              42545    42545    +0    64296081    64296081      +0  True
+   s2-p2 <-> s3-p3              42551    42551    +0    64297213    64297213      +0  True
 
 5. Bounded pcap on h1
    captured: 25000 packets (limit 25000), 36.43 MiB
-   span: 5.888 s (2026-12-25T16:40:34.722+00:00 -> 2026-12-25T16:40:40.610+00:00)
+   span: 5.888 s (2026-12-27T11:50:18.336+00:00 -> 2026-12-27T11:50:24.224+00:00)
    frame sizes: {'46': 1, '1512': 24999}
    payload sizes: {'4': 1, '1470': 24999} (data 1470 B: 24999; small control: {'4': 1})
    filter matches: 25000 / 25000 packets
 
 6. Cross-layer separation (aggregate vs protocol-specific)
-   aggregate destination-MAC flow delta (s1): 42537 packets / 64294811 bytes
+   aggregate destination-MAC flow delta (s1): 42537 packets / 64294809 bytes
    protocol-specific UDP datagrams (iperf3 receiver): 42522
    aggregate minus UDP: +15 packets (iperf3 TCP control frames share the MAC-level rule)
    pcap UDP data packets: 24999 (capture bounded at 25000 packets)

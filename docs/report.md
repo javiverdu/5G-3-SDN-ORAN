@@ -196,16 +196,16 @@ A1–A10 and B1–B10 pass on the lab host and have recorded evidence.
 
 | Proto | Target (Mbit/s) | Offered (Mbit/s) | Received (Mbit/s) | Jitter (ms) | Loss | Retransmits |
 |---|---:|---:|---:|---:|---:|---:|
-| TCP | 50 | 50.014 | 49.972 | — | — | 0 |
-| TCP | 80 | 79.999 | 79.935 | — | — | 0 |
-| TCP | 100 | 100.020 | 95.400 | — | — | 39 |
-| UDP | 50 | 50.000 | 49.958 | 0.0107 | 0/42522 | — |
-| UDP | 80 | 79.998 | 79.934 | 0.0080 | 0/68030 | — |
-| UDP | 100 | 99.999 | 97.151 | 0.0086 | 1362/85043 (1.6015 %) | — |
+| TCP | 50 | 50.014 | 49.974 | — | — | 0 |
+| TCP | 80 | 80.002 | 79.938 | — | — | 0 |
+| TCP | 100 | 100.026 | 95.378 | — | — | 26 |
+| UDP | 50 | 49.999 | 49.958 | 0.0102 | 0/42522 | — |
+| UDP | 80 | 79.999 | 79.934 | 0.0070 | 0/68030 | — |
+| UDP | 100 | 99.999 | 97.153 | 0.0082 | 1362/85043 (1.6015 %) | — |
 
 Below the 100 Mbit/s cap, delivery is within ~0.1 % of offered with zero
 UDP loss and zero TCP retransmits. At 100 Mbit/s offered, UDP loses 1.60 % and
-TCP retransmits 39 segments, showing the TBF saturation characteristic rather
+TCP retransmits 26 segments, showing the TBF saturation characteristic rather
 than a configuration defect. Evidence: `results/a7-traffic.txt`.
 
 ### 5.2 Cross-layer observability (A8/A9)
@@ -214,13 +214,13 @@ than a configuration defect. Evidence: `results/a7-traffic.txt`.
   1470-byte UDP payload plus one 4-byte iperf3 probe; all frames match the
   selected h1→h4 UDP flow.
 - Flow counter deltas are identical on s1, s2 and s3: +42537 packets,
-  +64294811 bytes after counter stabilisation (0.664 s, 5 polls).
-- Inter-switch ports agree exactly: s1 port 3 TX ↔ s2 port 1 RX (+42542
-  packets), s2 port 2 TX ↔ s3 port 3 RX (+42545 packets) — the small difference
+  +64294809 bytes after counter stabilisation.
+- Inter-switch ports agree exactly: s1 port 3 TX ↔ s2 port 1 RX (+42545
+  packets), s2 port 2 TX ↔ s3 port 3 RX (+42551 packets) — the small difference
   from the flow delta includes TCP control traffic.
-- Observation interval (snapshot midpoints) is 10.963 s versus the 10.068 s
-  iperf3 test duration; using the real interval gives 46.917 Mbit/s flow-level
-  rate, while naive division by the iperf3 duration would give 51.091 Mbit/s
+- Observation interval (snapshot midpoints) is 10.951 s versus the 10.062 s
+  iperf3 test duration; using the real interval gives 46.971 Mbit/s flow-level
+  rate, while naive division by the iperf3 duration would give 51.119 Mbit/s
   and is rejected by the analyser.
 - A9 reproduces all these numbers idempotently from stored files:
   `results/a9-analysis.txt`, `results/a9-metrics.csv`.
@@ -229,8 +229,8 @@ than a configuration defect. Evidence: `results/a7-traffic.txt`.
 
 | Class | Rule priority | Cookie | Rule packets (s1/s2/s3) | Measured end-to-end effect |
 |---|---:|---|---:|---|
-| UDP | 30 | `0x554450` | 10205 / 10205 / 10205 | 20.001 offered → 19.974 Mbit/s, jitter 0.0076 ms, 0/10205 lost |
-| TCP | 20 | `0x544350` | 10422 / 10422 / 10422 | 20.095 sent → 20.067 Mbit/s, 0 retransmits |
+| UDP | 30 | `0x554450` | 10206 / 10206 / 10206 | 20.000 offered → 19.973 Mbit/s, jitter 0.0062 ms, 0/10206 lost |
+| TCP | 20 | `0x544350` | 10432 / 10432 / 10432 | 20.094 sent → 20.067 Mbit/s, 0 retransmits |
 | ICMP | 15 | `0x49434d` | 2 / 2 / 2 | ping loss 0.0 % |
 
 The controller logged classifications consistent with the generator ground

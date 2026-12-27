@@ -1,9 +1,9 @@
 # A8 — packet capture, OpenFlow measurement and cross-layer observability
-# generated: 2026-12-25T18:40:26+02:00
+# generated: 2026-12-27T13:50:14+02:00
 # host: t14g2
 
-[exp] run udp 50 Mbit/s -> /home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN/scenario-a-sdn/experiments/20261225T184026_udp_50mbit
-[exp] udp 50 Mbit/s: offered 50.000 Mbit/s, received 49.959 Mbit/s, jitter 0.010 ms, lost 0/42522 (0.0000 %)
+[exp] run udp 50 Mbit/s -> /home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN/scenario-a-sdn/experiments/20261227T135014_udp_50mbit
+[exp] udp 50 Mbit/s: offered 49.999 Mbit/s, received 49.958 Mbit/s, jitter 0.025 ms, lost 0/42522 (0.0000 %)
 [exp] matrix complete: 1 protocol(s) x 1 rate(s)
 
 ### checks
@@ -24,7 +24,7 @@
 [ok]   h1/h4 MACs unchanged across the experiment
 
 ### flow counter stabilization
-# settle: stable=True waited=0.664 s over 5 poll(s)
+# settle: stable=True waited=0.531 s over 4 poll(s)
 # last poll counts: {'s1': 42539, 's2': 42539, 's3': 42539}
 [ok]   flow counters stabilized across s1/s2/s3 before the after snapshot
 
@@ -32,24 +32,24 @@
 [ok]   s1 learned flow in_port=1 -> output:3 present before traffic
 [ok]   s1 learned flow in_port=1 -> output:3 present after traffic
 [ok]   s1 flow counters non-decreasing
-  s1 in_port=1 -> output:3: +42537 packets, +64294811 bytes
+  s1 in_port=1 -> output:3: +42537 packets, +64294809 bytes
 [ok]   s2 learned flow in_port=1 -> output:2 present before traffic
 [ok]   s2 learned flow in_port=1 -> output:2 present after traffic
 [ok]   s2 flow counters non-decreasing
-  s2 in_port=1 -> output:2: +42537 packets, +64294811 bytes
+  s2 in_port=1 -> output:2: +42537 packets, +64294809 bytes
 [ok]   s3 learned flow in_port=3 -> output:2 present before traffic
 [ok]   s3 learned flow in_port=3 -> output:2 present after traffic
 [ok]   s3 flow counters non-decreasing
-  s3 in_port=3 -> output:2: +42537 packets, +64294811 bytes
+  s3 in_port=3 -> output:2: +42537 packets, +64294809 bytes
 [ok]   identical packet delta on s1/s2/s3
 [ok]   identical byte delta on s1/s2/s3
 
 ### inter-switch port deltas
-  s1 p3 tx +42542 pkts/+64295351 bytes  <->  s2 p1 rx +42542 pkts/+64295351 bytes
+  s1 p3 tx +42545 pkts/+64296081 bytes  <->  s2 p1 rx +42545 pkts/+64296081 bytes
 [ok]   s1 p3 carries the traffic
 [ok]   s1 p3 TX packets agree with s2 p1 RX
 [ok]   s1 p3 TX bytes agree with s2 p1 RX
-  s2 p2 tx +42545 pkts/+64295751 bytes  <->  s3 p3 rx +42545 pkts/+64295751 bytes
+  s2 p2 tx +42551 pkts/+64297213 bytes  <->  s3 p3 rx +42551 pkts/+64297213 bytes
 [ok]   s2 p2 carries the traffic
 [ok]   s2 p2 TX packets agree with s3 p3 RX
 [ok]   s2 p2 TX bytes agree with s3 p3 RX
@@ -64,7 +64,7 @@
 [ok]   pcap destination port is 5201
 [ok]   pcap UDP data payload is 1470 bytes
 # non-data UDP datagrams in the capture: {'4': 1} (iperf3 sends a 4-byte "9876" probe datagram)
-# pcap: 25000 packets, 36.43 MiB, span 5.888 s (2026-12-25T16:40:34.722+00:00 -> 2026-12-25T16:40:40.610+00:00)
+# pcap: 25000 packets, 36.43 MiB, span 5.888 s (2026-12-27T11:50:18.336+00:00 -> 2026-12-27T11:50:24.224+00:00)
 # frame sizes: {'46': 1, '1512': 24999}
 # payload sizes: {'4': 1, '1470': 24999}
 [ok]   pcap spans a positive time window
@@ -81,9 +81,9 @@
 [ok]   after snapshots follow the traffic
 [ok]   capture is stopped before the after snapshots
 [ok]   observation interval is positive
-# observation interval (snapshot midpoints): 10.963 s
-# iperf3 test duration: 10.068 s
-# timeline: before_end=2026-12-25T16:40:34.485+00:00 traffic_start=2026-12-25T16:40:34.689+00:00 traffic_end=2026-12-25T16:40:44.756+00:00 after_start=2026-12-25T16:40:45.420+00:00
+# observation interval (snapshot midpoints): 10.951 s
+# iperf3 test duration: 10.062 s
+# timeline: before_end=2026-12-27T11:50:18.003+00:00 traffic_start=2026-12-27T11:50:18.309+00:00 traffic_end=2026-12-27T11:50:28.371+00:00 after_start=2026-12-27T11:50:28.902+00:00
 
 ### verdict
 A8 PASS

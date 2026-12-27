@@ -1,20 +1,20 @@
 # A7 — controlled traffic characterisation (TCP/UDP 50/80/100 Mbit/s)
-# generated: 2026-12-25T18:20:22+02:00
+# generated: 2026-12-27T13:48:41+02:00
 # host: t14g2
 
-[a7] run tcp 50 Mbit/s -> /home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN/scenario-a-sdn/experiments/20261225T182022_tcp_50mbit
-[a7] tcp 50 Mbit/s: sent 50.014 Mbit/s, received 49.972 Mbit/s, retransmits 0
-[a7] run tcp 80 Mbit/s -> /home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN/scenario-a-sdn/experiments/20261225T182041_tcp_80mbit
-[a7] tcp 80 Mbit/s: sent 79.999 Mbit/s, received 79.935 Mbit/s, retransmits 0
-[a7] run tcp 100 Mbit/s -> /home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN/scenario-a-sdn/experiments/20261225T182056_tcp_100mbit
-[a7] tcp 100 Mbit/s: sent 100.020 Mbit/s, received 95.400 Mbit/s, retransmits 39
-[a7] run udp 50 Mbit/s -> /home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN/scenario-a-sdn/experiments/20261225T182111_udp_50mbit
-[a7] udp 50 Mbit/s: offered 50.000 Mbit/s, received 49.958 Mbit/s, jitter 0.011 ms, lost 0/42522 (0.0000 %)
-[a7] run udp 80 Mbit/s -> /home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN/scenario-a-sdn/experiments/20261225T182126_udp_80mbit
-[a7] udp 80 Mbit/s: offered 79.998 Mbit/s, received 79.934 Mbit/s, jitter 0.008 ms, lost 0/68030 (0.0000 %)
-[a7] run udp 100 Mbit/s -> /home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN/scenario-a-sdn/experiments/20261225T182141_udp_100mbit
-[a7] udp 100 Mbit/s: offered 99.999 Mbit/s, received 97.151 Mbit/s, jitter 0.009 ms, lost 1362/85043 (1.6015 %)
-[a7] matrix complete: 2 protocol(s) x 3 rate(s)
+[exp] run tcp 50 Mbit/s -> /home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN/scenario-a-sdn/experiments/20261227T134841_tcp_50mbit
+[exp] tcp 50 Mbit/s: sent 50.014 Mbit/s, received 49.974 Mbit/s, retransmits 0
+[exp] run tcp 80 Mbit/s -> /home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN/scenario-a-sdn/experiments/20261227T134858_tcp_80mbit
+[exp] tcp 80 Mbit/s: sent 80.002 Mbit/s, received 79.938 Mbit/s, retransmits 0
+[exp] run tcp 100 Mbit/s -> /home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN/scenario-a-sdn/experiments/20261227T134913_tcp_100mbit
+[exp] tcp 100 Mbit/s: sent 100.026 Mbit/s, received 95.378 Mbit/s, retransmits 26
+[exp] run udp 50 Mbit/s -> /home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN/scenario-a-sdn/experiments/20261227T134929_udp_50mbit
+[exp] udp 50 Mbit/s: offered 49.999 Mbit/s, received 49.958 Mbit/s, jitter 0.010 ms, lost 0/42517 (0.0000 %)
+[exp] run udp 80 Mbit/s -> /home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN/scenario-a-sdn/experiments/20261227T134944_udp_80mbit
+[exp] udp 80 Mbit/s: offered 79.999 Mbit/s, received 79.934 Mbit/s, jitter 0.007 ms, lost 0/68033 (0.0000 %)
+[exp] run udp 100 Mbit/s -> /home/x0riso/Documentos/VSCODE/5G-3-SDN-ORAN/scenario-a-sdn/experiments/20261227T134959_udp_100mbit
+[exp] udp 100 Mbit/s: offered 99.999 Mbit/s, received 97.153 Mbit/s, jitter 0.008 ms, lost 1362/85043 (1.6015 %)
+[exp] matrix complete: 2 protocol(s) x 3 rate(s)
 
 ### checks
 ### experiment matrix
@@ -31,7 +31,7 @@ proto target   offered  received jitter_ms   lost_pkts    lost_pct retransmits
 [ok]   tcp 50 Mbit/s record is complete and self-consistent
 [ok]   tcp 50 Mbit/s iperf3 client exited 0
 [ok]   tcp 50 Mbit/s learning ping 0 % loss
-tcp       50    50.014    49.972         -           -           -           0
+tcp       50    50.014    49.974         -           -           -           0
 [ok]   tcp 50 Mbit/s offered rate within 5 % of target
 [ok]   tcp 50 Mbit/s records retransmits
 [ok]   tcp 50 Mbit/s delivered throughput recorded
@@ -39,7 +39,7 @@ tcp       50    50.014    49.972         -           -           -           0
 [ok]   tcp 80 Mbit/s record is complete and self-consistent
 [ok]   tcp 80 Mbit/s iperf3 client exited 0
 [ok]   tcp 80 Mbit/s learning ping 0 % loss
-tcp       80    79.999    79.935         -           -           -           0
+tcp       80    80.002    79.938         -           -           -           0
 [ok]   tcp 80 Mbit/s offered rate within 5 % of target
 [ok]   tcp 80 Mbit/s records retransmits
 [ok]   tcp 80 Mbit/s delivered throughput recorded
@@ -47,7 +47,7 @@ tcp       80    79.999    79.935         -           -           -           0
 [ok]   tcp 100 Mbit/s record is complete and self-consistent
 [ok]   tcp 100 Mbit/s iperf3 client exited 0
 [ok]   tcp 100 Mbit/s learning ping 0 % loss
-tcp      100   100.020    95.400         -           -           -          39
+tcp      100   100.026    95.378         -           -           -          26
 [ok]   tcp 100 Mbit/s offered rate within 5 % of target
 [ok]   tcp 100 Mbit/s records retransmits
 [ok]   tcp 100 Mbit/s delivered throughput recorded
@@ -55,21 +55,21 @@ tcp      100   100.020    95.400         -           -           -          39
 [ok]   udp 50 Mbit/s record is complete and self-consistent
 [ok]   udp 50 Mbit/s iperf3 client exited 0
 [ok]   udp 50 Mbit/s learning ping 0 % loss
-udp       50    50.000    49.958    0.0107           0       0.000           -
+udp       50    49.999    49.958    0.0102           0       0.000           -
 [ok]   udp 50 Mbit/s offered rate within 5 % of target
 [ok]   udp 50 Mbit/s records jitter and loss
 [ok]   udp 50 Mbit/s: ~49.7 received and zero loss
 [ok]   udp 80 Mbit/s record is complete and self-consistent
 [ok]   udp 80 Mbit/s iperf3 client exited 0
 [ok]   udp 80 Mbit/s learning ping 0 % loss
-udp       80    79.998    79.934    0.0080           0       0.000           -
+udp       80    79.999    79.934    0.0070           0       0.000           -
 [ok]   udp 80 Mbit/s offered rate within 5 % of target
 [ok]   udp 80 Mbit/s records jitter and loss
 [ok]   udp 80 Mbit/s: ~79 received and zero loss
 [ok]   udp 100 Mbit/s record is complete and self-consistent
 [ok]   udp 100 Mbit/s iperf3 client exited 0
 [ok]   udp 100 Mbit/s learning ping 0 % loss
-udp      100    99.999    97.151    0.0086        1362       1.601           -
+udp      100    99.999    97.153    0.0082        1362       1.601           -
 [ok]   udp 100 Mbit/s offered rate within 5 % of target
 [ok]   udp 100 Mbit/s records jitter and loss
 [ok]   udp 100 Mbit/s: saturation evidenced (loss or lower delivery)

@@ -276,14 +276,15 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
 - [x] **C3** `docs/verification.md` complete evidence index (every phase).
 - [x] **C4** Defence material (script, demo plan, captures) kept **outside** the
       repository and gitignored (`../5G-3-SDN-ORAN-defensa/GUION-DEFENSA.md`).
-- [ ] **C5** Final acceptance run from a clean checkout on the lab host.
-      *Partial:* clean clone at `cca191b` built xApps from the pinned source,
-      brought up the core and RAN from scratch, and passed **B1–B10**
+- [x] **C5** Final acceptance run from a clean checkout on the lab host.
+      *Done:* clean clone at `cca191b` built xApps from pinned source, brought
+      up core and RAN from scratch and passed **B1–B10**
       (`results/c5-acceptance.txt`,
       `results/c5-acceptance-b10-integrated.txt`,
-      `results/c5-acceptance-b10-summary.json`). Scenario A privileged
-      Mininet/OVS gates need interactive `sudo` and remain for the user; A4 in
-      the clone did not bind 6633 in that attempt (controller removed).
+      `results/c5-acceptance-b10-summary.json`). After kernel 7.3.9 reboot the
+      Scenario A gates were rerun by the user on 2026-12-27: A3, A5–A10 all
+      PASS; A4 re-verified PASS after the `ss` fallback fix; A1/A2 remain
+      recorded PASS.
 
 ---
 
