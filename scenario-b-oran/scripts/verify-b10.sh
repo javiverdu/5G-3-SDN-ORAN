@@ -366,8 +366,12 @@ for rd_name in run_dirs:
         counts = collections.Counter(r["state"] for r in rows)
         if match_rule == "exact":
             matched = sum(1 for r in rows if r["state"] == expected)
-        else:
+        elif match_rule == "elevated_or_high":
             matched = sum(1 for r in rows if r["state"] in ("ELEVATED", "HIGH_LOAD"))
+        elif match_rule == "non_high":
+            matched = sum(1 for r in rows if r["state"] in ("IDLE", "NORMAL"))
+        else:
+            raise RuntimeError(f"unknown match rule {match_rule}")
         class_rows.append({
             "run_id": rd_name, "direction": direction, "repetition": rep,
             "segment": seg, "expected": expected, "rows": len(rows),

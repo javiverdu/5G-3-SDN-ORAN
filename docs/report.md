@@ -296,7 +296,7 @@ current rule.
 
 ### 5.6 Integrated evaluation (B10)
 
-Six runs (3 DL + 3 UL repetitions, base id `20261226T135308Z_b10`), 48–50
+Six runs (3 DL + 3 UL repetitions, base id `20261227T154059Z_b10`), 48–52
 aligned KPM/Edge-AI/RM rows per run, over baseline idle → low 5 → normal 12 →
 high 18 → decrease 5 Mbps → idle; all phases achieved ≥50 % of offered traffic
 (5/12/18 Mbps). Per-run records are under `results/b10/<run_id>/`.
@@ -305,20 +305,22 @@ high 18 → decrease 5 Mbps → idle; all phases achieved ≥50 % of offered tra
 
 | Segment / expected | Matched / rows | Accuracy |
 |---|---:|---:|
-| Baseline IDLE | 42 / 42 | 1.000 |
+| Baseline IDLE | 44 / 44 | 1.000 |
 | Low + decrease NORMAL | 36 / 36 | 1.000 |
-| Normal 12 Mbps elevated-or-high | 19 / 19 | 1.000 |
-| High 18 Mbps HIGH_LOAD | 26 / 26 | 1.000 |
+| Normal 12 Mbps elevated-or-high | 20 / 20 | 1.000 |
+| High 18 Mbps HIGH_LOAD | 24 / 25 | 0.960 |
 | Recovery tail non-high | 24 / 24 | 1.000 |
-| Graded within-one-level | 123 / 123 | 1.000 |
+| Graded within-one-level | 125 / 125 | 1.000 |
 
-Confusion for the 12 Mbps phase splits between ELEVATED (10) and HIGH_LOAD
-(9), reflecting that DL 12 Mbps sits near the observed cell capacity (~12.8
+Confusion for the 12 Mbps phase splits between ELEVATED (12) and HIGH_LOAD
+(8), reflecting that DL 12 Mbps sits near the observed cell capacity (~12.8
 Mbps at 40 % PRB) with growing queue delay; the evaluation treats either as
-"elevated-or-high" and documents the boundary.
+"elevated-or-high" and documents the boundary. In the 18 Mbps phase one of 25
+steady-window samples was ELEVATED instead of HIGH_LOAD (adjacent level), so
+within-one-level stays 1.000.
 
-**Decision consistency:** 6/6 runs selected actions; total `NOTIFY_OPERATOR` 6
-and `APP_RATE_REDUCTION` 9; stability window (3) and cooldown (8 s) were
+**Decision consistency:** 6/6 runs selected actions; total `NOTIFY_OPERATOR` 8
+and `APP_RATE_REDUCTION` 7; stability window (3) and cooldown (8 s) were
 respected; every selected action matches its deterministic state mapping
 (ELEVATED → NOTIFY_OPERATOR, HIGH_LOAD → APP_RATE_REDUCTION); all records
 remain `DRY_RUN` with `control_request_sent=false`.
@@ -327,21 +329,23 @@ remain `DRY_RUN` with `control_request_sent=false`.
 
 | Direction | Phase | Achieved offered (Mbit/s) | KPM throughput (kbps) | Max PRB (%) | Max DL RLC delay (0.1 ms) |
 |---|---|---:|---:|---:|---:|
-| DL | low 5 | 5.00 | 4448.5 | 17 | 10.2 |
-| DL | normal 12 | 12.00 | 10871.6 | 40 | 1759.3 |
-| DL | high 18 | 18.00 | 11312.4 | 40 | 16021.2 |
-| DL | decrease 5 | 5.00 | 4652.7 | 17 | 11.5 |
-| UL | low 5 | 4.97 | 4508.5 (UL) | 15 (UL) | 12.7 |
-| UL | normal 12 | 11.92 | 11284.6 (UL) | 36 (UL) | 16.0 |
-| UL | high 18 | 17.88 | 17534.3 (UL) | 51 (UL) | 12.8 |
-| UL | decrease 5 | 4.97 | 5210.0 (UL) | 15 (UL) | 12.9 |
+| DL | low 5 | 5.00 | 4319.5 | 17 | 10.0 |
+| DL | normal 12 | 12.00 | 10654.4 | 40 | 1530.7 |
+| DL | high 18 | 18.00 | 11205.5 | 40 | 16051.0 |
+| DL | decrease 5 | 5.00 | 4520.1 | 17 | 15307.2 |
+| UL | low 5 | 4.96 | 4222.8 (UL) | 15 (UL) | 12.7 |
+| UL | normal 12 | 11.93 | 10829.0 (UL) | 36 (UL) | 13.6 |
+| UL | high 18 | 17.87 | 16662.2 (UL) | 51 (UL) | 16.1 |
+| UL | decrease 5 | 4.97 | 4912.7 (UL) | 15 (UL) | 17.5 |
 
 The high phase shows higher RAN load than low in both directions (DL
-throughput 4448.5 → 11312.4 kbps and PRB 17 → 40 %; UL 4508.5 → 17534.3 kbps
+throughput 4319.5 → 11205.5 kbps and PRB 17 → 40 %; UL 4222.8 → 16662.2 kbps
 and PRB 15 → 51 %). DL delay explodes at high offered load because the cell
-saturates and the RLC queue grows. Because RM is `DRY_RUN` observe-only, no
-control action was executed and **no throughput/latency improvement is
-claimed**. Aggregates: `results/b10-integrated.txt`,
+saturates and the RLC queue grows; the residual queued data also explains the
+high max delay observed at the start of the DL decrease window (15307.2 in
+0.1 ms units) while throughput/PRB already dropped. Because RM is `DRY_RUN`
+observe-only, no control action was executed and **no throughput/latency
+improvement is claimed**. Aggregates: `results/b10-integrated.txt`,
 `results/b10-summary.json`, `results/b10-classification.csv`,
 `results/b10-radio.csv`.
 

@@ -1,13 +1,13 @@
 {
-  "run_id": "20261226T135308Z_b10_dl_r2",
+  "run_id": "20261227T154059Z_b10_dl_r3",
   "phase": "B10",
   "direction": "DL",
-  "repetition": 2,
+  "repetition": 3,
   "edge_model_version": "rules-v1",
   "policy_version": "rm-rules-v1",
   "mode": "DRY_RUN",
   "ue_context": {
-    "ue_ip": "10.45.0.6"
+    "ue_ip": "10.45.0.2"
   },
   "traffic_phases": [
     {
@@ -15,8 +15,8 @@
       "direction": "DL",
       "offered_mbps": 5.0,
       "duration_s": 8.0,
-      "start_unix_ms": 1798293284880,
-      "end_unix_ms": 1798293293220,
+      "start_unix_ms": 1798386214385,
+      "end_unix_ms": 1798386222709,
       "achieved_mbps": 5.0
     },
     {
@@ -24,8 +24,8 @@
       "direction": "DL",
       "offered_mbps": 12.0,
       "duration_s": 8.0,
-      "start_unix_ms": 1798293294243,
-      "end_unix_ms": 1798293302778,
+      "start_unix_ms": 1798386223733,
+      "end_unix_ms": 1798386232266,
       "achieved_mbps": 12.0
     },
     {
@@ -33,8 +33,8 @@
       "direction": "DL",
       "offered_mbps": 18.0,
       "duration_s": 8.0,
-      "start_unix_ms": 1798293303803,
-      "end_unix_ms": 1798293314111,
+      "start_unix_ms": 1798386233296,
+      "end_unix_ms": 1798386243622,
       "achieved_mbps": 18.0
     },
     {
@@ -42,8 +42,8 @@
       "direction": "DL",
       "offered_mbps": 5.0,
       "duration_s": 8.0,
-      "start_unix_ms": 1798293315135,
-      "end_unix_ms": 1798293323464,
+      "start_unix_ms": 1798386244645,
+      "end_unix_ms": 1798386252985,
       "achieved_mbps": 5.0
     }
   ],

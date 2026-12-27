@@ -1,38 +1,38 @@
 {
-  "base_id": "20261226T135308Z_b10",
+  "base_id": "20261227T154059Z_b10",
   "runs": [
     {
-      "run_id": "20261226T135308Z_b10_dl_r1",
+      "run_id": "20261227T154059Z_b10_dl_r1",
       "direction": "DL",
       "repetition": 1,
-      "rows": 50
+      "rows": 52
     },
     {
-      "run_id": "20261226T135308Z_b10_dl_r2",
+      "run_id": "20261227T154059Z_b10_dl_r2",
       "direction": "DL",
       "repetition": 2,
       "rows": 50
     },
     {
-      "run_id": "20261226T135308Z_b10_dl_r3",
+      "run_id": "20261227T154059Z_b10_dl_r3",
       "direction": "DL",
       "repetition": 3,
       "rows": 50
     },
     {
-      "run_id": "20261226T135308Z_b10_ul_r1",
+      "run_id": "20261227T154059Z_b10_ul_r1",
       "direction": "UL",
       "repetition": 1,
       "rows": 48
     },
     {
-      "run_id": "20261226T135308Z_b10_ul_r2",
+      "run_id": "20261227T154059Z_b10_ul_r2",
       "direction": "UL",
       "repetition": 2,
       "rows": 48
     },
     {
-      "run_id": "20261226T135308Z_b10_ul_r3",
+      "run_id": "20261227T154059Z_b10_ul_r3",
       "direction": "UL",
       "repetition": 3,
       "rows": 48
@@ -41,8 +41,8 @@
   "classification": {
     "metrics": {
       "IDLE": {
-        "samples": 42,
-        "matched": 42,
+        "samples": 44,
+        "matched": 44,
         "accuracy": 1.0
       },
       "NORMAL": {
@@ -51,14 +51,14 @@
         "accuracy": 1.0
       },
       "ELEVATED_OR_HIGH": {
-        "samples": 19,
-        "matched": 19,
+        "samples": 20,
+        "matched": 20,
         "accuracy": 1.0
       },
       "HIGH_LOAD": {
-        "samples": 26,
-        "matched": 26,
-        "accuracy": 1.0
+        "samples": 25,
+        "matched": 24,
+        "accuracy": 0.96
       },
       "NON_HIGH": {
         "samples": 24,
@@ -67,63 +67,64 @@
       }
     },
     "within_one_level_accuracy": 1.0,
-    "graded_samples": 123,
+    "graded_samples": 125,
     "confusion": {
-      "ELEVATED_OR_HIGH->ELEVATED": 10,
-      "ELEVATED_OR_HIGH->HIGH_LOAD": 9,
-      "HIGH_LOAD->HIGH_LOAD": 26,
-      "IDLE->IDLE": 42,
-      "NON_HIGH->IDLE": 10,
-      "NON_HIGH->NORMAL": 14,
+      "ELEVATED_OR_HIGH->ELEVATED": 12,
+      "ELEVATED_OR_HIGH->HIGH_LOAD": 8,
+      "HIGH_LOAD->ELEVATED": 1,
+      "HIGH_LOAD->HIGH_LOAD": 24,
+      "IDLE->IDLE": 44,
+      "NON_HIGH->IDLE": 6,
+      "NON_HIGH->NORMAL": 18,
       "NORMAL->NORMAL": 36
     }
   },
   "decisions": {
     "runs_with_action": 6,
     "selected_counts": {
-      "NOTIFY_OPERATOR": 6,
-      "APP_RATE_REDUCTION": 9
+      "NOTIFY_OPERATOR": 8,
+      "APP_RATE_REDUCTION": 7
     },
     "rejected_reason_prefixes": {
-      "normal_or_idle_load": 178,
+      "normal_or_idle_load": 177,
       "stability_not_met": 12,
-      "sustained_elevated_load": 6,
-      "cooldown_active": 89,
-      "sustained_high_load": 9
+      "sustained_elevated_load": 8,
+      "cooldown_active": 92,
+      "sustained_high_load": 7
     },
     "dry_run_only": true,
     "control_request_sent": false,
     "actions_by_run": {
-      "20261226T135308Z_b10_dl_r1": [
+      "20261227T154059Z_b10_dl_r1": [
         {
-          "seq": 21,
-          "source_timestamp_unix_ms": 1798293241182,
+          "seq": 23,
+          "source_timestamp_unix_ms": 1798386115412,
           "state": "ELEVATED",
           "action": "NOTIFY_OPERATOR",
           "parameters": "message=sustained_elevated_ran_load",
           "target": "operator:edge-console"
         },
         {
-          "seq": 29,
-          "source_timestamp_unix_ms": 1798293249725,
+          "seq": 31,
+          "source_timestamp_unix_ms": 1798386123941,
           "state": "HIGH_LOAD",
           "action": "APP_RATE_REDUCTION",
-          "parameters": "cap_mbps=4.8;observed_thp_kbps=9547.8;basis=50pct_of_recent_moving_average",
-          "target": "application:ue-data-flow@10.45.0.6"
+          "parameters": "cap_mbps=4.8;observed_thp_kbps=9546.9;basis=50pct_of_recent_moving_average",
+          "target": "application:ue-data-flow@10.45.0.2"
         },
         {
-          "seq": 37,
-          "source_timestamp_unix_ms": 1798293258263,
+          "seq": 39,
+          "source_timestamp_unix_ms": 1798386132476,
           "state": "HIGH_LOAD",
           "action": "APP_RATE_REDUCTION",
-          "parameters": "cap_mbps=4.4;observed_thp_kbps=8711.0;basis=50pct_of_recent_moving_average",
-          "target": "application:ue-data-flow@10.45.0.6"
+          "parameters": "cap_mbps=4.2;observed_thp_kbps=8341.3;basis=50pct_of_recent_moving_average",
+          "target": "application:ue-data-flow@10.45.0.2"
         }
       ],
-      "20261226T135308Z_b10_dl_r2": [
+      "20261227T154059Z_b10_dl_r2": [
         {
           "seq": 21,
-          "source_timestamp_unix_ms": 1798293298761,
+          "source_timestamp_unix_ms": 1798386171940,
           "state": "ELEVATED",
           "action": "NOTIFY_OPERATOR",
           "parameters": "message=sustained_elevated_ran_load",
@@ -131,51 +132,25 @@
         },
         {
           "seq": 29,
-          "source_timestamp_unix_ms": 1798293307295,
-          "state": "HIGH_LOAD",
-          "action": "APP_RATE_REDUCTION",
-          "parameters": "cap_mbps=4.8;observed_thp_kbps=9548.3;basis=50pct_of_recent_moving_average",
-          "target": "application:ue-data-flow@10.45.0.6"
-        },
-        {
-          "seq": 37,
-          "source_timestamp_unix_ms": 1798293315831,
-          "state": "HIGH_LOAD",
-          "action": "APP_RATE_REDUCTION",
-          "parameters": "cap_mbps=4.4;observed_thp_kbps=8704.3;basis=50pct_of_recent_moving_average",
-          "target": "application:ue-data-flow@10.45.0.6"
-        }
-      ],
-      "20261226T135308Z_b10_dl_r3": [
-        {
-          "seq": 21,
-          "source_timestamp_unix_ms": 1798293356331,
-          "state": "ELEVATED",
-          "action": "NOTIFY_OPERATOR",
-          "parameters": "message=sustained_elevated_ran_load",
-          "target": "operator:edge-console"
-        },
-        {
-          "seq": 29,
-          "source_timestamp_unix_ms": 1798293364860,
+          "source_timestamp_unix_ms": 1798386180468,
           "state": "HIGH_LOAD",
           "action": "APP_RATE_REDUCTION",
           "parameters": "cap_mbps=4.8;observed_thp_kbps=9547.9;basis=50pct_of_recent_moving_average",
-          "target": "application:ue-data-flow@10.45.0.6"
+          "target": "application:ue-data-flow@10.45.0.2"
         },
         {
           "seq": 37,
-          "source_timestamp_unix_ms": 1798293373404,
+          "source_timestamp_unix_ms": 1798386188996,
           "state": "HIGH_LOAD",
           "action": "APP_RATE_REDUCTION",
-          "parameters": "cap_mbps=4.0;observed_thp_kbps=8021.3;basis=50pct_of_recent_moving_average",
-          "target": "application:ue-data-flow@10.45.0.6"
+          "parameters": "cap_mbps=4.5;observed_thp_kbps=9026.6;basis=50pct_of_recent_moving_average",
+          "target": "application:ue-data-flow@10.45.0.2"
         }
       ],
-      "20261226T135308Z_b10_ul_r1": [
+      "20261227T154059Z_b10_dl_r3": [
         {
           "seq": 22,
-          "source_timestamp_unix_ms": 1798293413993,
+          "source_timestamp_unix_ms": 1798386229524,
           "state": "ELEVATED",
           "action": "NOTIFY_OPERATOR",
           "parameters": "message=sustained_elevated_ran_load",
@@ -183,17 +158,25 @@
         },
         {
           "seq": 30,
-          "source_timestamp_unix_ms": 1798293422563,
+          "source_timestamp_unix_ms": 1798386238060,
           "state": "HIGH_LOAD",
           "action": "APP_RATE_REDUCTION",
-          "parameters": "cap_mbps=8.1;observed_thp_kbps=16171.3;basis=50pct_of_recent_moving_average",
-          "target": "application:ue-data-flow@10.45.0.6"
+          "parameters": "cap_mbps=4.8;observed_thp_kbps=9548.4;basis=50pct_of_recent_moving_average",
+          "target": "application:ue-data-flow@10.45.0.2"
+        },
+        {
+          "seq": 38,
+          "source_timestamp_unix_ms": 1798386246604,
+          "state": "HIGH_LOAD",
+          "action": "APP_RATE_REDUCTION",
+          "parameters": "cap_mbps=3.7;observed_thp_kbps=7491.1;basis=50pct_of_recent_moving_average",
+          "target": "application:ue-data-flow@10.45.0.2"
         }
       ],
-      "20261226T135308Z_b10_ul_r2": [
+      "20261227T154059Z_b10_ul_r1": [
         {
           "seq": 22,
-          "source_timestamp_unix_ms": 1798293468455,
+          "source_timestamp_unix_ms": 1798386286084,
           "state": "ELEVATED",
           "action": "NOTIFY_OPERATOR",
           "parameters": "message=sustained_elevated_ran_load",
@@ -201,17 +184,17 @@
         },
         {
           "seq": 30,
-          "source_timestamp_unix_ms": 1798293477023,
-          "state": "HIGH_LOAD",
-          "action": "APP_RATE_REDUCTION",
-          "parameters": "cap_mbps=8.3;observed_thp_kbps=16675.0;basis=50pct_of_recent_moving_average",
-          "target": "application:ue-data-flow@10.45.0.6"
+          "source_timestamp_unix_ms": 1798386294637,
+          "state": "ELEVATED",
+          "action": "NOTIFY_OPERATOR",
+          "parameters": "message=sustained_elevated_ran_load",
+          "target": "operator:edge-console"
         }
       ],
-      "20261226T135308Z_b10_ul_r3": [
+      "20261227T154059Z_b10_ul_r2": [
         {
           "seq": 22,
-          "source_timestamp_unix_ms": 1798293522908,
+          "source_timestamp_unix_ms": 1798386340588,
           "state": "ELEVATED",
           "action": "NOTIFY_OPERATOR",
           "parameters": "message=sustained_elevated_ran_load",
@@ -219,11 +202,29 @@
         },
         {
           "seq": 30,
-          "source_timestamp_unix_ms": 1798293531472,
+          "source_timestamp_unix_ms": 1798386349140,
+          "state": "ELEVATED",
+          "action": "NOTIFY_OPERATOR",
+          "parameters": "message=sustained_elevated_ran_load",
+          "target": "operator:edge-console"
+        }
+      ],
+      "20261227T154059Z_b10_ul_r3": [
+        {
+          "seq": 22,
+          "source_timestamp_unix_ms": 1798386395068,
+          "state": "ELEVATED",
+          "action": "NOTIFY_OPERATOR",
+          "parameters": "message=sustained_elevated_ran_load",
+          "target": "operator:edge-console"
+        },
+        {
+          "seq": 30,
+          "source_timestamp_unix_ms": 1798386403620,
           "state": "HIGH_LOAD",
           "action": "APP_RATE_REDUCTION",
-          "parameters": "cap_mbps=8.1;observed_thp_kbps=16129.6;basis=50pct_of_recent_moving_average",
-          "target": "application:ue-data-flow@10.45.0.6"
+          "parameters": "cap_mbps=7.8;observed_thp_kbps=15613.1;basis=50pct_of_recent_moving_average",
+          "target": "application:ue-data-flow@10.45.0.2"
         }
       ]
     }
@@ -234,50 +235,50 @@
         "reps": 3,
         "offered_mbps_mean": 5.0,
         "achieved_mbps_mean": 5.0,
-        "kpm_dl_thp_mean_kbps": 4448.5,
+        "kpm_dl_thp_mean_kbps": 4319.47,
         "kpm_ul_thp_mean_kbps": 1.43,
         "kpm_dl_prb_max_pct": 17.0,
         "kpm_ul_prb_max_pct": 0.0,
-        "kpm_rlc_delay_max_01ms": 10.2
+        "kpm_rlc_delay_max_01ms": 10.0
       },
       "normal": {
         "reps": 3,
         "offered_mbps_mean": 12.0,
         "achieved_mbps_mean": 12.0,
-        "kpm_dl_thp_mean_kbps": 10871.63,
-        "kpm_ul_thp_mean_kbps": 2.1,
+        "kpm_dl_thp_mean_kbps": 10654.4,
+        "kpm_ul_thp_mean_kbps": 2.3,
         "kpm_dl_prb_max_pct": 40.0,
         "kpm_ul_prb_max_pct": 0.0,
-        "kpm_rlc_delay_max_01ms": 1759.3
+        "kpm_rlc_delay_max_01ms": 1530.7
       },
       "high": {
         "reps": 3,
         "offered_mbps_mean": 18.0,
         "achieved_mbps_mean": 18.0,
-        "kpm_dl_thp_mean_kbps": 11312.43,
+        "kpm_dl_thp_mean_kbps": 11205.47,
         "kpm_ul_thp_mean_kbps": 1.9,
         "kpm_dl_prb_max_pct": 40.0,
         "kpm_ul_prb_max_pct": 0.0,
-        "kpm_rlc_delay_max_01ms": 16021.2
+        "kpm_rlc_delay_max_01ms": 16051.0
       },
       "decrease": {
         "reps": 3,
         "offered_mbps_mean": 5.0,
         "achieved_mbps_mean": 5.0,
-        "kpm_dl_thp_mean_kbps": 4652.7,
-        "kpm_ul_thp_mean_kbps": 1.8,
+        "kpm_dl_thp_mean_kbps": 4520.13,
+        "kpm_ul_thp_mean_kbps": 2.17,
         "kpm_dl_prb_max_pct": 17.0,
         "kpm_ul_prb_max_pct": 0.0,
-        "kpm_rlc_delay_max_01ms": 11.5
+        "kpm_rlc_delay_max_01ms": 15307.2
       }
     },
     "UL": {
       "low": {
         "reps": 3,
         "offered_mbps_mean": 5.0,
-        "achieved_mbps_mean": 4.97,
+        "achieved_mbps_mean": 4.96,
         "kpm_dl_thp_mean_kbps": 0.4,
-        "kpm_ul_thp_mean_kbps": 4508.53,
+        "kpm_ul_thp_mean_kbps": 4222.77,
         "kpm_dl_prb_max_pct": 0.0,
         "kpm_ul_prb_max_pct": 15.0,
         "kpm_rlc_delay_max_01ms": 12.7
@@ -285,32 +286,32 @@
       "normal": {
         "reps": 3,
         "offered_mbps_mean": 12.0,
-        "achieved_mbps_mean": 11.92,
-        "kpm_dl_thp_mean_kbps": 0.67,
-        "kpm_ul_thp_mean_kbps": 11284.57,
+        "achieved_mbps_mean": 11.93,
+        "kpm_dl_thp_mean_kbps": 1.0,
+        "kpm_ul_thp_mean_kbps": 10829.03,
         "kpm_dl_prb_max_pct": 0.0,
         "kpm_ul_prb_max_pct": 36.0,
-        "kpm_rlc_delay_max_01ms": 16.0
+        "kpm_rlc_delay_max_01ms": 13.6
       },
       "high": {
         "reps": 3,
         "offered_mbps_mean": 18.0,
-        "achieved_mbps_mean": 17.88,
-        "kpm_dl_thp_mean_kbps": 0.43,
-        "kpm_ul_thp_mean_kbps": 17534.3,
+        "achieved_mbps_mean": 17.87,
+        "kpm_dl_thp_mean_kbps": 0.83,
+        "kpm_ul_thp_mean_kbps": 16662.23,
         "kpm_dl_prb_max_pct": 0.0,
         "kpm_ul_prb_max_pct": 51.0,
-        "kpm_rlc_delay_max_01ms": 12.8
+        "kpm_rlc_delay_max_01ms": 16.1
       },
       "decrease": {
         "reps": 3,
         "offered_mbps_mean": 5.0,
         "achieved_mbps_mean": 4.97,
-        "kpm_dl_thp_mean_kbps": 1.0,
-        "kpm_ul_thp_mean_kbps": 5210.03,
+        "kpm_dl_thp_mean_kbps": 0.7,
+        "kpm_ul_thp_mean_kbps": 4912.73,
         "kpm_dl_prb_max_pct": 0.0,
         "kpm_ul_prb_max_pct": 15.0,
-        "kpm_rlc_delay_max_01ms": 12.9
+        "kpm_rlc_delay_max_01ms": 17.5
       }
     }
   },

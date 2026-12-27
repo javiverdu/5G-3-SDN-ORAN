@@ -250,18 +250,19 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
       evaluate classification and decision consistency separately from radio
       performance; document single-UE limitations.
       *Done:* `results/b10-integrated.txt` (B10 PASS): 6 runs (3 DL + 3 UL
-      repetitions, base id `20261226T135308Z_b10`) of 48–50 aligned rows each
+      repetitions, base id `20261227T154059Z_b10`) of 48–52 aligned rows each
       over baseline idle → low 5 → normal 12 → high 18 → decrease 5 Mbps →
       idle; every phase has KPM rows and ≥50 % offered traffic achieved.
-      Classification (steady windows): baseline IDLE 42/42; low+decrease
-      NORMAL 36/36; normal 12 Mbps elevated-or-high 19/19; high HIGH_LOAD
-      26/26; recovery non-high 24/24; graded within-one-level 123/123.
-      RM: 6/6 runs selected actions in DRY_RUN (`NOTIFY_OPERATOR` 6,
-      `APP_RATE_REDUCTION` 9), cooldown 8 s and stability 3 respected;
-      rejections stability 12 / cooldown 89; every record
+      Classification (steady windows): baseline IDLE 44/44; low+decrease
+      NORMAL 36/36; normal 12 Mbps elevated-or-high 20/20; high HIGH_LOAD
+      24/25 (one ELEVATED; accuracy 0.96); recovery non-high 24/24; graded
+      within-one-level 125/125.
+      RM: 6/6 runs selected actions in DRY_RUN (`NOTIFY_OPERATOR` 8,
+      `APP_RATE_REDUCTION` 7), cooldown 8 s and stability 3 respected;
+      rejections stability 12 / cooldown 92; every record
       `control_request_sent=false`. Radio (mean across 3 reps, KPM): DL low
-      4448.5 kbps/17 % PRB → high 11312.4 kbps/40 % PRB/max delay 16021.2
-      (0.1 ms); UL low 4508.5 kbps/15 % PRB → high 17534.3 kbps/51 % PRB;
+      4319.5 kbps/17 % PRB → high 11205.5 kbps/40 % PRB/max delay 16051.0
+      (0.1 ms); UL low 4222.8 kbps/15 % PRB → high 16662.2 kbps/51 % PRB;
       no radio improvement is claimed because RM is DRY_RUN observe-only.
       Per-run CSVs under `results/b10/<run_id>/`, aggregates
       `results/b10-classification.csv`, `results/b10-radio.csv`,

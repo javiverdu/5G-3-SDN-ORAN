@@ -1,13 +1,13 @@
 # B10 — integrated experiments (baseline/low/normal/high + decrease, 3 reps x 2 directions)
-# generated: 2026-12-26T15:53:08+02:00
+# generated: 2026-12-27T17:40:59+02:00
 # host: t14g2
-# base_id: 20261226T135308Z_b10
+# base_id: 20261227T154059Z_b10
 
 ### preconditions
 [ok]   p3-flexric running
 [ok]   p3-gnb running
 [ok]   p3-srsue running
-[ok]   UE address inside netns ue1 is 10.45.0.6
+[ok]   UE address inside netns ue1 is 10.45.0.2
 [ok]   UE -> DN reachable
 [ok]   persistent custom KPM xApp running at 10.20.11.32
 [ok]   UE iperf3 server :5201 listening
@@ -15,73 +15,74 @@
 
 ### six integrated runs (3 DL repetitions then 3 UL repetitions)
 
---- run 20261226T135308Z_b10_dl_r1 (direction=DL rep=1) ---
-[ok]   20261226T135308Z_b10_dl_r1: chain up (KPM=1, edge=2, rm=1 rows)
-[note]   low (DL 5M 8s): achieved=5.00 Mbps wall=8338 ms (attempts=1)
-[note]   normal (DL 12M 8s): achieved=12.00 Mbps wall=8561 ms (attempts=1)
-[note]   high (DL 18M 8s): achieved=18.00 Mbps wall=10307 ms (attempts=1)
-[note]   decrease (DL 5M 8s): achieved=5.00 Mbps wall=8336 ms (attempts=1)
-[note]   stored: results/b10/20261226T135308Z_b10_dl_r1 (RM ACTION_SELECTED rows=3)
+--- run 20261227T154059Z_b10_dl_r1 (direction=DL rep=1) ---
+[ok]   20261227T154059Z_b10_dl_r1: chain up (KPM=1, edge=1, rm=1 rows)
+[note]   low attempt 1 low (achieved=0.00 Mbps); restarting iperf3 endpoint and retrying
+[note]   low (DL 5M 8s): achieved=5.00 Mbps wall=8319 ms (attempts=2)
+[note]   normal (DL 12M 8s): achieved=12.00 Mbps wall=8533 ms (attempts=1)
+[note]   high (DL 18M 8s): achieved=18.00 Mbps wall=10323 ms (attempts=1)
+[note]   decrease (DL 5M 8s): achieved=5.00 Mbps wall=8345 ms (attempts=1)
+[note]   stored: results/b10/20261227T154059Z_b10_dl_r1 (RM ACTION_SELECTED rows=3)
 
---- run 20261226T135308Z_b10_dl_r2 (direction=DL rep=2) ---
-[ok]   20261226T135308Z_b10_dl_r2: chain up (KPM=1, edge=2, rm=1 rows)
-[note]   low (DL 5M 8s): achieved=5.00 Mbps wall=8340 ms (attempts=1)
-[note]   normal (DL 12M 8s): achieved=12.00 Mbps wall=8535 ms (attempts=1)
-[note]   high (DL 18M 8s): achieved=18.00 Mbps wall=10308 ms (attempts=1)
-[note]   decrease (DL 5M 8s): achieved=5.00 Mbps wall=8329 ms (attempts=1)
-[note]   stored: results/b10/20261226T135308Z_b10_dl_r2 (RM ACTION_SELECTED rows=3)
+--- run 20261227T154059Z_b10_dl_r2 (direction=DL rep=2) ---
+[ok]   20261227T154059Z_b10_dl_r2: chain up (KPM=1, edge=1, rm=1 rows)
+[note]   low (DL 5M 8s): achieved=5.00 Mbps wall=8326 ms (attempts=1)
+[note]   normal (DL 12M 8s): achieved=12.00 Mbps wall=8530 ms (attempts=1)
+[note]   high (DL 18M 8s): achieved=18.00 Mbps wall=10326 ms (attempts=1)
+[note]   decrease (DL 5M 8s): achieved=5.00 Mbps wall=8334 ms (attempts=1)
+[note]   stored: results/b10/20261227T154059Z_b10_dl_r2 (RM ACTION_SELECTED rows=3)
 
---- run 20261226T135308Z_b10_dl_r3 (direction=DL rep=3) ---
-[ok]   20261226T135308Z_b10_dl_r3: chain up (KPM=1, edge=1, rm=1 rows)
+--- run 20261227T154059Z_b10_dl_r3 (direction=DL rep=3) ---
+[ok]   20261227T154059Z_b10_dl_r3: chain up (KPM=1, edge=2, rm=1 rows)
 [note]   low (DL 5M 8s): achieved=5.00 Mbps wall=8324 ms (attempts=1)
-[note]   normal (DL 12M 8s): achieved=12.00 Mbps wall=8532 ms (attempts=1)
-[note]   high (DL 18M 8s): achieved=18.00 Mbps wall=10315 ms (attempts=1)
-[note]   decrease (DL 5M 8s): achieved=5.00 Mbps wall=8343 ms (attempts=1)
-[note]   stored: results/b10/20261226T135308Z_b10_dl_r3 (RM ACTION_SELECTED rows=3)
+[note]   normal (DL 12M 8s): achieved=12.00 Mbps wall=8533 ms (attempts=1)
+[note]   high (DL 18M 8s): achieved=18.00 Mbps wall=10326 ms (attempts=1)
+[note]   decrease (DL 5M 8s): achieved=5.00 Mbps wall=8340 ms (attempts=1)
+[note]   stored: results/b10/20261227T154059Z_b10_dl_r3 (RM ACTION_SELECTED rows=3)
 
---- run 20261226T135308Z_b10_ul_r1 (direction=UL rep=1) ---
-[ok]   20261226T135308Z_b10_ul_r1: chain up (KPM=1, edge=2, rm=2 rows)
-[note]   low (UL 5M 8s): achieved=4.97 Mbps wall=8312 ms (attempts=1)
-[note]   normal (UL 12M 8s): achieved=11.93 Mbps wall=8306 ms (attempts=1)
-[note]   high (UL 18M 8s): achieved=17.90 Mbps wall=8308 ms (attempts=1)
-[note]   decrease (UL 5M 8s): achieved=4.96 Mbps wall=8326 ms (attempts=1)
-[note]   stored: results/b10/20261226T135308Z_b10_ul_r1 (RM ACTION_SELECTED rows=2)
+--- run 20261227T154059Z_b10_ul_r1 (direction=UL rep=1) ---
+[ok]   20261227T154059Z_b10_ul_r1: chain up (KPM=1, edge=2, rm=1 rows)
+[note]   low (UL 5M 8s): achieved=4.96 Mbps wall=8308 ms (attempts=1)
+[note]   normal (UL 12M 8s): achieved=11.92 Mbps wall=8291 ms (attempts=1)
+[note]   high (UL 18M 8s): achieved=17.86 Mbps wall=8309 ms (attempts=1)
+[note]   decrease (UL 5M 8s): achieved=4.96 Mbps wall=8305 ms (attempts=1)
+[note]   stored: results/b10/20261227T154059Z_b10_ul_r1 (RM ACTION_SELECTED rows=2)
 
---- run 20261226T135308Z_b10_ul_r2 (direction=UL rep=2) ---
-[ok]   20261226T135308Z_b10_ul_r2: chain up (KPM=1, edge=1, rm=1 rows)
-[note]   low (UL 5M 8s): achieved=4.97 Mbps wall=8309 ms (attempts=1)
-[note]   normal (UL 12M 8s): achieved=11.93 Mbps wall=8282 ms (attempts=1)
-[note]   high (UL 18M 8s): achieved=17.86 Mbps wall=8320 ms (attempts=1)
-[note]   decrease (UL 5M 8s): achieved=4.97 Mbps wall=8320 ms (attempts=1)
-[note]   stored: results/b10/20261226T135308Z_b10_ul_r2 (RM ACTION_SELECTED rows=2)
+--- run 20261227T154059Z_b10_ul_r2 (direction=UL rep=2) ---
+[ok]   20261227T154059Z_b10_ul_r2: chain up (KPM=1, edge=2, rm=1 rows)
+[note]   low (UL 5M 8s): achieved=4.96 Mbps wall=8315 ms (attempts=1)
+[note]   normal (UL 12M 8s): achieved=11.92 Mbps wall=8295 ms (attempts=1)
+[note]   high (UL 18M 8s): achieved=17.89 Mbps wall=8285 ms (attempts=1)
+[note]   decrease (UL 5M 8s): achieved=4.97 Mbps wall=8286 ms (attempts=1)
+[note]   stored: results/b10/20261227T154059Z_b10_ul_r2 (RM ACTION_SELECTED rows=2)
 
---- run 20261226T135308Z_b10_ul_r3 (direction=UL rep=3) ---
-[ok]   20261226T135308Z_b10_ul_r3: chain up (KPM=1, edge=1, rm=1 rows)
-[note]   low (UL 5M 8s): achieved=4.96 Mbps wall=8312 ms (attempts=1)
-[note]   normal (UL 12M 8s): achieved=11.90 Mbps wall=8301 ms (attempts=1)
-[note]   high (UL 18M 8s): achieved=17.87 Mbps wall=8321 ms (attempts=1)
-[note]   decrease (UL 5M 8s): achieved=4.97 Mbps wall=8283 ms (attempts=1)
-[note]   stored: results/b10/20261226T135308Z_b10_ul_r3 (RM ACTION_SELECTED rows=2)
+--- run 20261227T154059Z_b10_ul_r3 (direction=UL rep=3) ---
+[ok]   20261227T154059Z_b10_ul_r3: chain up (KPM=1, edge=1, rm=1 rows)
+[note]   low (UL 5M 8s): achieved=4.96 Mbps wall=8304 ms (attempts=1)
+[note]   normal (UL 12M 8s): achieved=11.94 Mbps wall=8278 ms (attempts=1)
+[note]   high (UL 18M 8s): achieved=17.87 Mbps wall=8305 ms (attempts=1)
+[note]   decrease (UL 5M 8s): achieved=4.97 Mbps wall=8280 ms (attempts=1)
+[note]   stored: results/b10/20261227T154059Z_b10_ul_r3 (RM ACTION_SELECTED rows=2)
 
 ### aligned evaluation: classification, decision consistency and radio performance
-# 20261226T135308Z_b10_dl_r1: rows=50 direction=DL rep=1 actions=['NOTIFY_OPERATOR', 'APP_RATE_REDUCTION', 'APP_RATE_REDUCTION'] achieved=[5.0, 12.0, 18.0, 5.0]
-# 20261226T135308Z_b10_dl_r2: rows=50 direction=DL rep=2 actions=['NOTIFY_OPERATOR', 'APP_RATE_REDUCTION', 'APP_RATE_REDUCTION'] achieved=[5.0, 12.0, 18.0, 5.0]
-# 20261226T135308Z_b10_dl_r3: rows=50 direction=DL rep=3 actions=['NOTIFY_OPERATOR', 'APP_RATE_REDUCTION', 'APP_RATE_REDUCTION'] achieved=[5.0, 12.0, 18.0, 5.0]
-# 20261226T135308Z_b10_ul_r1: rows=48 direction=UL rep=1 actions=['NOTIFY_OPERATOR', 'APP_RATE_REDUCTION'] achieved=[4.97, 11.93, 17.9, 4.96]
-# 20261226T135308Z_b10_ul_r2: rows=48 direction=UL rep=2 actions=['NOTIFY_OPERATOR', 'APP_RATE_REDUCTION'] achieved=[4.97, 11.93, 17.86, 4.97]
-# 20261226T135308Z_b10_ul_r3: rows=48 direction=UL rep=3 actions=['NOTIFY_OPERATOR', 'APP_RATE_REDUCTION'] achieved=[4.96, 11.9, 17.87, 4.97]
-# classification metrics: {"ELEVATED_OR_HIGH": {"accuracy": 1.0, "matched": 19, "samples": 19}, "HIGH_LOAD": {"accuracy": 1.0, "matched": 26, "samples": 26}, "IDLE": {"accuracy": 1.0, "matched": 42, "samples": 42}, "NON_HIGH": {"accuracy": 1.0, "matched": 24, "samples": 24}, "NORMAL": {"accuracy": 1.0, "matched": 36, "samples": 36}}
-# graded samples=123 within-one-level accuracy=1.0
-# confusion (expected -> predicted): {"ELEVATED_OR_HIGH->ELEVATED": 10, "ELEVATED_OR_HIGH->HIGH_LOAD": 9, "HIGH_LOAD->HIGH_LOAD": 26, "IDLE->IDLE": 42, "NON_HIGH->IDLE": 10, "NON_HIGH->NORMAL": 14, "NORMAL->NORMAL": 36}
-# RM runs with at least one ACTION_SELECTED: 6/6; selected counts={'NOTIFY_OPERATOR': 6, 'APP_RATE_REDUCTION': 9}; rejected reason prefixes={'normal_or_idle_load': 178, 'stability_not_met': 12, 'sustained_elevated_load': 6, 'cooldown_active': 89, 'sustained_high_load': 9}
-#   20261226T135308Z_b10_dl_r1: seq=21 state=ELEVATED action=NOTIFY_OPERATOR params=message=sustained_elevated_ran_load; seq=29 state=HIGH_LOAD action=APP_RATE_REDUCTION params=cap_mbps=4.8;observed_thp_kbps=9547.8;basis=50pct_of_recent_moving_average; seq=37 state=HIGH_LOAD action=APP_RATE_REDUCTION params=cap_mbps=4.4;observed_thp_kbps=8711.0;basis=50pct_of_recent_moving_average
-#   20261226T135308Z_b10_dl_r2: seq=21 state=ELEVATED action=NOTIFY_OPERATOR params=message=sustained_elevated_ran_load; seq=29 state=HIGH_LOAD action=APP_RATE_REDUCTION params=cap_mbps=4.8;observed_thp_kbps=9548.3;basis=50pct_of_recent_moving_average; seq=37 state=HIGH_LOAD action=APP_RATE_REDUCTION params=cap_mbps=4.4;observed_thp_kbps=8704.3;basis=50pct_of_recent_moving_average
-#   20261226T135308Z_b10_dl_r3: seq=21 state=ELEVATED action=NOTIFY_OPERATOR params=message=sustained_elevated_ran_load; seq=29 state=HIGH_LOAD action=APP_RATE_REDUCTION params=cap_mbps=4.8;observed_thp_kbps=9547.9;basis=50pct_of_recent_moving_average; seq=37 state=HIGH_LOAD action=APP_RATE_REDUCTION params=cap_mbps=4.0;observed_thp_kbps=8021.3;basis=50pct_of_recent_moving_average
-#   20261226T135308Z_b10_ul_r1: seq=22 state=ELEVATED action=NOTIFY_OPERATOR params=message=sustained_elevated_ran_load; seq=30 state=HIGH_LOAD action=APP_RATE_REDUCTION params=cap_mbps=8.1;observed_thp_kbps=16171.3;basis=50pct_of_recent_moving_average
-#   20261226T135308Z_b10_ul_r2: seq=22 state=ELEVATED action=NOTIFY_OPERATOR params=message=sustained_elevated_ran_load; seq=30 state=HIGH_LOAD action=APP_RATE_REDUCTION params=cap_mbps=8.3;observed_thp_kbps=16675.0;basis=50pct_of_recent_moving_average
-#   20261226T135308Z_b10_ul_r3: seq=22 state=ELEVATED action=NOTIFY_OPERATOR params=message=sustained_elevated_ran_load; seq=30 state=HIGH_LOAD action=APP_RATE_REDUCTION params=cap_mbps=8.1;observed_thp_kbps=16129.6;basis=50pct_of_recent_moving_average
-# radio DL: {"decrease": {"achieved_mbps_mean": 5.0, "kpm_dl_prb_max_pct": 17.0, "kpm_dl_thp_mean_kbps": 4652.7, "kpm_rlc_delay_max_01ms": 11.5, "kpm_ul_prb_max_pct": 0.0, "kpm_ul_thp_mean_kbps": 1.8, "offered_mbps_mean": 5.0, "reps": 3}, "high": {"achieved_mbps_mean": 18.0, "kpm_dl_prb_max_pct": 40.0, "kpm_dl_thp_mean_kbps": 11312.43, "kpm_rlc_delay_max_01ms": 16021.2, "kpm_ul_prb_max_pct": 0.0, "kpm_ul_thp_mean_kbps": 1.9, "offered_mbps_mean": 18.0, "reps": 3}, "low": {"achieved_mbps_mean": 5.0, "kpm_dl_prb_max_pct": 17.0, "kpm_dl_thp_mean_kbps": 4448.5, "kpm_rlc_delay_max_01ms": 10.2, "kpm_ul_prb_max_pct": 0.0, "kpm_ul_thp_mean_kbps": 1.43, "offered_mbps_mean": 5.0, "reps": 3}, "normal": {"achieved_mbps_mean": 12.0, "kpm_dl_prb_max_pct": 40.0, "kpm_dl_thp_mean_kbps": 10871.63, "kpm_rlc_delay_max_01ms": 1759.3, "kpm_ul_prb_max_pct": 0.0, "kpm_ul_thp_mean_kbps": 2.1, "offered_mbps_mean": 12.0, "reps": 3}}
-# radio UL: {"decrease": {"achieved_mbps_mean": 4.97, "kpm_dl_prb_max_pct": 0.0, "kpm_dl_thp_mean_kbps": 1.0, "kpm_rlc_delay_max_01ms": 12.9, "kpm_ul_prb_max_pct": 15.0, "kpm_ul_thp_mean_kbps": 5210.03, "offered_mbps_mean": 5.0, "reps": 3}, "high": {"achieved_mbps_mean": 17.88, "kpm_dl_prb_max_pct": 0.0, "kpm_dl_thp_mean_kbps": 0.43, "kpm_rlc_delay_max_01ms": 12.8, "kpm_ul_prb_max_pct": 51.0, "kpm_ul_thp_mean_kbps": 17534.3, "offered_mbps_mean": 18.0, "reps": 3}, "low": {"achieved_mbps_mean": 4.97, "kpm_dl_prb_max_pct": 0.0, "kpm_dl_thp_mean_kbps": 0.4, "kpm_rlc_delay_max_01ms": 12.7, "kpm_ul_prb_max_pct": 15.0, "kpm_ul_thp_mean_kbps": 4508.53, "offered_mbps_mean": 5.0, "reps": 3}, "normal": {"achieved_mbps_mean": 11.92, "kpm_dl_prb_max_pct": 0.0, "kpm_dl_thp_mean_kbps": 0.67, "kpm_rlc_delay_max_01ms": 16.0, "kpm_ul_prb_max_pct": 36.0, "kpm_ul_thp_mean_kbps": 11284.57, "offered_mbps_mean": 12.0, "reps": 3}}
+# 20261227T154059Z_b10_dl_r1: rows=52 direction=DL rep=1 actions=['NOTIFY_OPERATOR', 'APP_RATE_REDUCTION', 'APP_RATE_REDUCTION'] achieved=[5.0, 12.0, 18.0, 5.0]
+# 20261227T154059Z_b10_dl_r2: rows=50 direction=DL rep=2 actions=['NOTIFY_OPERATOR', 'APP_RATE_REDUCTION', 'APP_RATE_REDUCTION'] achieved=[5.0, 12.0, 18.0, 5.0]
+# 20261227T154059Z_b10_dl_r3: rows=50 direction=DL rep=3 actions=['NOTIFY_OPERATOR', 'APP_RATE_REDUCTION', 'APP_RATE_REDUCTION'] achieved=[5.0, 12.0, 18.0, 5.0]
+# 20261227T154059Z_b10_ul_r1: rows=48 direction=UL rep=1 actions=['NOTIFY_OPERATOR', 'NOTIFY_OPERATOR'] achieved=[4.96, 11.92, 17.86, 4.96]
+# 20261227T154059Z_b10_ul_r2: rows=48 direction=UL rep=2 actions=['NOTIFY_OPERATOR', 'NOTIFY_OPERATOR'] achieved=[4.96, 11.92, 17.89, 4.97]
+# 20261227T154059Z_b10_ul_r3: rows=48 direction=UL rep=3 actions=['NOTIFY_OPERATOR', 'APP_RATE_REDUCTION'] achieved=[4.96, 11.94, 17.87, 4.97]
+# classification metrics: {"ELEVATED_OR_HIGH": {"accuracy": 1.0, "matched": 20, "samples": 20}, "HIGH_LOAD": {"accuracy": 0.96, "matched": 24, "samples": 25}, "IDLE": {"accuracy": 1.0, "matched": 44, "samples": 44}, "NON_HIGH": {"accuracy": 1.0, "matched": 24, "samples": 24}, "NORMAL": {"accuracy": 1.0, "matched": 36, "samples": 36}}
+# graded samples=125 within-one-level accuracy=1.0
+# confusion (expected -> predicted): {"ELEVATED_OR_HIGH->ELEVATED": 12, "ELEVATED_OR_HIGH->HIGH_LOAD": 8, "HIGH_LOAD->ELEVATED": 1, "HIGH_LOAD->HIGH_LOAD": 24, "IDLE->IDLE": 44, "NON_HIGH->IDLE": 6, "NON_HIGH->NORMAL": 18, "NORMAL->NORMAL": 36}
+# RM runs with at least one ACTION_SELECTED: 6/6; selected counts={'NOTIFY_OPERATOR': 8, 'APP_RATE_REDUCTION': 7}; rejected reason prefixes={'normal_or_idle_load': 177, 'stability_not_met': 12, 'sustained_elevated_load': 8, 'cooldown_active': 92, 'sustained_high_load': 7}
+#   20261227T154059Z_b10_dl_r1: seq=23 state=ELEVATED action=NOTIFY_OPERATOR params=message=sustained_elevated_ran_load; seq=31 state=HIGH_LOAD action=APP_RATE_REDUCTION params=cap_mbps=4.8;observed_thp_kbps=9546.9;basis=50pct_of_recent_moving_average; seq=39 state=HIGH_LOAD action=APP_RATE_REDUCTION params=cap_mbps=4.2;observed_thp_kbps=8341.3;basis=50pct_of_recent_moving_average
+#   20261227T154059Z_b10_dl_r2: seq=21 state=ELEVATED action=NOTIFY_OPERATOR params=message=sustained_elevated_ran_load; seq=29 state=HIGH_LOAD action=APP_RATE_REDUCTION params=cap_mbps=4.8;observed_thp_kbps=9547.9;basis=50pct_of_recent_moving_average; seq=37 state=HIGH_LOAD action=APP_RATE_REDUCTION params=cap_mbps=4.5;observed_thp_kbps=9026.6;basis=50pct_of_recent_moving_average
+#   20261227T154059Z_b10_dl_r3: seq=22 state=ELEVATED action=NOTIFY_OPERATOR params=message=sustained_elevated_ran_load; seq=30 state=HIGH_LOAD action=APP_RATE_REDUCTION params=cap_mbps=4.8;observed_thp_kbps=9548.4;basis=50pct_of_recent_moving_average; seq=38 state=HIGH_LOAD action=APP_RATE_REDUCTION params=cap_mbps=3.7;observed_thp_kbps=7491.1;basis=50pct_of_recent_moving_average
+#   20261227T154059Z_b10_ul_r1: seq=22 state=ELEVATED action=NOTIFY_OPERATOR params=message=sustained_elevated_ran_load; seq=30 state=ELEVATED action=NOTIFY_OPERATOR params=message=sustained_elevated_ran_load
+#   20261227T154059Z_b10_ul_r2: seq=22 state=ELEVATED action=NOTIFY_OPERATOR params=message=sustained_elevated_ran_load; seq=30 state=ELEVATED action=NOTIFY_OPERATOR params=message=sustained_elevated_ran_load
+#   20261227T154059Z_b10_ul_r3: seq=22 state=ELEVATED action=NOTIFY_OPERATOR params=message=sustained_elevated_ran_load; seq=30 state=HIGH_LOAD action=APP_RATE_REDUCTION params=cap_mbps=7.8;observed_thp_kbps=15613.1;basis=50pct_of_recent_moving_average
+# radio DL: {"decrease": {"achieved_mbps_mean": 5.0, "kpm_dl_prb_max_pct": 17.0, "kpm_dl_thp_mean_kbps": 4520.13, "kpm_rlc_delay_max_01ms": 15307.2, "kpm_ul_prb_max_pct": 0.0, "kpm_ul_thp_mean_kbps": 2.17, "offered_mbps_mean": 5.0, "reps": 3}, "high": {"achieved_mbps_mean": 18.0, "kpm_dl_prb_max_pct": 40.0, "kpm_dl_thp_mean_kbps": 11205.47, "kpm_rlc_delay_max_01ms": 16051.0, "kpm_ul_prb_max_pct": 0.0, "kpm_ul_thp_mean_kbps": 1.9, "offered_mbps_mean": 18.0, "reps": 3}, "low": {"achieved_mbps_mean": 5.0, "kpm_dl_prb_max_pct": 17.0, "kpm_dl_thp_mean_kbps": 4319.47, "kpm_rlc_delay_max_01ms": 10.0, "kpm_ul_prb_max_pct": 0.0, "kpm_ul_thp_mean_kbps": 1.43, "offered_mbps_mean": 5.0, "reps": 3}, "normal": {"achieved_mbps_mean": 12.0, "kpm_dl_prb_max_pct": 40.0, "kpm_dl_thp_mean_kbps": 10654.4, "kpm_rlc_delay_max_01ms": 1530.7, "kpm_ul_prb_max_pct": 0.0, "kpm_ul_thp_mean_kbps": 2.3, "offered_mbps_mean": 12.0, "reps": 3}}
+# radio UL: {"decrease": {"achieved_mbps_mean": 4.97, "kpm_dl_prb_max_pct": 0.0, "kpm_dl_thp_mean_kbps": 0.7, "kpm_rlc_delay_max_01ms": 17.5, "kpm_ul_prb_max_pct": 15.0, "kpm_ul_thp_mean_kbps": 4912.73, "offered_mbps_mean": 5.0, "reps": 3}, "high": {"achieved_mbps_mean": 17.87, "kpm_dl_prb_max_pct": 0.0, "kpm_dl_thp_mean_kbps": 0.83, "kpm_rlc_delay_max_01ms": 16.1, "kpm_ul_prb_max_pct": 51.0, "kpm_ul_thp_mean_kbps": 16662.23, "offered_mbps_mean": 18.0, "reps": 3}, "low": {"achieved_mbps_mean": 4.96, "kpm_dl_prb_max_pct": 0.0, "kpm_dl_thp_mean_kbps": 0.4, "kpm_rlc_delay_max_01ms": 12.7, "kpm_ul_prb_max_pct": 15.0, "kpm_ul_thp_mean_kbps": 4222.77, "offered_mbps_mean": 5.0, "reps": 3}, "normal": {"achieved_mbps_mean": 11.93, "kpm_dl_prb_max_pct": 0.0, "kpm_dl_thp_mean_kbps": 1.0, "kpm_rlc_delay_max_01ms": 13.6, "kpm_ul_prb_max_pct": 36.0, "kpm_ul_thp_mean_kbps": 10829.03, "offered_mbps_mean": 12.0, "reps": 3}}
 RESULT: B10 integrated runs aligned; classification, decision consistency and radio metrics validated
 [ok]   B10 evaluation passed
 
