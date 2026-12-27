@@ -3,7 +3,8 @@
 Status: **B1–B10 verified** (core in `../core/`, RAN network, FlexRIC Near-RT
 RIC, OCUDU gNB, srsUE end-to-end, initial KPM xApp, extended KPM CSV export,
 Edge-AI rule baseline, Resource-Management DRY_RUN, integrated experiments).
-Next: C deliverables; see `../TODO.md`.
+C deliverables are complete (report, verification index, external defence
+material, acceptance); see `../TODO.md`.
 
 ## What exists now
 
@@ -57,7 +58,7 @@ persistent subscription with per-run CSV switching via `/runs/run_control`),
 | gNB | `10.20.11.10`, plus N2 `10.20.2.11` and N3 `10.20.3.11` (external nets from `core/`) |
 | srsUE | `10.20.11.20` |
 | FlexRIC | `10.20.11.30` |
-| xApps | KPM `.31`, custom KPM `.32`, Edge-AI `.33`, Resource-Mgmt `.34` (reserved, unassigned in B2) |
+| xApps | KPM `.31`, custom KPM `.32`, Edge-AI `.33`, Resource-Mgmt `.34` (assigned in B7–B10; reserved in B2) |
 | E2 / E42 | SCTP `36421` (gNB↔RIC) / `36422` (xApp↔RIC; SCTP in the pinned FlexRIC) |
 | Images | `telecom-lab-{flexric,srsue,ocudu}:1.0`, revision labels match F5 pins |
 
@@ -74,8 +75,9 @@ persistent subscription with per-run CSV switching via `/runs/run_control`),
 
 ## Next phases
 
-- C deliverables: technical report `docs/report.md`, verification index,
-  defence material outside the repository, final acceptance run.
+- C deliverables done: technical report `docs/report.md`, verification index,
+  external defence guide, and final acceptance recorded in
+  `results/c5-acceptance.txt`.
 - B10 done: 6 integrated runs (3 DL + 3 UL repetitions) over
   idle/5/12/18/5/idle; classification and decision consistency evaluated
   separately from radio metrics; `results/b10-integrated.txt` PASS,

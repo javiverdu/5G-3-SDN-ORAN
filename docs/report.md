@@ -68,8 +68,8 @@ A1–A10 and B1–B10 pass on the lab host and have recorded evidence.
   N4 SMF `10.20.5.13`, UPF `10.20.5.14`; N6 UPF `10.20.6.14`, DN
   `10.20.6.20`; SBI `10.20.4.0/24` (NRF `.10`). Subscriber
   `001011234567895`, DNN `internet`. UE session pool `10.45.0.0/16`; address
-  assigned by Open5GS (observed `10.45.0.4` and `10.45.0.6`; `10.45.0.5` is the
-  brief reference). The pool is wired through the
+  assigned by Open5GS (observed `10.45.0.2`, `10.45.0.4` and `10.45.0.6`;
+  `10.45.0.5` is the brief reference). The pool is wired through the
   `UE_IPV4_INTERNET_APN_SUBNET`/`UE_IPV4_IMS_SUBNET` aliases used by the
   SMF/UPF templates.
 - **RAN network:** `project3-ric-lab_ran-net`, `10.20.11.0/24`: gNB `.10`,
@@ -105,7 +105,8 @@ A1–A10 and B1–B10 pass on the lab host and have recorded evidence.
   `1f04cc558ebc8da9de6a620762bc02f5db4ecb4a`, docker_open5gs
   `1f3bcf73f926b5b7526ef3c41cd2b839c2b17ac3`, OS-Ken `3.1.1`. Images are tagged
   `telecom-lab-*:<version>` and built locally.
-- **Lab host deviations:** CachyOS kernel `7.3.8-1-cachyos`, Mininet `2.3.1b4`,
+- **Lab host deviations:** CachyOS kernel `7.3.9-1-cachyos` (baseline 7.3.6,
+  then 7.3.8; rebooted to 7.3.9 during acceptance), Mininet `2.3.1b4`,
   OVS `4.0.0`, native OVS kernel datapath, instead of the reference Ubuntu
   22.04 stack; the lab host has no `sudo`-less privileged execution, so
   Mininet/OVS gates are run by the user.
@@ -146,7 +147,7 @@ A1–A10 and B1–B10 pass on the lab host and have recorded evidence.
   captures a bounded pcap (25000 packets), and verifies cross-switch counter
   and port agreement.
 - A9 is an idempotent automated analyser: byte-identical second run, 69-row
-  CSV, normalisation by the real observation interval (10.963 s), separation of
+  CSV, normalisation by the real observation interval (10.951 s), separation of
   UDP datagrams (42522) from the aggregate MAC-level flow delta (42537, +15
   TCP control frames).
 - A10 classifies icmp/tcp/udp against generator ground truth using sampled
@@ -244,13 +245,13 @@ policy is claimed. Evidence: `results/a10-classification.txt`.
 
 ### 5.4 O-RAN KPM measurements (B6/B7)
 
-- B6: 24 parsed KPM indications, cadence 1039–1130 ms (median 1078 ms);
-  baseline 0 kbps, ping bursts peak 1561 kbps UL / 1494 kbps DL; values tagged
-  `name_source=indication`.
-- B7: 43 rows, cadence 1063–1069 ms (median 1065.5 ms), five metrics in
+- B6: 29 parsed KPM indications, cadence 1063–1067 ms (median 1065.0 ms);
+  baseline 0 kbps, ping bursts peak 1449.2 kbps UL / 1436.8 kbps DL; values
+  tagged `name_source=indication`.
+- B7: 37 rows, cadence 1063–1072 ms (median 1064.0 ms), five metrics in
   subscription order, gNB admitted all five, values during bursts up to
-  1839 kbps DL/UL, PRB DL/UL up to 5 %, RLC SDU delay 8.4–13.9 in 0.1 ms units;
-  idle periods produce `unavailable` for delay. Units are embedded in CSV
+  2404 kbps DL/UL, PRB DL/UL up to 7 %, RLC SDU delay 9.8–19.7 in 0.1 ms units
+  (23/37 numeric rows); idle periods produce `unavailable` for delay. Units are embedded in CSV
   column names; metadata (`results/b7-run-meta.json`) records the run, traffic
   windows and gNB/cell context; Style 1 reports are E2-node level and contain
   no UE identifier.
@@ -279,13 +280,13 @@ never classifies load. `load_score` is a transparent PRB index, not a
 probability; `condition_persistence` is the fraction of the window matching the
 current rule.
 
-- **B8** (85 rows, 1:1 KPM/Edge-AI alignment, cadence 1063–1076 ms, analysis
-  latency 3–686 ms): states `{IDLE:13, NORMAL:33, ELEVATED:13,
+- **B8** (87 rows, 1:1 KPM/Edge-AI alignment, cadence 1063–1073 ms, analysis
+  latency 10–433 ms): states `{IDLE:15, NORMAL:33, ELEVATED:13,
   HIGH_LOAD:26}` over the DL/UL 5/12/18 Mbps ramp. No optional ML model is
   implemented; the report makes no ML-accuracy claim. Evidence:
   `results/b8-edge-ai.txt`, `results/b8-edge-ai.csv`.
-- **B9** (76 KPM / 76 Edge-AI / 76 RM rows): decisions `NO_ACTION` 36,
-  `ACTION_REJECTED` 35 (stability 6, cooldown 29), `ACTION_SELECTED` 5
+- **B9** (76 KPM / 76 Edge-AI / 76 RM rows): decisions `NO_ACTION` 37,
+  `ACTION_REJECTED` 34 (stability 6, cooldown 28), `ACTION_SELECTED` 5
   (`NOTIFY_OPERATOR` 2, `APP_RATE_REDUCTION` 3). Every record has
   `mode=DRY_RUN`, `control_request_sent=false`, execution text stating no
   control request sent; `cap_mbps` stays within [1, 10]; targets validate

@@ -45,7 +45,7 @@ and cheap to validate first, then runs in parallel with the long builds.
 | **M1 — SDN base** | A1–A6 | `pingall` 0 % loss, flow tables show the learned path, controller logs clean |
 | **M2 — SDN evidence** | A7–A9 | one complete experiment record + automated report; counters agree across s1/s2/s3 |
 | **M3 — SDN policy** | A10 | classification validated against ground truth, differentiated rules visible in flow tables |
-| **M4 — RAN up** | B1–B5 | UE gets `10.45.0.5` and reaches `10.20.6.20`; E2 setup complete; KPM/RC functions registered |
+| **M4 — RAN up** | B1–B5 | UE gets an address from `10.45.0.0/16` (reference `10.45.0.5`) and reaches `10.20.6.20`; E2 setup complete; KPM/RC functions registered |
 | **M5 — Monitoring** | B6–B7 | KPM indications react to traffic; per-run CSV with documented semantics |
 | **M6 — Intelligence** | B8–B9 | Edge-AI states and RM decisions produced from real records, in DRY_RUN |
 | **M7 — Evaluation** | B10 | aligned KPM/AI/RM series across load levels, with repetitions |

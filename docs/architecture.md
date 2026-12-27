@@ -105,7 +105,7 @@ iperf3 (offered)                      tc qdisc (shaping)
                        | 10.20.11.30|  | 10.20.11.20       |
                        +------+----+   +---+---------------+
                               | E42 SCTP 36422     | tun_srsue (ue1 netns)
-                              |                    | 10.45.0.5
+                              |                    | 10.45.0.x (from pool)
               +---------------+--------------+     |
               | KPM .31  custom KPM .32      |     |
               | Edge-AI .33  Resource-Mgmt .34|    |
@@ -124,7 +124,7 @@ iperf3 (offered)                      tc qdisc (shaping)
 | SBI | `10.20.4.0/24` *(our choice, D4)* | NRF, SCP, AUSF, UDM, UDR, PCF, BSF, NSSF |
 | N6 / DN | `10.20.6.0/24` | UPF `10.20.6.14`, data endpoint `10.20.6.20` |
 | RAN | `10.20.11.0/24` | gNB `.10`, srsUE `.20`, FlexRIC `.30`, xApps `.31`–`.34` |
-| UE pool | `10.45.0.0/16` | UE address assigned by Open5GS from the pool (reference `10.45.0.5`; B5 observed `10.45.0.4`) |
+| UE pool | `10.45.0.0/16` | UE address assigned by Open5GS from the pool (reference `10.45.0.5`; B5 observed `10.45.0.2`; `.2/.4/.6` observed across runs) |
 
 Docker network name for the RAN: `project3-ric-lab_ran-net`. Compose project
 name: `project3-ric-lab`.
@@ -158,13 +158,13 @@ previously written in AGENTS.md. E2 remains SCTP `36421`; verified with `ss` in
 
 | xApp | Input | Output | Control |
 |---|---|---|---|
-| KPM monitoring | E2SM-KPM indications | CSV/JSON measurement records | none |
-| Edge-AI | KPM records | state, score, model version | none |
-| Resource-Management | KPM + AI records | decision record, recommended action | `DRY_RUN` only (mandatory) |
+| KPM monitoring (`.31`, `.32`) | E2SM-KPM indications | per-run CSV (units in header) + run metadata | none |
+| Edge-AI (`.33`) | KPM CSV (file exchange) | state, load score/features, model version (`rules-v1`) | none |
+| Resource-Management (`.34`) | Edge-AI records (file exchange) | structured decision record, recommended action | `DRY_RUN` only (mandatory) |
 
-Data exchange between xApps is **application-level** (file, REST or queue) with
-a documented format, location and timestamp convention. The Edge-AI xApp does
-not share memory with the KPM xApp.
+Data exchange between xApps is **application-level** (append-only CSV files on
+the shared `/runs` volume) with a documented format, location and timestamp
+convention. The Edge-AI xApp does not share memory with the KPM xApp.
 
 ## 3. Versions
 
@@ -181,11 +181,11 @@ not share memory with the KPM xApp.
 | Open5GS | Project 2 deployment |
 | FlexRIC | image `telecom-lab-flexric:1.0` |
 
-### Lab implementation (filled as phases land)
+### Lab implementation (verified)
 
 | Component | Version / pin | Notes |
 |---|---|---|
-| Host | CachyOS, kernel `7.3.6-1-cachyos`, 8 cores, 15 GiB RAM | not Ubuntu 22.04 → deviation recorded |
+| Host | CachyOS, kernel `7.3.9-1-cachyos` (baseline 7.3.6; rebooted to 7.3.9 during acceptance), 8 cores, 15 GiB RAM | not Ubuntu 22.04 → deviation recorded |
 | Docker | `29.10.1` | |
 | Open vSwitch | `4.0.0` (system, ovsdb-server + ovs-vswitchd active) | replaces 2.17.12 |
 | Mininet | `2.3.1b4` (AUR) | replaces 2.3.0 |

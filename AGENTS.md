@@ -127,15 +127,23 @@ the image label and in `docs/architecture.md`.
 
 ## 7. Environment facts
 
-- Development host: CachyOS, kernel `7.3.6-1-cachyos`, 8 cores, 15 GiB RAM.
+- Development host: CachyOS, kernel `7.3.9-1-cachyos` (baseline was
+  `7.3.6-1-cachyos`; rebooted to 7.3.9 during acceptance so `/lib/modules`
+  matches the running kernel), 8 cores, 15 GiB RAM.
 - Docker `29.10.1` is native on the host; the Project 2 stack runs here too, so
   ports/subnets collide by design. The two stacks are mutually exclusive.
 - `sudo` requires an interactive password: the agent cannot run privileged
   steps. The user runs them.
-- Only ~27 GB free on `/`: image builds must be staged and old images pruned
+- Disk: ~76 GB free on `/` after the Project 2 cleanup (was ~27 GB during the
+  initial baseline). Image builds must still be staged and old images pruned
   deliberately.
-- `openvswitch` kernel module is present (`/lib/modules/7.3.6-1-cachyos/...`),
-  so a native OVS datapath is available. Mininet is not installed.
+- `openvswitch` kernel module is loadable and the `sch_tbf`/`sch_netem` modules
+  are required for Scenario A shaping; kernel upgrades can remove the module
+  tree of the running kernel, so reboot/check `/lib/modules/$(uname -r)` before
+  Mininet/TBF gates. Mininet `2.3.1b4`, OVS `4.0.0`, iperf3 `3.22.1` and
+  tcpdump `4.99.7` are installed.
+- `ss` needs kernel `sock_diag`; gates and helpers fall back to
+  `/proc/net/{tcp,tcp6,udp,sctp}` when it is unavailable.
 - `gh` is authenticated as `javiverdu`; this repository is public.
 
 ## 8. Decisions taken (do not reopen without cause)

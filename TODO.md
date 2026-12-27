@@ -43,7 +43,8 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
       **TBF** 100 Mbit/s / 1 ms / 0 % / 1000 packets.
       *Gate:* 6 links up, `tc qdisc` shows tbf+netem on every interface.
       *Done:* `results/a3-topology.txt` (A3 PASS, 79 checks on kernel
-      `7.3.8-1-cachyos`: 6 links, tbf rate 100Mbit + netem delay 1ms/limit 1000
+      `7.3.9-1-cachyos` (re-verified 2026-12-27; baseline was 7.3.8): 6 links,
+      tbf rate 100Mbit + netem delay 1ms/limit 1000
       on both ends of every link, pingall 0 %, clean teardown).
 - [x] **A4** OS-Ken `3.1.1` image `telecom-lab-osken:1.0`, container
       `scenario-a-osken` host network, listening on `6633`, learning-switch app
@@ -64,20 +65,21 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
       100 = saturation with loss). One directory per run.
       *Done:* `results/a7-traffic.txt` (A7 PASS, 6 run dirs under
       `scenario-a-sdn/experiments/`): UDP 49.958 @50 and 79.934 @80 with zero
-      loss (jitter 0.011/0.008 ms), UDP 97.151 @100 with 1362/85043 (1.60 %)
-      loss; TCP 49.972/79.935/95.400 with 0/0/39 retransmits.
+      loss (jitter 0.0102/0.0070 ms), UDP 97.153 @100 with 1362/85043 (1.60 %)
+      loss; TCP 49.974/79.938/95.378 with 0/0/26 retransmits (re-verified
+      2026-12-27 on kernel 7.3.9).
 - [x] **A8** Observability: stable MAC state, before/after flow and port
       snapshots, bounded pcap on h1 (UDP filter + packet limit), counter deltas
       per switch, adjacent-port consistency, PCAP metadata inspection.
       *Gate:* the three switches describe the same path and the inter-switch
       counters agree.
       *Done:* `results/a8-observability.txt` (A8 PASS): flow delta identical on
-      s1/s2/s3 (+42537 packets, +64294811 bytes; flow stats stabilized after
-      0.664 s), inter-switch ports match exactly (s1 p3 TX = s2 p1 RX 42542;
-      s2 p2 TX = s3 p3 RX 42545), bounded pcap 25000 packets (24999 x 1470 B
-      data + 1 x 4 B iperf3 probe) over 5.888 s; aggregate flow counter vs
-      42522 UDP datagrams differs by +15 TCP control frames; observation
-      interval 10.963 s (snapshot midpoints).
+      s1/s2/s3 (+42537 packets, +64294809 bytes), inter-switch ports match
+      exactly (s1 p3 TX = s2 p1 RX 42545; s2 p2 TX = s3 p3 RX 42551), bounded
+      pcap 25000 packets (24999 x 1470 B data + 1 x 4 B iperf3 probe) over
+      5.888 s; aggregate flow counter vs 42522 UDP datagrams differs by +15 TCP
+      control frames; observation interval 10.951 s (snapshot midpoints;
+      re-verified 2026-12-27).
 - [x] **A9** `scenario-a-sdn/measurement/analyze_experiment.py`: consumes an
       experiment directory, parses before/after flow and port snapshots, iperf3
       JSON and pcap metadata; emits CSV + human report; normalises byte deltas
@@ -85,9 +87,9 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
       destination-MAC counters from protocol-specific packets.
       *Done:* `results/a9-analysis.txt` + `results/a9-metrics.csv` (A9 PASS,
       idempotent): reproduces the A8 run from its files alone; observation
-      interval 10.963 s used for normalisation (46.917 Mbit/s flow-level;
-      naive iperf3-duration division 51.091 Mbit/s rejected); flow delta
-      42537 pkts / 64294811 B identical on s1/s2/s3; ports 42542/42545 exact;
+      interval 10.951 s used for normalisation (46.971 Mbit/s flow-level;
+      naive iperf3-duration division 51.119 Mbit/s rejected); flow delta
+      42537 pkts / 64294809 B identical on s1/s2/s3; ports 42545/42551 exact;
       pcap 25000; aggregate flow - UDP = +15 control frames kept separate.
 - [x] **A10** Traffic classification and SDN policy: per-flow controller state
       (headers, transport, sizes, timing, duration, counters), classification
@@ -95,14 +97,14 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
       against the generator configuration and evaluation with throughput, loss,
       delay/jitter, flow-table changes and packet evidence.
       *Done:* `results/a10-classification.txt` (A10 PASS, run
-      `20261225T190521_a10_classification`): controller classified icmp/tcp/udp
+      `20261227T135032_a10_classification`): controller classified icmp/tcp/udp
       matching ground truth; per-flow state (hits, bytes, sizes, timing,
       duration); policy rules on s1/s2/s3 — udp prio 30 cookie 0x554450
-      (10205 pkts), tcp prio 20 cookie 0x544350 (10422), icmp prio 15 cookie
-      0x49434d (2), counters equal across switches; UDP 19.974 Mbit/s received,
-      jitter 0.0076 ms, 0/10205 lost; TCP 20.067 Mbit/s, 0 retransmits;
+      (10206 pkts), tcp prio 20 cookie 0x544350 (10432), icmp prio 15 cookie
+      0x49434d (2), counters equal across switches; UDP 19.973 Mbit/s received,
+      jitter 0.0062 ms, 0/10206 lost; TCP 20.067 Mbit/s, 0 retransmits;
       bounded pcaps icmp 6 / udp 2000 / tcp 200 packets; initial tables only
-      table-miss.
+      table-miss (re-verified 2026-12-27).
 - [ ] **A11** *(optional)* Multi-path traffic engineering with an explicit
       second inter-switch path and path selection by class/load.
 
@@ -128,7 +130,8 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
       addresses verified; gNB reaches AMF/UPF.
       *Done:* `results/b2-ran-network.txt` (B2 PASS): ran-net 10.20.11.0/24
       with p3-gnb `.10` (plus N2 `.11`, N3 `.11`), p3-srsue `.20`,
-      p3-flexric `.30`; `.31`–`.34` unassigned; gNB reaches AMF 10.20.2.12 and
+      p3-flexric `.30`; `.31`–`.34` unassigned at B2 time (later assigned to
+      the xApps in B7–B10); gNB reaches AMF 10.20.2.12 and
       UPF 10.20.3.14 with bounded ICMP captures; ran-net reachability ok.
       Images `telecom-lab-{flexric,srsue,ocudu}:1.0` built from the F5 pins
       (labels verified; FlexRIC E2AP_V3+KPM_V3_00 built with clang, srsUE ZMQ,
@@ -169,8 +172,9 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
       (ZMQ 11.52 Msps, n3, 368500, SSB 367930, 52 PRB, SCS 15, USIM
       001011234567895, APN internet/IPv4, netns ue1, tun_srsue); cell search
       PCI 1, RA completed, RRCSetup/RRCSetupComplete, Registration Accept,
-      PDU Session Establishment successful (Open5GS assigned 10.45.0.4 from
-      the pool); tun_srsue 10.45.0.4/16 inside ue1 with default via 10.45.0.1;
+      PDU Session Establishment successful (Open5GS assigned 10.45.0.2 from
+      the pool; the address is dynamic, .2/.4/.6 observed across runs);
+      tun_srsue 10.45.0.2/16 inside ue1 with default via 10.45.0.1;
       SMF/UPF session record for the UE IPv4; gateway ping 0% loss; UE<->DN
       10.20.6.20 ICMP 0% loss both directions with bounded capture on p3-dn.
       Also fixed the core template alias bug that left the SMF/UPF session
@@ -184,9 +188,9 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
       FlexRIC commit lacks `xapp_oran_moni`) at `10.20.11.31`, E42 36422,
       KPM Style 1 / Action Format 1 / Indication Format 1, 1000 ms, E2 node
       `ngran_gNB_DU`, metrics `DRB.UEThpDl` + `DRB.UEThpUl` (kbps);
-      `name_source=indication` (populated measurement list); 24 indications in
-      the window, intervals 1039–1130 ms (median 1078 ms); baseline 0 kbps and
-      burst peaks 1561 kbps UL / 1494 kbps DL during ping bursts (UE↔DN).
+      `name_source=indication` (populated measurement list); 29 indications in
+      the window, intervals 1063–1067 ms (median 1065.0 ms); baseline 0 kbps and
+      burst peaks 1449.2 kbps UL / 1436.8 kbps DL during ping bursts (UE↔DN).
       gNB config: `enable_rlc` + `enable_sched`, `du_report_period: 1000`;
       `inactivity_timer: 7200` for the pinned srsUE idle-resume limitation.
 - [x] **B7** Extended KPM + export: add `RRU.PrbTotDl`, `RRU.PrbTotUl`,
@@ -197,11 +201,11 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
       `10.20.11.32`, same KPM Style 1 / Action Format 1 / Indication Format 1
       at 1000 ms; gNB admitted all five metrics in subscription order
       `DRB.UEThpDl, DRB.UEThpUl, RRU.PrbTotDl, RRU.PrbTotUl, DRB.RlcSduDelayDl`;
-      consolidated CSV `results/b7-kpm.csv` (43 rows, header with units,
-      `names_source=indication`, intervals 1063–1069 ms, median 1065.5 ms);
-      values during UE bursts: DL/UL throughput up to 1839 kbps, PRB DL/UL up
-      to 5 %, RLC SDU delay 8.4–13.9 in 0.1 ms units (populated only when
-      traffic exists; `unavailable` when idle); metadata `results/b7-run-meta.json`
+      consolidated CSV `results/b7-kpm.csv` (37 rows, header with units,
+      `names_source=indication`, intervals 1063–1072 ms, median 1064.0 ms);
+      values during UE bursts: DL/UL throughput up to 2404 kbps, PRB DL/UL up
+      to 7 %, RLC SDU delay 9.8–19.7 in 0.1 ms units (23/37 numeric rows;
+      populated only when traffic exists; `unavailable` when idle); metadata `results/b7-run-meta.json`
       records run id, traffic windows, gNB/cell context (source: gNB config) and
       notes that Style 1 E2-node reports carry no UE identifier.
 - [x] **B8** Edge-AI xApp: documented data exchange (file/REST/queue), cleaning
@@ -216,10 +220,12 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
       applies `rules-v1` (IDLE <150 kbps & PRB 0; NORMAL <20 % PRB and
       <20 ms; ELEVATED >=20 % PRB or >=20 ms; HIGH_LOAD >=40 % PRB or
       >=50 ms; throughput alone never classifies load). Controlled ramp with
-      iperf3 UDP: baseline IDLE 8 rows; DL 5 Mbps NORMAL 8; DL 12 Mbps
-      ELEVATED/HIGH 7; DL 18 Mbps HIGH 11; UL 12 Mbps ELEVATED 5; UL 18 Mbps
-      HIGH 5; tail returns to IDLE. 85 KPM rows aligned 1:1 (seq 1–85,
-      intervals 1063–1076 ms, analysis latency 3–686 ms). CSV
+      iperf3 UDP: baseline IDLE 10 rows; DL 5 Mbps NORMAL 7; DL 12 Mbps
+      ELEVATED/HIGH 5 plus NORMAL 4; DL 18 Mbps HIGH 11; UL 5 Mbps NORMAL 7;
+      UL 12 Mbps ELEVATED 5; UL 18 Mbps HIGH 4; tail returns to IDLE.
+      87 KPM rows aligned 1:1 (seq 1–87, intervals 1063–1073 ms, analysis
+      latency 10–433 ms; states IDLE 15, NORMAL 33, ELEVATED 13, HIGH_LOAD
+      26). CSV
       `results/b8-edge-ai.csv`, KPM copy `results/b8-kpm.csv`, metadata
       `results/b8-run-meta.json`. Optional ML model not added (rule baseline
       only; documented). `telecom-lab-srsue:1.0` rebuilt with the `iperf3`
@@ -231,8 +237,8 @@ Every `[x]` needs a row in `docs/verification.md` pointing at an artifact.
       `10.20.11.34` consumes `/runs/<run_id>/edge_ai.csv` and writes
       `/runs/<run_id>/rm_decisions.csv`; policy `rm-rules-v1`, stability 3
       samples, cooldown 8 s; self-tests 26 assertions; live ramp 76 KPM /
-      76 Edge-AI / 76 RM rows: `NO_ACTION` 36, `ACTION_REJECTED` 35
-      (stability 6, cooldown 29), `ACTION_SELECTED` 5 (`NOTIFY_OPERATOR` 2,
+      76 Edge-AI / 76 RM rows: `NO_ACTION` 37, `ACTION_REJECTED` 34
+      (stability 6, cooldown 28), `ACTION_SELECTED` 5 (`NOTIFY_OPERATOR` 2,
       `APP_RATE_REDUCTION` 3); every record `mode=DRY_RUN`,
       `control_request_sent=false`, execution `no control request sent`;
       bounded `cap_mbps` in [1, 10]; target validated with UE IP; E2SM-RC
